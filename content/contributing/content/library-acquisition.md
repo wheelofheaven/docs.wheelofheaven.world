@@ -1,6 +1,6 @@
 +++
 title = "Library Acquisition Program"
-description = "How Wheel of Heaven decides which religious and mythological texts enter the Library: the original-language-first rule, Edition vs Translation tracks, the 20 traditions, and what a planned book looks like on disk."
+description = "How Wheel of Heaven decides which religious and mythological texts enter the Library: the original-language-first rule, Edition vs Translation tracks, the 26 traditions, and what a planned book looks like on disk."
 weight = 45
 +++
 
@@ -70,7 +70,9 @@ the portal as a collation aid.
 | **CC BY-SA / CC BY** | ORACC, Thesaurus Linguae Aegyptiae (HuggingFace dumps), Perseus canonical-greekLit, First1KGreek, Coptic Scriptorium | Shippable with attribution; the BY-SA transliteration layer is labelled distinctly from the CC0 project text |
 | **CC BY-NC** | eBL (electronic Babylonian Library), SEAL, Copenhagen Ugaritic Corpus | Working base for in-house translation; the resulting book may need to inherit the NC term — recorded in the book's `licensing` block. See [Library Book Format](@/reference/library-book-format.md) for the licensing inheritance pattern |
 | **FREE (no licence)** | hethport.net Hittite editions, daotam.info (Caodai), reikaimonogatari.net (Oomoto), Bahá'í Reference Library | Usable as working base; ask permission before shipping the source layer; the PD print or lithograph behind it is the clean fallback |
-| **BLOCKED** | DJD / Dead Sea Scrolls editions, CTH 789 Song of Release, machine-readable Greater Bundahishn | Deferred; tracked but not queued |
+| **NC e-text over a PD print** | CBETA (Taishō), Bahá'í Reference Library documents, daotam.info, Wikisource transcriptions under CC BY-SA | Collation only. Since the 2026-11 round the copy source is the PD print itself, transcribed by hand from page images (NDL, Gallica, archive.org, Wikimedia Commons, H-Bahai) and second-read. The daotam.info e-texts follow later editions than the 1928 print |
+| **BLOCKED** | DJD / Dead Sea Scrolls editions, CTH 789 Song of Release, machine-readable Greater Bundahishn, Coptic Manichaean Psalm-book (Allberry 1938; US to 2033), Daesoon Jeongyeong (Korea, PD from 2038) | Deferred; tracked but not queued |
+| **Embargoed (translated, held)** | Pháp Chánh Truyền, 1932 printing (US copyright to the end of 2027) | Translated and signed off; kept out of the public repositories until `publishNotBefore` (2028-01-01) |
 
 The `baal-cycle-woh` book's "best-effort reconstruction" provenance
 model is the established precedent for cases where even the working
@@ -78,37 +80,50 @@ base is mixed: the source file's `source.versionTitle` declares
 "reconstruction from named scholarly editions", and every reference
 edition consulted is cited verbatim in `source.citation`.
 
-## The 20 traditions
+## The 26 traditions
 
-`data-library/catalog.json` defines twenty traditions, each with
+`data-library/catalog.json` defines twenty-six traditions, each with
 zero or more collections. The boundaries are deliberately broad
 (e.g. "Levantine" covers the Ugaritic corpus and West-Semitic
 material in Hittite preservation) and the IDs are stable. New
 collections are added under an existing tradition before a new
 tradition is added.
+The 2026-11 library round added six: `manichaean`, `tenrikyo`, `jain`, `shinto`, `cheondogyo` and `korean`.
 
-| Tradition ID | Name | Representative books |
-|---|---|---|
-| `raelian` | Raëlian Corpus | The Book Which Tells the Truth, Extraterrestrials Took Me to Their Planet, Let's Welcome the Extraterrestrials |
-| `hebrew-bible` | Hebrew Bible | Tanakh (Edition + 6 WoH books in flight) |
-| `christian` | Christian Texts | New Testament (Edition + 5 WoH books in flight); Gnostic / Nag Hammadi planned |
-| `judaic` | Jewish Texts (Second Temple, Rabbinic) | Genesis Apocryphon, Book of Giants (both BLOCKED) |
-| `apocrypha` | Apocrypha & Pseudepigrapha | 1 Enoch, Jubilees; 2 Enoch, Ascension of Isaiah, Sibylline Oracles, Life of Adam and Eve planned |
-| `islamic` | Islamic Texts | Qur'an (Edition + WoH selections) |
-| `mesopotamian` | Mesopotamian Texts | Six WoH books shipped; the Atrahasis ring and the King List planned |
-| `mormon` | Latter-day Saint Texts | Book of Mormon (1830 Edition), Pearl of Great Price (Book of Abraham, Moses, JS—History), D&C selections |
-| `western_esoteric` | Western Esoteric | Corpus Hermeticum; Poimandres planned |
-| `egyptian` | Egyptian Texts | Papyrus of Ani; Heavenly Cow, Memphite Theology, Pyramid Texts planned |
-| `vedic` | Vedic & Indic | Rig Veda Book X; selections from RV 1, 10 + Śatapatha flood planned |
-| `levantine` | Levantine Texts | Baal Cycle (KTU 1.3–1.4 shipped); rest of the cycle, Aqhat, Rephaim, Kirta planned |
-| `kabbalah` | Kabbalah & Hekhalot | Shi'ur Qomah; 3 Enoch, Sefer Yetzirah planned |
-| `ancient-astronaut` | Ancient Astronaut Literature | Reference shelf |
-| `bahai` | Bahá'í Writings | Hidden Words, Tablet of the Universe, Kitáb-i-Íqán, Some Answered Questions planned (Persian / Arabic) |
-| `caodai` | Caodaist Canon | Thánh Ngôn Hiệp Tuyển, Pháp Chánh Truyền, Tân Luật planned (Vietnamese) |
-| `oomoto` | Oomoto Scriptures | Oomoto Shin'yu, Reikai Monogatari planned (Japanese) |
-| `anatolian` | Hittite & Hurrian Texts | Kumarbi cycle, Illuyanka, Telipinu planned (Hittite) |
-| `persian` | Persian & Zoroastrian Texts | Vidēvdād, Gathas, Zamyad Yasht, Bundahishn planned (Avestan / Pahlavi) |
-| `greek` | Greek Texts | Theogony, Plato, Berossus, Philo of Byblos planned (classical Greek) |
+The catalog lists **220 books**.
+152 carry text (112 `complete`, 40 `partial`) and 68 are `planned`.
+120 of them are Translation-track books: 58 with text, 62 planned.
+The counts below are from `catalog.json` as of 2026-11-29.
+"With text" means status `partial` or `complete`; many Translation-track books are selections by design.
+
+| Tradition ID | Name | With text / planned | Representative books |
+|---|---|---|---|
+| `raelian` | Raëlian Corpus | 3 / 1 | The Book Which Tells the Truth, Extraterrestrials Took Me to Their Planet, Let's Welcome the Extraterrestrials; Sensual Meditation planned |
+| `hebrew-bible` | Hebrew Bible | 60 / 0 | Tanakh Edition (36 books); 24 WoH books: Genesis and Daniel in full, Isaiah 1–45 plus the cited chapters, and every canon-cited chapter of 21 more books |
+| `christian` | Christian Texts | 34 / 5 | New Testament Edition (27 books); 7 WoH books: Matthew, Mark, Luke, Acts, 1 Thessalonians, Revelation (cited chapters), Gospel of Thomas (all 114 logia); Pistis Sophia, Apocryphon of John and three more Gnostic texts planned |
+| `judaic` | Judaic Texts | 0 / 0 | Genesis Apocryphon, Book of Giants (both BLOCKED) |
+| `ancient-astronaut` | Ancient Astronaut Corpus | 0 / 0 | Reference shelf |
+| `apocrypha` | Apocrypha & Pseudepigrapha | 6 / 7 | Charles's 1 Enoch and Jubilees (Edition); WoH 1 Enoch, Jubilees 1–12, Wisdom of Solomon, Tobit; 2 Enoch, Ascension of Isaiah, Apocalypse of Abraham, Life of Adam and Eve, Sibylline Oracles, Testament of Solomon, 4 Ezra planned |
+| `islamic` | Islamic Texts | 2 / 0 | Qur'an (Edition + WoH selections) |
+| `mesopotamian` | Mesopotamian Texts | 11 / 10 | Eight WoH books (Gilgamesh XI, Adapa, Eridu Genesis, Enki and Ninmah, Enki and Ninhursag, Song of the Hoe, Atrahasis, Sumerian King List); Etana, Enūma Eliš, Enmerkar, the two Descents, Anzu, Erra, Shuruppak planned |
+| `mormon` | Latter-day Saint Texts | 19 / 0 | Book of Mormon (1830 Edition), Pearl of Great Price (Book of Abraham, Moses, JS—History), D&C selections |
+| `western_esoteric` | Western Esoteric Texts | 1 / 1 | Corpus Hermeticum; Poimandres planned |
+| `egyptian` | Egyptian Texts | 1 / 4 | Papyrus of Ani; Heavenly Cow, Memphite Theology, Pyramid Texts, Book of the Dead planned |
+| `vedic` | Vedic Texts | 1 / 3 | Rig Veda Book X; RV selections, Śatapatha flood, Bhagavad Gītā planned |
+| `levantine` | Levantine Texts | 1 / 4 | Baal Cycle (KTU 1.1–1.4); Aqhat, Rephaim, Kirta, Shachar and Shalim planned |
+| `kabbalah` | Kabbalah & Jewish Mysticism | 1 / 2 | Shi'ur Qomah; 3 Enoch, Sefer Yetzirah planned |
+| `bahai` | Bahá'í Writings | 2 / 5 | Hidden Words; Tablet of the Universe (cosmology section, 2026-11); Kitáb-i-Íqán, Some Answered Questions, Seven Valleys, Aqdas, Gems planned |
+| `caodai` | Caodaist Canon | 1 / 3 | Thánh Ngôn Hiệp Tuyển vol. 1 (re-based on the 1928 print, 2026-11); Pháp Chánh Truyền translated, held to 2028-01-01; Kinh Thiên Đạo và Thế Đạo, Tân Luật planned |
+| `oomoto` | Oomoto Scriptures | 1 / 2 | Oomoto Shin'yu; Reikai Monogatari, Michi no Shiori planned |
+| `anatolian` | Hittite & Hurrian Texts | 0 / 7 | Song of Emergence (pilot), Ullikummi, Illuyanka, Telipinu and three more planned |
+| `persian` | Persian & Zoroastrian Texts | 1 / 5 | Vidēvdād Fargard 2; Gathas, Zamyad and Tishtar Yashts, Bundahishn, Ardā Wirāz planned |
+| `greek` | Greek Texts | 1 / 9 | Theogony (complete); Works and Days, Prometheus Bound, Timaeus, Critias, Homeric Hymns, Berossus, Philo of Byblos, Apollodorus, Diodorus planned |
+| `manichaean` | Manichaean Texts | 1 / 0 | Chinese Hymnscroll, first hymn (Classical Chinese, Taishō 1928) |
+| `tenrikyo` | Tenrikyō Scriptures | 1 / 0 | Ofudesaki Part 6 (Japanese, 1929 edition) |
+| `jain` | Jain Scriptures | 1 / 0 | Kalpa Sūtra, homage and sūtras 1–30 (Ardhamāgadhī Prakrit, Jacobi 1879) |
+| `shinto` | Shintō Classics | 1 / 0 | Kojiki, sections I–II (Kokushi taikei 1898); sections III–VI planned within the book |
+| `cheondogyo` | Cheondogyo Scriptures | 1 / 0 | Donggyeong Daejeon: Podeok-mun (Classical Chinese, 1883 woodblock) |
+| `korean` | Korean Myth and Classics | 1 / 0 | Samguk yusa: preface and the Old Joseon (Dangun) entry (1512 woodblock) |
 
 For the canonical list with full multilingual names and
 descriptions, read `catalog.json.traditions` directly.
@@ -118,7 +133,8 @@ descriptions, read `catalog.json.traditions` directly.
 Every text the project intends to acquire is recorded in
 `catalog.json` with `status: "planned"` and a populated
 `versionSource` field that names the specific open-licensed source
-edition the translation will be built from. Two examples:
+edition the translation will be built from. Two examples, as first
+registered (both have since shipped and changed status):
 
 ```json
 {
@@ -186,12 +202,17 @@ in the relevant book's methodology note:
   courtesy contact with the source-text archives
   (daotam.info, reikaimonogatari.net, Oomoto Foundation) accompanies
   any licence-status questions.
+  The copy text is the earliest PD print available, not the archive's e-text.
+- **Tenrikyō, Cheondogyo** — living traditions; the notes report the
+  tradition's own reading in its own terms (for the Ofudesaki, the
+  compilers' prewar commentary), and any Wheel of Heaven comparison
+  stays in labelled commentary, never in the translated line.
 
 ## What this is not
 
 This is an acquisition catalogue, not a delivery schedule. Reviewer
-bandwidth remains the binding constraint. The 72 planned books in
-`catalog.json` represent verified sourcing — every entry has a real
+bandwidth remains the binding constraint. The 68 planned books in
+`catalog.json` (as of 2026-11-29) represent verified sourcing — every entry has a real
 open-licensed source edition identified — but the rate at which they
 move from `planned` to `partial` to `complete` is set by the
 [roadmap](@/contributing/content/source-text-translation/roadmap.md),

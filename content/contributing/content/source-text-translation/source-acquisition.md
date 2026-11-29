@@ -1,6 +1,6 @@
 +++
 title = "Source acquisition"
-description = "Where to obtain openly-licensed pointed/transliterated source texts for Wheel of Heaven Translations, by tradition: Hebrew Bible, Greek NT, Akkadian/Sumerian, Egyptian, Qur'an, Pseudepigrapha. Plus the file format the project standardises on."
+description = "Where to obtain public-domain and openly-licensed source texts for Wheel of Heaven Translations, by tradition and language, how the licence of a print-based source is reasoned, and the file format the project standardises on."
 weight = 50
 +++
 
@@ -14,6 +14,29 @@ or a project-cleared licence. A WoH Translation cannot rest on a
 copyrighted critical edition; the project's audit trail requires
 that any reader can re-fetch the source themselves and verify the
 pointed/transliterated text the translation is built from.
+
+## Licence reasoning for print-based sources
+
+Since the 2026-11 library round, most new sources are read directly from scans of old printed editions.
+The licence reasoning follows the same four steps for each one.
+Each source file records the reasoning in `source.license`.
+
+1. **PD in the source country.**
+   Check the author's or editor's death date, or the publication date for a corporate or anonymous work, against that country's term.
+   Record which rule applies (for example life+50 in Japan and Korea for deaths before the later extensions, 70 years p.m.a. in Germany).
+2. **PD in the United States.**
+   Check the publication year against the US 95-year rule.
+   A work first published in 1929 entered the US public domain on 2025-01-01; a 1932 work enters it on 2028-01-01.
+   URAA restoration can keep a foreign work under US copyright after it is PD at home; check it whenever the print is after 1929.
+3. **The scan adds no copyright.**
+   A faithful photographic reproduction of a public-domain page creates no new work (US: *Bridgeman v. Corel*; Japanese and Korean law also require originality).
+   Library reuse terms attach to the images themselves.
+   The project does not republish the images; it publishes its own transcription.
+4. **E-texts are cross-checks only.**
+   Non-commercial or share-alike e-texts (CBETA, Wikisource, the Bahá'í Reference Library documents, daotam.info) may be used to collate a reading.
+   They are never the copy source.
+   The transcription is made by hand from the page images, and a second reader checks it independently against the scan.
+   The second read is recorded in `source.verificationStatus`.
 
 ## Hebrew Bible
 
@@ -552,6 +575,9 @@ prints — usable as a working aid but the transcriptions of
 Translator posture: transcribe from the facsimile codex images,
 treat Marcion as collation.
 
+**Manichaean Psalm-book (Medinet Madi).** Allberry's 1938 edition is under US copyright (URAA restoration) until the end of 2033, and the available scans are lending-only.
+BLOCKED; the Manichaean pilot uses the Chinese Hymnscroll (see [Classical Chinese](#classical-chinese-manichaean-cheondogyo-korean)).
+
 ### Lexical reference
 
 - **Crum, *A Coptic Dictionary*** (Oxford 1939). PD-US; the
@@ -602,6 +628,20 @@ are not.
   practical posture: **transcribe from PD lithographs / INBA
   facsimiles, treat the BWC e-texts as collation aid only**.
 
+### Arabic printings used so far
+
+The **Tablet of the Universe** (`tablet-of-the-universe-woh`) shows the pattern for an Arabic tablet of 'Abdu'l-Bahá.
+
+- **Copy text.** *Makátíb-i 'Abdu'l-Bahá*, vol. 1 (Cairo: Maṭbaʿat Kurdistán al-ʿIlmiyya, 1910), pp. 23–31.
+  The facsimile page images are on the Bahá'í Reference Library (old site), `reference.bahai.org/fa/t/ab/MA1/`.
+- **Collation witness.** The Tehran 1908 calligraphic lithograph by 'Alí Akbar Mílání (*Majmū'ih-'i Mubārakih*), on H-Bahai: <https://www.h-net.org/~bahai/areprint/ab/M-R/M/milani/>.
+- **Third witness (not yet collated).** INBA 55 and 59, digitised on H-Bahai and the Afnan Library.
+- **Licence.** 'Abdu'l-Bahá died in 1921; the Cairo printing is PD in Egypt (life+50) and in the US (published before 1931).
+  The Reference Library's terms (non-commercial, no modification) govern its site content.
+  The page images are a slavish reproduction of a PD printing, and the project publishes only its own transcription.
+  The Reference Library's typed e-text of the same volume was a collation aid; several of its slips were corrected from the facsimile.
+- **Refid convention.** `LAWH-{chapter}:{n}`, e.g. `LAWH-1:16`.
+
 ### Licence posture
 
 The underlying words are PD by author-death calculation. The BWC's
@@ -627,24 +667,48 @@ paragraph numbering: `IQAN-1:13`.
 
 **Đạo Cao Đài canonical texts.**
 
-- **Resource.** The diaspora archive **daotam.info** hosts
-  machine-readable Vietnamese HTML of Thánh Ngôn Hiệp Tuyển
-  (both volumes), Pháp Chánh Truyền, Tân Luật, Kinh Thiên Đạo và
-  Thế Đạo, and Con Đường Thiêng Liêng Hằng Sống.
-- **Licence.** Vietnam: life+50. Vol. 1 (1928) and the
-  constitutional texts (1926–27) are PD in Vietnam since at least
-  2010. Vol. 2 (1963) and post-1948 Phạm Công Tắc material carry
-  more complex status (anonymous-works rule, US URAA
-  considerations) — flagged per book. No formal licence statement
-  on daotam.info — treat as religious commons; courtesy contact
-  with the archive accompanies use of the source layer.
-- **URL.** <https://www.daotam.info/>
-- **Refid convention.** `TNHT-{vol}:{n}` for Thánh Ngôn Hiệp
-  Tuyển, where `n` numbers the paragraph of the message and the
-  date appears in `source.messages` metadata. The first opened
-  book is the established precedent.
+- **Copy source: the early Saigon prints at the BnF.**
+  The Bibliothèque nationale de France holds the Indochina legal-deposit copies of the early Caodai prints, digitised on Gallica.
+  The BnF rights field for these items reads "Public domain".
+  - Thánh Ngôn Hiệp Tuyển, Bổn thứ nhứt (Imprimerie Tam-Thanh, Saigon, 1928), BnF 8-INDOCH-808, `ark:/12148/bpt6k4229235h`.
+  - Pháp Chánh Truyền chú-giải, second printing (Imprimerie Đức-Lưu-Phương, Saigon, 1932), BnF 8-INDOCH-1772, `ark:/12148/bpt6k42326832`; the copy carries a Dépôt légal Indochine stamp.
+  BnF reuse conditions (free non-commercial, fee for commercial) attach to the images, which the project does not republish.
+- **daotam.info.** The diaspora archive hosts machine-readable Vietnamese of Thánh Ngôn Hiệp Tuyển (both volumes), Pháp Chánh Truyền, Tân Luật, Kinh Thiên Đạo và Thế Đạo and Con Đường Thiêng Liêng Hằng Sống.
+  Its e-texts follow later editions.
+  In the first chapter of Thánh Ngôn Hiệp Tuyển, the 1928 print differs from the e-text in 102 of 111 verses.
+  Treat daotam.info as a secondary witness and a finding aid, never as the copy source.
+  <https://www.daotam.info/>
+- **Licence.**
+  Vietnam: a collective work of the Hội Thánh is out of term 75 years after publication; read as the work of the mediums and compilers (d. 1929, 1934, 1959), life+50 expired by 31 Dec 2009 at the latest.
+  US: the 1928 volume is PD since 1 Jan 2024.
+  A text first printed in 1932 can stay under US copyright (URAA restoration) until the end of 2027.
+  For that reason `phap-chanh-truyen-woh` is translated from the 1932 printing but held out of the public repositories until 2028-01-01 (`publishNotBefore` in `catalog.json`).
+  The 1928 first printing of the Pháp Chánh Truyền, inside Thánh Ngôn Hiệp Tuyển Bổn thứ nhứt, has a different wording; it is kept as a witness file.
+  Vol. 2 of Thánh Ngôn Hiệp Tuyển (1963) and post-1948 Phạm Công Tắc material carry a more complex status and are flagged per book.
+- **Refid convention.** `TNHT-{vol}:{n}` for Thánh Ngôn Hiệp Tuyển, where `n` numbers the paragraph of the message and the date appears in `source.messages` metadata; `PCT-{chapter}:{n}` for the Pháp Chánh Truyền.
 
-## Japanese (Oomoto)
+## Japanese (Oomoto, Tenrikyō, Shintō)
+
+### National Diet Library scans
+
+The **NDL Digital Collections** (<https://dl.ndl.go.jp/>) mark many prewar prints with the Public Domain Mark and serve the page images over IIIF.
+This is the copy source for the Japanese books opened in the 2026-11 round.
+
+- **Ofudesaki** (`ofudesaki-woh`, Tenrikyō).
+  The 1929 typeset edition by the 天理教教義及史料集成部, NDL pid 1030406.
+  Nakayama Miki died in 1887.
+  The edition is a corporate work; its Japanese term (50 years from publication) expired in 1979, and it is PD in the US since 1 Jan 2025.
+  The ja.wikisource text served as a typing base and was corrected verse by verse against the scan.
+  Refid: `OFUDE-{part}:{verse}`, e.g. `OFUDE-6:31`.
+- **Kojiki** (`kojiki-woh`, Shintō).
+  古事記 in 國史大系 vol. 7 (経済雑誌社, Tokyo 1898), NDL pid 991097.
+  The text dates from 712; the series editor died in 1905; the print is PD in Japan and the US.
+  The text is Old Japanese in hybrid kanbun with man'yōgana, stored under `ja`.
+  Sections follow Chamberlain's 1882 numbering.
+  zh.wikisource was a cross-check only.
+  Refid: `KOJ-{section}:{clause}`, e.g. `KOJ-1:5`.
+
+### Oomoto: reikaimonogatari.net
 
 **Oomoto Shin'yu (大本神諭) and Reikai Monogatari (霊界物語).**
 
@@ -658,10 +722,59 @@ paragraph numbering: `IQAN-1:13`.
   volumes published 1929–34 do not enter the US PD until
   ~2025–2030 on a rolling 95-year schedule; sequence US-hosted
   publication accordingly.
+- **Posture.** Under the print-first rule, a new Oomoto book should look for an NDL scan of a PD print first and use reikaimonogatari.net to collate.
 - **URL.** <https://reikaimonogatari.net/> /
   <https://reikaimonogatari.net/dl.php> (bulk).
 - **Refid convention.** `OSHIN-{year}:{n}` for dated Shin'yu
   oracles, `RM-{volume}:{chapter}:{n}` for Reikai Monogatari.
+
+## Classical Chinese (Manichaean, Cheondogyo, Korean)
+
+Language code `lzh`, added to `catalog.json.languageCodes` in 2026-11.
+Three books use it.
+
+### Taishō Tripiṭaka (Manichaean)
+
+- **Chinese Manichaean Hymnscroll** (`manichaean-hymnscroll-woh`).
+  摩尼教下部讚, British Library S.2659 (Dunhuang, Tang), in the edition of 大正新脩大藏經 vol. 54, no. 2140 (Tokyo 1928), pp. 1274b–1275b.
+- **Access.** The archive.org item `taisho-tripitaka` holds high-resolution page images of every volume.
+  Transcribe from the leaves; cite the printed page and column.
+- **Licence.** The editors Takakusu Junjirō (d. 1945) and Watanabe Kaigyoku (d. 1933) are out of term in Japan; the 1928 volume is PD in the US since 1 Jan 2024.
+- **CBETA** (T54n2140) is "available for non-commercial use": collation only.
+- **Refid.** `MHYM-{hymn}:{couplet}`, e.g. `MHYM-1:53`.
+
+### Korean woodblock prints
+
+Korean classical texts are printed in Classical Chinese.
+The copy sources are woodblock prints whose facsimiles are on **Wikimedia Commons**, uploaded from Korean national collections.
+
+- **Donggyeong Daejeon** (`donggyeong-daejeon-woh`, Cheondogyo).
+  The 1883 Gyeongju woodblock edition, from the National Assembly Library copy (call no. 279.51 ㄷ328), on Commons as `동경대전(東經大全) - 1.pdf` with the PD-South Korea tag.
+  The Commons files from the National Library of Korea are a later edition with a different layout; they were compared but are not the copy text.
+  zh.wikisource (the 1888 text) is a cross-check only.
+- **Samguk yusa** (`samguk-yusa-woh`, Korean myth).
+  The 1512 Gyeongju re-cut woodblock, Kyujanggak copy (National Treasure 306-2), imaged by the National Institute of Korean History and on Commons as `三國遺事 卷第一 1512年 奎章閣本.pdf`.
+  zh.wikisource Page: transcriptions of the same PDF (CC BY-SA) are a cross-check only.
+- **Licence.** Korea: authors and editors who died before 1963 were out of term under life+50 before the 2013 extension, which does not revive expired terms.
+  Choe Je-u (d. 1864), Choe Si-hyeong (d. 1898) and Iryeon (d. 1289) all qualify.
+  US: published before 1930.
+- **Blocked.** The Daesoon Jeongyeong (Daesoon Jinrihoe) is not PD in Korea until 2038.
+- **Conventions.** Romanization plus hanja without brackets ("Hwanung 桓雄"); the printed glyph is encoded exactly (Samguk yusa 桓囯, U+56EF).
+- **Refid.** `DGDJ-{chapter}:{n}`, `SGYS-{chapter}:{n}`.
+
+## Prakrit (Jain)
+
+Language code `pka` (Ardhamāgadhī Prakrit), added in 2026-11.
+
+- **Kalpa Sūtra** (`kalpa-sutra-woh`).
+  Hermann Jacobi (ed.), *The Kalpasûtra of Bhadrabâhu* (Leipzig: Brockhaus for the DMG, 1879), Jinacaritra pp. 33–41.
+- **Access.** Two scans of the same edition.
+  The archive.org copy (`kalpasutraofbhadrabahuhermannjacobi1879_202003_687_P`) is the transcription base.
+  The Wellcome Collection copy (b30094483, IIIF) served for the independent second read.
+  The archive.org OCR (run as Sanskrit on a romanized text) is unusable; transcribe by hand.
+- **Licence.** Jacobi died in 1937: PD in Germany since 2008 (70 p.m.a.); published 1879: PD in the US.
+- **Conventions.** Jacobi's romanization as printed (â î û, ṃ, retroflex dots); his sūtra numbering, with the opening homage as `0`.
+- **Refid.** `KALPA-{chapter}:{sūtra}`, e.g. `KALPA-1:0` for the homage.
 
 ## Sanskrit (Vedic / Indic)
 
@@ -741,7 +854,7 @@ follow this schema:
   "bookSlug": "<book slug>",
   "chapter": <number>,
   "source": {
-    "type": "<masoretic-text | greek-critical | akkadian-transliteration | sumerian-etcsl | sumerian-composite | arabic-uthmanic | egyptian-hieroglyphic | ugaritic-alphabetic-cuneiform-best-effort-reconstruction | hittite-transliteration | avestan-transliteration | pahlavi-transcription | coptic-sahidic | persian-lithograph | arabic-lithograph | vietnamese-print | japanese-print | sanskrit-samhita | slavonic-edition | english-pd-edition | ...>",
+    "type": "<masoretic-text | greek-critical | akkadian-transliteration | sumerian-etcsl | sumerian-composite | arabic-uthmanic | egyptian-hieroglyphic | ugaritic-alphabetic-cuneiform-best-effort-reconstruction | hittite-transliteration | avestan-transliteration | pahlavi-transcription | coptic-sahidic | persian-lithograph | arabic-lithograph | vietnamese-print | japanese-print | classical-chinese-woodblock-transcription | prakrit-ardhamagadhi-romanized-edition | sanskrit-samhita | slavonic-edition | english-pd-edition | ...>",
     "versionTitle": "<canonical name of the edition>",
     "license": "<Public Domain | CC0 | CC-BY-SA | ...>",
     "versionSource": "<canonical URL of the edition>",
@@ -781,8 +894,10 @@ new fetch date; the prior file is preserved.
 | `chu` | Old Church Slavonic |
 | `fa` | Persian |
 | `vi` | Vietnamese |
-| `ja` | Japanese |
+| `ja` | Japanese (also Old Japanese kanbun) |
+| `lzh` | Classical Chinese |
 | `sa` | Sanskrit |
+| `pka` | Ardhamāgadhī Prakrit |
 | `la` | Latin |
 | `syc` | Syriac |
 
@@ -800,6 +915,8 @@ Before starting a new WoH Translation book:
       verse numbering).
 - [ ] Pull the first chapter's source text into
       `data-library/{book-slug}/source-{lang}-1.json`.
+      For a print-based source, transcribe by hand from the page images; an e-text may only be a collation aid.
+- [ ] Have a second reader check the transcription against the scan, and record it in `source.verificationStatus`.
 - [ ] Verify the source file round-trips: re-fetch from the
       canonical URL and confirm the text matches.
 - [ ] Scaffold `_meta.json` with the book metadata.
