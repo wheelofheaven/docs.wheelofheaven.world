@@ -110,9 +110,15 @@ Individual book entries:
 
 | Status | Meaning |
 |--------|---------|
-| `complete` | All chapters shipped and signed off |
-| `partial` | At least one chapter shipped, more to come |
+| `complete` | The whole work, as preserved, is shipped and signed off |
+| `partial` | Part of the work is shipped: a book in progress, or a deliberate selection (canon-cited chapters, a pilot, one tablet) |
 | `planned` | Wrapper scaffolded; no chapters shipped yet |
+
+A selection stays `partial` however finished it is (founder ruling
+2026-11-30): Mark 16 alone, Gilgamesh XI or ten Thánh Ngôn messages are
+`partial`, while Daniel 1–12, the Theogony and the Gospel of Thomas are
+`complete`. A fragmentary text counts as whole when everything preserved
+is translated.
 
 The lifecycle is `planned → partial → complete`. The bifrost
 `/library/` index renders `complete` and `partial` books in the main

@@ -91,10 +91,10 @@ tradition is added.
 The 2026-11 library round added six: `manichaean`, `tenrikyo`, `jain`, `shinto`, `cheondogyo` and `korean`.
 
 The catalog lists **220 books**.
-152 carry text (112 `complete`, 40 `partial`) and 68 are `planned`.
+152 carry text (103 `complete`, 49 `partial`) and 68 are `planned`.
 120 of them are Translation-track books: 58 with text, 62 planned.
-The counts below are from `catalog.json` as of 2026-11-29.
-"With text" means status `partial` or `complete`; many Translation-track books are selections by design.
+The counts below are from `catalog.json` as of 2026-11-30.
+"With text" means status `partial` or `complete`; many Translation-track books are selections by design, and a selection is always `partial`.
 
 | Tradition ID | Name | With text / planned | Representative books |
 |---|---|---|---|
