@@ -206,15 +206,19 @@ source edition to the table before publishing a book from it, and set the page's
 
 **Selection gates.** `discover_books()` ships a `-woh` book only if it (1) is
 **CC0** (`versionLicense == "CC0-1.0"` — refuses anything else), (2) is **not in
-`HELD`** (three living-tradition scriptures parked for a rights review), and (3)
+`HELD`** (two living-tradition scriptures parked for a rights review, the Hidden
+Words and the Oomoto Shin'yu; the Thánh Ngôn Hiệp Tuyển was released on
+2026-11-30 once its text rested on the public-domain 1928 print), and (3)
 **has translated verses** (the packager skips stubs and source-only books; line-based
 poem schemas — `lines[]` instead of `paragraphs[]`, e.g. Theogony — are
 supported). The Raëlian canon is © International
 Raëlian Movement (not CC0) and excluded by the license gate. Each card gets an
 honest **review-status** line (`signed off` / `reviewed per chapter` /
 `pending verification` / `draft`) via `review_status()` — never claiming a
-sign-off a book lacks. **48 books live** (10,311 aligned verses, 2026-11-25); card
-language tags list every original language present in the rows; `verse` is always a
+sign-off a book lacks. **56 books live** (11,386 aligned verses, 2026-11-30); card
+language tags list every original language present in the rows; the subject tag is
+`biblical-studies` for books of biblical traditions (catalog `tradition`) and
+`religious-studies` otherwise; `verse` is always a
 string. Upload the same way:
 
 ```
@@ -245,9 +249,12 @@ Kaggle `zarazinsfuss/woh-parallel-corpus`): every book's rows with a `book` colu
 one HuggingFace config per book plus a default `all`, a book table on the card, and
 CC BY-SA 4.0 as the collection licence (the most restrictive source licence; each
 row keeps its own `original_license`). One page gathers the downloads, likes and
-citations the 48 small datasets would otherwise split.
+citations the 56 small datasets would otherwise split.
 
-**Reciprocal links.** Each `-woh` book's `/library/<slug>/` reader page links back
+**Reciprocal links.** The `/library/` index carries a "Download the translations" row
+(`library-section.html`, strings `libraryDatasets*` in `config.toml`) that links the
+combined corpus page, the Hugging Face and Kaggle organisations and `/datasets/`.
+Each `-woh` book's `/library/<slug>/` reader page links back
 to its datasets via `[extra] hf_dataset` and `[extra] kaggle_dataset` fields
 (rendered by `library-book.html` as "Available as a {licence} dataset on Hugging Face ·
 Kaggle →" after the lede — the reader template does *not* render the page's

@@ -462,9 +462,10 @@ never claims a sign-off a book doesn't have.
 **Selection.** A `-woh` book ships only if it is (1) **CC0** (`versionLicense`),
 (2) **not HELD**, and (3) **has translated verses**. The packager skips stubs and
 source-only books (13 `-woh` books have no translation yet — the tier list is by
-*license*, not *content*, so always check for verses). **HELD** excludes three
+*license*, not *content*, so always check for verses). **HELD** excludes two
 living-tradition scriptures pending a rights review (`hidden-words-woh` Bahá'í,
-`oomoto-shinyu-woh` Oomoto, `thanh-ngon-hiep-tuyen-woh` Caodai). The Raëlian
+`oomoto-shinyu-woh` Oomoto). `thanh-ngon-hiep-tuyen-woh` (Caodai) was released on
+2026-11-30, its text now resting on the public-domain 1928 Tây Ninh print. The Raëlian
 canon (`the-book-which-tells-the-truth`,
 `extraterrestrials-took-me-to-their-planet`) is © International Raëlian Movement
 (not CC0) and excluded outright. Packaged by
