@@ -215,7 +215,7 @@ supported). The Raëlian canon is © International
 Raëlian Movement (not CC0) and excluded by the license gate. Each card gets an
 honest **review-status** line (`signed off` / `reviewed per chapter` /
 `pending verification` / `draft`) via `review_status()` — never claiming a
-sign-off a book lacks. **56 books live** (11,386 aligned verses, 2026-11-30); card
+sign-off a book lacks. **57 books live** (11,420 aligned verses, 2026-12-01); card
 language tags list every original language present in the rows; the subject tag is
 `biblical-studies` for books of biblical traditions (catalog `tradition`) and
 `religious-studies` otherwise; `verse` is always a

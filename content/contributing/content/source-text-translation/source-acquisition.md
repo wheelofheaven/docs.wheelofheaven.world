@@ -776,6 +776,22 @@ Language code `pka` (Ardhamāgadhī Prakrit), added in 2026-11.
 - **Conventions.** Jacobi's romanization as printed (â î û, ṃ, retroflex dots); his sūtra numbering, with the opening homage as `0`.
 - **Refid.** `KALPA-{chapter}:{sūtra}`, e.g. `KALPA-1:0` for the homage.
 
+## Pāli (Buddhist)
+
+Language code `pli` (Pāli), added in 2026-12.
+
+- **Aggañña Sutta** (`agganna-sutta-woh`).
+  J. Estlin Carpenter (ed.), *The Dīgha Nikāya*, vol. III (London: Pali Text Society, 1911), pp. 80–98.
+- **Access.** The Digital Library of India scan on archive.org (`in.ernet.dli.2015.47710`; PDF pages 91–109 = printed pp. 80–98), rendered at 300 dpi.
+  Its OCR has no diacritics: use it only to find pages, and transcribe by hand.
+  Two readers transcribe blind (one front to back, one back to front); diff the readings and settle every disagreement on the image.
+- **Not a copy source.** The SuttaCentral Mahāsaṅgīti root text: its licence (inherited from the Dhamma Society edition) is unconfirmed.
+  It serves as a collation witness (`collation-ms-1.txt`). SuttaCentral's translations are CC0 and can serve as references.
+- **Licence.** Carpenter died in 1927: PD in the UK since 1998 (70 p.m.a.); published 1911: PD in the US.
+  Rhys Davids, *Dialogues of the Buddha* III (1921) is the public-domain reference translation.
+- **Conventions.** Carpenter's romanization as printed (ṃ for the niggahīta, â î û for sandhi contraction); the PTS § numbers, which are also SuttaCentral's; the opening formula is `0`.
+- **Refid.** `AGG-WOH-{chapter}:{§}`, e.g. `AGG-WOH-1:10`.
+
 ## Sanskrit (Vedic / Indic)
 
 - **VedaWeb** (Universität zu Köln) — TEI dataset of the Rig

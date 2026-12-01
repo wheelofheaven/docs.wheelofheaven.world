@@ -52,6 +52,7 @@ The Ge'ez source layers of 1 Enoch and Jubilees are marked provisional since 202
 | Shintō | 1 | Kojiki, Chamberlain sections I–II (17 clauses) |
 | Cheondogyo | 1 | Donggyeong Daejeon: Podeok-mun (30 verses) |
 | Korean myth | 1 | Samguk yusa: Iryeon's preface and the Old Joseon (Dangun) entry (27 verses) |
+| Buddhist | 1 | Aggañña Sutta (Dīgha Nikāya 27), the whole sutta (34 units, 2026-12) |
 
 A ninth text from the 2026-11 round, the Caodai **Pháp Chánh Truyền**, is translated and signed off but not published.
 It is held until 2028-01-01 (see [The 2026-11 library round](#the-2026-11-library-round)).

@@ -1,6 +1,6 @@
 +++
 title = "Library Acquisition Program"
-description = "How Wheel of Heaven decides which religious and mythological texts enter the Library: the original-language-first rule, Edition vs Translation tracks, the 26 traditions, and what a planned book looks like on disk."
+description = "How Wheel of Heaven decides which religious and mythological texts enter the Library: the original-language-first rule, Edition vs Translation tracks, the 27 traditions, and what a planned book looks like on disk."
 weight = 45
 +++
 
@@ -80,20 +80,21 @@ base is mixed: the source file's `source.versionTitle` declares
 "reconstruction from named scholarly editions", and every reference
 edition consulted is cited verbatim in `source.citation`.
 
-## The 26 traditions
+## The 27 traditions
 
-`data-library/catalog.json` defines twenty-six traditions, each with
+`data-library/catalog.json` defines twenty-seven traditions, each with
 zero or more collections. The boundaries are deliberately broad
 (e.g. "Levantine" covers the Ugaritic corpus and West-Semitic
 material in Hittite preservation) and the IDs are stable. New
 collections are added under an existing tradition before a new
 tradition is added.
 The 2026-11 library round added six: `manichaean`, `tenrikyo`, `jain`, `shinto`, `cheondogyo` and `korean`.
+The Buddhist pilot (2026-12) added `buddhist`.
 
-The catalog lists **220 books**.
-152 carry text (103 `complete`, 49 `partial`) and 68 are `planned`.
-120 of them are Translation-track books: 58 with text, 62 planned.
-The counts below are from `catalog.json` as of 2026-11-30.
+The catalog lists **221 books**.
+153 carry text (104 `complete`, 49 `partial`) and 68 are `planned`.
+121 of them are Translation-track books: 59 with text, 62 planned.
+The counts below are from `catalog.json` as of 2026-12-01.
 "With text" means status `partial` or `complete`; many Translation-track books are selections by design, and a selection is always `partial`.
 
 | Tradition ID | Name | With text / planned | Representative books |
@@ -124,6 +125,7 @@ The counts below are from `catalog.json` as of 2026-11-30.
 | `shinto` | Shintō Classics | 1 / 0 | Kojiki, sections I–II (Kokushi taikei 1898); sections III–VI planned within the book |
 | `cheondogyo` | Cheondogyo Scriptures | 1 / 0 | Donggyeong Daejeon: Podeok-mun (Classical Chinese, 1883 woodblock) |
 | `korean` | Korean Myth and Classics | 1 / 0 | Samguk yusa: preface and the Old Joseon (Dangun) entry (1512 woodblock) |
+| `buddhist` | Buddhist Scriptures | 1 / 0 | Aggañña Sutta (Dīgha Nikāya 27), the whole sutta (Pāli, PTS 1911) |
 
 For the canonical list with full multilingual names and
 descriptions, read `catalog.json.traditions` directly.
