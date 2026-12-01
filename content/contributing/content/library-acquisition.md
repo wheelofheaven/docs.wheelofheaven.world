@@ -91,9 +91,9 @@ tradition is added.
 The 2026-11 library round added six: `manichaean`, `tenrikyo`, `jain`, `shinto`, `cheondogyo` and `korean`.
 The Buddhist pilot (2026-12) added `buddhist`.
 
-The catalog lists **221 books**.
-153 carry text (104 `complete`, 49 `partial`) and 68 are `planned`.
-121 of them are Translation-track books: 59 with text, 62 planned.
+The catalog lists **222 books**.
+156 carry text (107 `complete`, 49 `partial`) and 66 are `planned`.
+121 of them are Translation-track books: 61 with text, 60 planned.
 The counts below are from `catalog.json` as of 2026-12-01.
 "With text" means status `partial` or `complete`; many Translation-track books are selections by design, and a selection is always `partial`.
 
@@ -110,7 +110,7 @@ The counts below are from `catalog.json` as of 2026-12-01.
 | `mormon` | Latter-day Saint Texts | 19 / 0 | Book of Mormon (1830 Edition), Pearl of Great Price (Book of Abraham, Moses, JS—History), D&C selections |
 | `western_esoteric` | Western Esoteric Texts | 1 / 1 | Corpus Hermeticum; Poimandres planned |
 | `egyptian` | Egyptian Texts | 1 / 4 | Papyrus of Ani; Heavenly Cow, Memphite Theology, Pyramid Texts, Book of the Dead planned |
-| `vedic` | Vedic Texts | 1 / 3 | Rig Veda Book X; RV selections, Śatapatha flood, Bhagavad Gītā planned |
+| `vedic` | Vedic Texts | 3 / 1 | Rig Veda Book X; Rig Veda, four hymns (Müller 1854, Aufrecht 1863); Śatapatha Brāhmaṇa 1.8.1, Manu and the Flood (Weber 1855); Bhagavad Gītā planned |
 | `levantine` | Levantine Texts | 1 / 4 | Baal Cycle (KTU 1.1–1.4); Aqhat, Rephaim, Kirta, Shachar and Shalim planned |
 | `kabbalah` | Kabbalah & Jewish Mysticism | 1 / 2 | Shi'ur Qomah; 3 Enoch, Sefer Yetzirah planned |
 | `bahai` | Bahá'í Writings | 2 / 5 | Hidden Words; Tablet of the Universe (cosmology section, 2026-11); Kitáb-i-Íqán, Some Answered Questions, Seven Valleys, Aqdas, Gems planned |

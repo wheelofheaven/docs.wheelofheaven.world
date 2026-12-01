@@ -152,7 +152,7 @@ bidi-isolated like inline Hebrew. Provenance, subset ranges and checksums live i
 `static/fonts/vendor/cairo/` and `static/fonts/vendor/noto-naskh-arabic/` in Bifrost.
 Native-reader review of a full Hidden Words chapter at reading size is still owed.
 
-### Coptic, Avestan and Geʿez: library originals
+### Coptic, Avestan, Geʿez and Vedic Devanāgarī: library originals
 
 Few systems ship these scripts, so the library interlinear self-hosts one face for each, all on
 the citation layer (`$font-family-citation`, after Noto Naskh Arabic):
@@ -162,12 +162,16 @@ the citation layer (`$font-family-citation`, after Noto Naskh Arabic):
 | Coptic | Gospel of Thomas | **Noto Sans Coptic** | U+2C80–2CFF, U+03E2–03EF |
 | Avestan | Vendidad | **Noto Sans Avestan** | U+10B00–10B3F |
 | Geʿez | 1 Enoch, Jubilees | **Noto Serif Ethiopic** | U+1200–139F, U+2D80–2DDF, U+AB00–AB2F |
+| Devanāgarī (Vedic) | Rig Veda 1.164, Śatapatha Brāhmaṇa | **Noto Serif Devanagari** | U+0900–097F, U+1CD0–1CFF, U+A8E0–A8FF, U+200C–200D, U+25CC |
 
 Each file loads only on pages containing its script. In the interlinear, every non-cuneiform
 original (`:lang(he|hbo|arc|grc|el|gez|cop|ave|syr|vi|ar|…)`) reads in the citation font at
 reading size; only cuneiform and Ugaritic keep `$font-family-cuneiform`. Provenance and
-checksums live in `static/fonts/vendor/noto-sans-coptic/`, `noto-sans-avestan/` and
-`noto-serif-ethiopic/` in Bifrost.
+checksums live in `static/fonts/vendor/noto-sans-coptic/`, `noto-sans-avestan/`,
+`noto-serif-ethiopic/` and `noto-serif-devanagari/` in Bifrost.
+System Devanāgarī fonts lack the Vedic Extensions (the nasal ꣳ, the dot signs), which render as
+boxes without the Noto face. Weber's double accent stroke, encoded U+0347, is in no Devanāgarī
+face: it stays in the data but does not show on screen.
 
 ### Japanese body face
 

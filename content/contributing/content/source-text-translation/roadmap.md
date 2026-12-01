@@ -37,7 +37,7 @@ The Ge'ez source layers of 1 Enoch and Jubilees are marked provisional since 202
 | Hebrew Bible | 24 | Genesis (50 ch) and Daniel (12 ch) in full; Isaiah 1–45 in full plus 48, 53, 54 and 65 (49 ch, 1,008 verses); every chapter the Raëlian canon cites in Exodus, Leviticus, Numbers, Deuteronomy, Joshua, Judges, 1–2 Samuel, 1–2 Kings, Job, Psalms, Proverbs, Ecclesiastes, Jeremiah, Ezekiel, Amos, Jonah, Micah, Zephaniah and Zechariah |
 | New Testament and early Christian | 7 | Matthew, Mark, Luke, Acts, 1 Thessalonians and Revelation (canon-cited chapters); Gospel of Thomas, all 114 logia (Coptic) |
 | Apocrypha and Pseudepigrapha | 4 | 1 Enoch (47 ch), Jubilees 1–12, Wisdom of Solomon (cited chapters), Tobit 12 |
-| Qur'an | 1 | Suras 21, 54, 56 (the canon-engaged passages) |
+| Qur'an | 1 | 2:30–39, 11:25–49, 15:26–44 and the canon-engaged 21:1–5, 54:1, 56:15–24 (70 ayahs, version 2.0.0, re-based on the manuscripts) |
 | Mesopotamian | 8 | Gilgamesh XI, Adapa, Eridu Genesis (= flood-story-woh), Enki and Ninmah, Enki and Ninhursag, Song of the Hoe, Atrahasis I–III, Sumerian King List |
 | Ugaritic | 1 | Baal Cycle KTU 1.1–1.4 |
 | Hekhalot | 1 | Shi'ur Qomah ch. 1 |
@@ -53,6 +53,7 @@ The Ge'ez source layers of 1 Enoch and Jubilees are marked provisional since 202
 | Cheondogyo | 1 | Donggyeong Daejeon: Podeok-mun (30 verses) |
 | Korean myth | 1 | Samguk yusa: Iryeon's preface and the Old Joseon (Dangun) entry (27 verses) |
 | Buddhist | 1 | Aggañña Sutta (Dīgha Nikāya 27), the whole sutta (34 units, 2026-12) |
+| Vedic | 2 | Rig Veda 1.164, 10.90, 10.121, 10.129 (85 ṛcs); Śatapatha Brāhmaṇa 1.8.1.1–11, Manu and the Flood (11 kaṇḍikās), both from the first printings (2026-12) |
 
 A ninth text from the 2026-11 round, the Caodai **Pháp Chánh Truyền**, is translated and signed off but not published.
 It is held until 2028-01-01 (see [The 2026-11 library round](#the-2026-11-library-round)).
