@@ -844,10 +844,10 @@ epic on the project's queue — Atrahasis (L.1.1), Enuma Elish
 (L.1.2), Erra and Ishum (L.1.5), Descent of Ishtar (L.1.8), Etana
 (L.1.9), Anzu (L.1.10).
 
-- **Licence.** **CC BY-NC-SA 4.0.** Working base for in-house
-  translation; the resulting book inherits the NC term via the
-  `licensing` block on `_meta.json` — the Atrahasis translation
-  is the first such case in the corpus.
+- **Licence.** **CC BY-NC-SA 4.0** (stated on the eBL "About → Library" page).
+  Collation aid and source of the modern line numbering and manuscript lists only;
+  no eBL reading is copied into a CC0 book. (Atrahasis names eBL as a collation aid,
+  not reproduced.)
 - **URL.** <https://www.ebl.lmu.de/>
 - **Companion:** **SEAL — Sources of Early Akkadian Literature**
   (Hebrew University; <https://seal.huji.ac.il/>), **CC BY-NC-ND**;
@@ -856,7 +856,18 @@ epic on the project's queue — Atrahasis (L.1.1), Enuma Elish
 Refid convention follows the eBL line numbering, which itself
 matches the established Lambert-Millard (Atrahasis), Lambert
 (Anzu / Erra), Foster anthology line numbers per text. Tablet
-roman numerals + line: `ATRA-I:1`, `ENUM-IV:18`.
+roman numerals + line: `ATRA-I:1`, `ENUM-WOH-IV:18`.
+
+### Enūma eliš from the oldest tablets (`enuma-elish-woh`)
+
+Under the oldest-witness rule each line is read from the oldest tablet that preserves it and has a public-domain publication:
+
+- **Hand copies.** L. W. King, *Cuneiform Texts* 13 (1901), pls. 14–25 (Nineveh K.5420c, K.3437+Rm.641, K.3567+K.8588, K.8526, K.12000b; Borsippa BM 93016) — archive.org `cuneiform-texts-from-babylonian-tablets-c.-in-the-british-museum.-part-xiii`; the IIIF server fails for this item, so download the JPEG 2000 zip and decode with `sips` (plate N = leaf N+5). E. Ebeling, *KAR* I (1919), no. 164 = VAT 9676 (Aššur), pp. 285–289 = leaves 291–295; II no. 356. King 1902 vol. II pls. XXXV–XXXVII (BM 92629, Sippar) = leaves 88, 90, 92.
+- **Reading aids.** King 1902 vol. I and Langdon 1923 (both PD) transliterate the same tablets; their composites print signs the copy-text tablet lacks — those are gaps or labelled fills, never copy text.
+- **Manuscript facts** (which tablet preserves which line, period, findspot) come from eBL's manuscript lists; facts, not text.
+- **Method (founder ruling 2026-12-02): witness-filtered, labelled.** Two blind readers and referees read each line's structure from the hand copy (preserved, broken, damaged signs; sign count; spelling and logograms); the sign values follow King/Langdon on the same tablet, checked against the copy. The readers could not identify every sign independently at the scans' resolution, and the source files say so.
+- **Notation.** `[...]` broken, `⸢ ⸣` damaged, `x` unread; fills per line in `fills` with their witness, `[word]` in the English; `attestation_line` per line; `older_witness_unreachable` for equally old or older tablets not in the public domain (Sultantepe, *STT* 1957; VAT 10579, *LKA* 1953).
+- **Pitfall.** eBL lists K.3437 for IV:93–129, but King's 1901 copy ends at IV:119 (later joins); IV:120–146 therefore rest on BM 93016.
 
 ## Egyptian (extension)
 

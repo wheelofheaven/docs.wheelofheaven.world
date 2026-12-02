@@ -68,7 +68,7 @@ the portal as a collation aid.
 |---|---|---|
 | **PD** | Westminster Leningrad Codex (via Sefaria), Tregelles GNT, ETCSL, avesta.org / Geldner 1886–96, Naville 1886 (BoD), Sethe 1908–22 (Pyramid Texts), pre-1930 LDS editions | Ship freely; preferred |
 | **CC BY-SA / CC BY** | ORACC, Thesaurus Linguae Aegyptiae (HuggingFace dumps), Perseus canonical-greekLit, First1KGreek, Coptic Scriptorium | Shippable with attribution; the BY-SA transliteration layer is labelled distinctly from the CC0 project text |
-| **CC BY-NC** | eBL (electronic Babylonian Library), SEAL, Copenhagen Ugaritic Corpus | Working base for in-house translation; the resulting book may need to inherit the NC term — recorded in the book's `licensing` block. See [Library Book Format](@/reference/library-book-format.md) for the licensing inheritance pattern |
+| **CC BY-NC / BY-NC-SA / BY-NC-ND** | eBL (electronic Babylonian Library; CC BY-NC-SA 4.0), SEAL (CC BY-NC-ND), Copenhagen Ugaritic Corpus (CC BY-NC) | Collation aid and line numbering only: their readings are not copied into a CC0 book. Where a book was nevertheless built on one, it records the upstream term in its `licensing` block. See [Library Book Format](@/reference/library-book-format.md) for the licensing inheritance pattern |
 | **FREE (no licence)** | hethport.net Hittite editions, daotam.info (Caodai), reikaimonogatari.net (Oomoto), Bahá'í Reference Library | Usable as working base; ask permission before shipping the source layer; the PD print or lithograph behind it is the clean fallback |
 | **NC e-text over a PD print** | CBETA (Taishō), Bahá'í Reference Library documents, daotam.info, Wikisource transcriptions under CC BY-SA | Collation only. Since the 2026-11 round the copy source is the PD print itself, transcribed by hand from page images (NDL, Gallica, archive.org, Wikimedia Commons, H-Bahai) and second-read. The daotam.info e-texts follow later editions than the 1928 print |
 | **BLOCKED** | DJD / Dead Sea Scrolls editions, CTH 789 Song of Release, machine-readable Greater Bundahishn, Coptic Manichaean Psalm-book (Allberry 1938; US to 2033), Daesoon Jeongyeong (Korea, PD from 2038) | Deferred; tracked but not queued |
@@ -92,9 +92,9 @@ The 2026-11 library round added six: `manichaean`, `tenrikyo`, `jain`, `shinto`,
 The Buddhist pilot (2026-12) added `buddhist`.
 
 The catalog lists **222 books**.
-156 carry text (107 `complete`, 49 `partial`) and 66 are `planned`.
-121 of them are Translation-track books: 61 with text, 60 planned.
-The counts below are from `catalog.json` as of 2026-12-01.
+157 carry text (107 `complete`, 50 `partial`) and 65 are `planned`.
+121 of them are Translation-track books: 62 with text, 59 planned.
+The counts below are from `catalog.json` as of 2026-12-02.
 "With text" means status `partial` or `complete`; many Translation-track books are selections by design, and a selection is always `partial`.
 
 | Tradition ID | Name | With text / planned | Representative books |
@@ -106,7 +106,7 @@ The counts below are from `catalog.json` as of 2026-12-01.
 | `ancient-astronaut` | Ancient Astronaut Corpus | 0 / 0 | Reference shelf |
 | `apocrypha` | Apocrypha & Pseudepigrapha | 6 / 7 | Charles's 1 Enoch and Jubilees (Edition); WoH 1 Enoch, Jubilees 1–12, Wisdom of Solomon, Tobit; 2 Enoch, Ascension of Isaiah, Apocalypse of Abraham, Life of Adam and Eve, Sibylline Oracles, Testament of Solomon, 4 Ezra planned |
 | `islamic` | Islamic Texts | 2 / 0 | Qur'an (Edition + WoH selections) |
-| `mesopotamian` | Mesopotamian Texts | 11 / 10 | Eight WoH books (Gilgamesh XI, Adapa, Eridu Genesis, Enki and Ninmah, Enki and Ninhursag, Song of the Hoe, Atrahasis, Sumerian King List); Etana, Enūma Eliš, Enmerkar, the two Descents, Anzu, Erra, Shuruppak planned |
+| `mesopotamian` | Mesopotamian Texts | 12 / 9 | Nine WoH books (Gilgamesh XI, Adapa, Eridu Genesis, Enki and Ninmah, Enki and Ninhursag, Song of the Hoe, Atrahasis, Sumerian King List, Enūma eliš pilot IV:93–146, V:1–26, VI:1–44 from the oldest tablets); Etana, Enmerkar, the two Descents, Anzu, Erra, Shuruppak planned |
 | `mormon` | Latter-day Saint Texts | 19 / 0 | Book of Mormon (1830 Edition), Pearl of Great Price (Book of Abraham, Moses, JS—History), D&C selections |
 | `western_esoteric` | Western Esoteric Texts | 1 / 1 | Corpus Hermeticum; Poimandres planned |
 | `egyptian` | Egyptian Texts | 1 / 4 | Papyrus of Ani; Heavenly Cow, Memphite Theology, Pyramid Texts, Book of the Dead planned |

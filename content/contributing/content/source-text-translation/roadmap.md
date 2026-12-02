@@ -38,7 +38,7 @@ The Ge'ez source layers of 1 Enoch and Jubilees are marked provisional since 202
 | New Testament and early Christian | 7 | Matthew, Mark, Luke, Acts, 1 Thessalonians and Revelation (canon-cited chapters); Gospel of Thomas, all 114 logia (Coptic) |
 | Apocrypha and Pseudepigrapha | 4 | 1 Enoch (47 ch), Jubilees 1–12, Wisdom of Solomon (cited chapters), Tobit 12 |
 | Qur'an | 1 | 2:30–39, 11:25–49, 15:26–44 and the canon-engaged 21:1–5, 54:1, 56:15–24 (70 ayahs, version 2.0.0, re-based on the manuscripts) |
-| Mesopotamian | 8 | Gilgamesh XI, Adapa, Eridu Genesis (= flood-story-woh), Enki and Ninmah, Enki and Ninhursag, Song of the Hoe, Atrahasis I–III, Sumerian King List |
+| Mesopotamian | 9 | Gilgamesh XI, Adapa, Eridu Genesis (= flood-story-woh), Enki and Ninmah, Enki and Ninhursag, Song of the Hoe, Atrahasis I–III, Sumerian King List, Enūma eliš IV:93–146, V:1–26, VI:1–44 (124 lines from the oldest public-domain tablets, 2026-12) |
 | Ugaritic | 1 | Baal Cycle KTU 1.1–1.4 |
 | Hekhalot | 1 | Shi'ur Qomah ch. 1 |
 | Greek (classical) | 1 | Hesiod's Theogony, complete (1022 lines + the 929a–t variant passage) |
