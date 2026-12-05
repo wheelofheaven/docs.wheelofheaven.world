@@ -80,7 +80,7 @@ value is rendered as a small colored pill near the page title.
 | Value | Meaning | Badge color |
 |---|---|---|
 | `direct` | The claim is explicit in a primary source AND uncontroversial mainstream — a textual fact, a scientific fact, or a direct description of project/methodology | cyan |
-| `framework` | A foundational premise of the Wheel of Heaven framework — explicit in the Raëlian canon but not endorsed by mainstream scholarship | mauve |
+| `framework` | An adopted, revisable premise of the Wheel of Heaven framework; not an established finding or exempt from testing | mauve |
 | `inferred` | The claim is a reasonable reading of a source, not literally stated but consistent with it | yellow |
 | `speculative` | The claim is interpretive synthesis going beyond what any single source states | lavender |
 
@@ -90,11 +90,9 @@ value is rendered as a small colored pill near the page title.
    asserting.
 2. **Is this claim literally in a source AND mainstream-uncontroversial?**
    If yes → `direct`.
-3. **Is it explicit in the Raëlian canon but not endorsed by mainstream
-   scholarship?** If yes → `framework`. This is the right slot for the
-   project's foundational premises — don't bury them under `direct`
-   (which implies mainstream agreement) or `speculative` (which implies
-   the claim isn't in any single source).
+3. **Is it an adopted premise of the Wheel of Heaven framework?** If yes,
+   use `framework`, following its core record. Canonical membership does not
+   determine its truth or exempt it from testing (core ADR 0021).
 4. **Is it a reasonable reading** that a scholar might arrive at
    without a leap?
    If yes → `inferred`.
