@@ -41,6 +41,17 @@ visible gap before or inside the marker.
 Styled by [`.wiki-cite`](../../content/wiki-shortcodes/) — a small accent-coloured
 superscript in `font-family-tech`, no chip or border, underlined only on hover.
 
+### Back-links in the reference list
+
+Each entry in a wiki or timeline reference list starts with its number.
+That number links back to the in-text marker (`#citeref-<id>`) **only
+when the page body actually contains that marker**. An entry nobody cites
+in the text renders the number as plain text
+(`.wiki__reference-backlink--uncited`, same styling, no link). Before
+2026-12-05 every entry got a link, which left 451 dead `#citeref-` anchors
+on 46 English pages. The check lives in `templates/wiki-page.html` and
+`templates/timeline-page.html`.
+
 ## Related
 
 - [Content → wiki-shortcodes](../../content/wiki-shortcodes/) — `.wiki-cite` styling.
