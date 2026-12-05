@@ -370,6 +370,13 @@ Examples:
 | `kind` | string | Optional `body` (default), `title`, or `continuation` |
 | `preserveLineBreaks` | boolean | Optional; render each newline in this record's source and translations as a visible line break |
 | `headingBefore` | object | Optional unnumbered heading before this reference: `{ "text": "Source heading", "i18n": { "en": "Translated heading" } }` |
+| `reference` | object | Optional inline reference translation shown under the line: `{ "en": "…", "source": "Pickthall 1930" }`; the `source` string is the label |
+| `referenceNote` | string | Optional note on how the inline reference aligns (e.g. a verse the reference edition numbers differently) |
+
+A WoH translation can show a public-domain reference translation under each line in two ways.
+An inline `reference` object on the paragraph wins; it suits a reference that lives only beside this book (the Qur'an's Pickthall 1930 layer, `quran-woh`).
+Otherwise Bifrost looks up the paragraph with the same number in the book's reference edition (`referenceVerse`, or for segmented books such as `enuma-elish-woh` the same line `n` in the reference book's chapter).
+Both paths render the same `library-book__para-reference` block, labelled with the reference's source.
 
 The API's library chapter endpoints preserve `kind` when it is present, so
 clients can reconstruct reading paragraphs without merging reference IDs.

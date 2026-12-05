@@ -276,6 +276,10 @@ Utterance 228 line 1.
 - **E. H. Palmer, *The Qur'an* (1880).** Public Domain.
 - **Marmaduke Pickthall, *The Meaning of the Glorious Koran*
   (1930).** Public Domain in most jurisdictions.
+  `quran-woh` shows it as the inline reference layer, transcribed
+  from the 1930 Knopf printing (archive.org `MN40248ucmf_9`) and
+  collated against a later e-text; the collation log is in the
+  book's `work/` folder.
 - **Abdullah Yusuf Ali, *The Holy Qur'an* (1934).** Public
   Domain.
 
@@ -869,6 +873,13 @@ Under the oldest-witness rule each line is read from the oldest tablet that pres
 - **Notation.** `[...]` broken, `⸢ ⸣` damaged, `x` unread; fills per line in `fills` with their witness, `[word]` in the English; `attestation_line` per line; `older_witness_unreachable` for equally old or older tablets not in the public domain (Sultantepe, *STT* 1957; VAT 10579, *LKA* 1953).
 - **Pitfall.** eBL lists K.3437 for IV:93–129, but King's 1901 copy ends at IV:119 (later joins); IV:120–146 therefore rest on BM 93016.
 
+**Tablet I (round 2026-12).** The oldest copies with public-domain publications are the Aššur tablets in Ebeling's *KAR* (nos. 117, 118, 162, 163, 313, 314, 315, 317; *KAR* I–II, archive.org `keilschrifttexte-aus-assur-religiosen-inhalts-*`), the Nineveh fragments in *CT* 13 pls. 1–3, 12 and 31 and in King 1902 I pp. 183, 185, and the Kiš tablet Ashm 1924.790 in Langdon, *OECT* 6 (1927) pls. XXXI–XXXV (archive.org `babylonianpenite0000lang`). Luckenbill, *AJSL* 38 (1921) transliterates the Aššur copies and is a reading aid on the same footing as King and Langdon.
+
+- **Copy-text order (founder rulings D-I.1–3).** Within the Neo-Assyrian stratum the Aššur copies come first. A Neo-Babylonian copy text is used only where no older tablet has a public-domain copy. A line whose copy-text tablet keeps any sign is primary or primary-with-fills, never fill-only. Fills come from at most one period later.
+- **Recension.** The Aššur copies write AN.ŠAR₂ (Aššur) where the Babylonian recension has Marduk. The copy text is translated as written, and the substitution is explained in a note.
+- **Line offsets.** King 1902 = modern for I:1–58; from his l. 83, modern = King + 20. Langdon 1923 = modern for I:1–105; from his l. 107, modern = Langdon + 1. *KAR* 163 obv. n = I:(15+n); *KAR* 118 (Ebeling) n = I:(n+1); K.3938 row n = I:(32+n).
+- **Pitfalls.** K.8524 carries I:128–138, not the rows a quick count suggests. Langdon's "106a" is not modern 107: on *OECT* 6 pl. XXXIV the row printed "106ᵇ" is I:106 and the row printed "107" is I:107. The 81-7-27,80 strip is mid-line, so its signs are not line openings.
+
 ## Egyptian (extension)
 
 Beyond the PD basis (Sethe, Naville, Budge) already documented:
@@ -887,8 +898,34 @@ Beyond the PD basis (Sethe, Naville, Budge) already documented:
 
 Refid convention: `PT-{utterance}:{line}` for Pyramid Texts
 (`PT-261:1`); `BD-{spell}:{line}` for the Book of the Dead;
-`CT-{spell}:{line}` for the Coffin Texts; `BHC-{line}` for the
-Book of the Heavenly Cow (Naville's line numbering).
+`CT-{spell}:{line}` for the Coffin Texts. The Book of the Heavenly
+Cow uses project sense units, `BHC-WOH-{chapter}:{n}`, with each unit
+carrying its Seti I column numbers and Tutankhamun shrine column ids.
+
+Before relying on the TLA licence statements above, a person should
+re-check them against the TLA's current terms; the Heavenly Cow work
+did not use the TLA at all.
+
+### Book of the Heavenly Cow from the oldest witness (`book-of-the-heavenly-cow-woh`)
+
+- **Oldest witness.** Tutankhamun's outermost shrine (Carter 207, JE 60664), interior south side and west end. Read from Harry Burton's photographs, Griffith Institute TAA i.3.24.26–37. The photographs are © Griffith Institute and not open; the project publishes only its own transliteration and translation, never the images, and sent the Institute a courtesy notice. The shrine lacks most of the destruction narrative.
+- **Fill witness.** Seti I, KV 17, read from two independent nineteenth-century copies: Lefébure, *Le tombeau de Séti Ier* (1886) pls. XV–XVIII (copy text; column numbers printed under the columns) and Naville, *TSBA* 4 (1876) from his squeezes (archive.org `transactions04soci`, second witness; Naville filled cols 58–62 from Mills's squeezes). In the one Lefébure scan available, cols 6, 36, 79 and 80 are lost in the gutter; Naville is the reading witness there.
+- **Sign aids.** Budge, *Legends of the Gods* (1912; archive.org `egyptianliteratu0001eawa`) prints the Lefébure text in type, and Budge, *Gods of the Egyptians* I (1904) pp. 388–402 transliterates the destruction episode. Every sign is confirmed on the plate; where Budge differs, the plate wins.
+- **Not used.** The TLA, Piankoff, Hornung, Maystre, Guilhou, Lichtheim and Wente (closed licences, or modern editions that would defeat the blind read).
+- **Source type** `egyptian-transliteration-from-pd-facsimile`: Leiden Unified Transliteration, Gardiner codes for the sign layer, shrine primary where it has the passage, Seti fills labelled per unit.
+
+
+## Aramaic (Zohar)
+
+### Zohar from the oldest reachable witness (`zohar-woh`)
+
+- **Copy text.** Toronto, Thomas Fisher Rare Book Library, Friedberg MSS 5-015 (early 15th c., Shabtai Balbo of Candia). IIIF manifest `https://iiif.library.utoronto.ca/presentation/v2/fisher2:115/manifest`; the Idra Rabba §§1–71 is on fols. 263v–266v (canvases F4131_0534–0540). The manifest states no licence; the project publishes its own diplomatic transcription only and sent the Library a courtesy notice.
+- **Older witnesses (open checks).** Paris, BnF héb. 839 (14th c.) has the Idra at fols. 152r–189r but is incomplete for §§1–71 and opens differently; its images were not reachable. Escorial G-I-15 is not online.
+- **Collation.** The Mantua first printing (1558–60), vol. III 127b–131a (archive.org `seferhazoharalha358800`; a-side page N = 2f+2), and Vat. ebr. 186 fols. 122r–123r (DigiVatLib; "Images Copyright BAV"; collation only).
+- **Not copy text.** Sefaria's "Vocalized Zohar, Israel 2013" has an unknown licence; it was used only to place the Sulam paragraph boundaries on the manuscript. The Sefaria Community Translation (CC0) covers only §§54–56 of this stretch. The Soncino translation is consult-only.
+- **Reference translations (PD).** Mathers, *The Kabbalah Unveiled* (1887; from Knorr's Latin, not the Aramaic) and de Pauly, *Sepher ha-Zohar* V (1911) pp. 331–344. Both are aids, not authorities.
+- **Units and refId.** The Sulam paragraph is the citation grid (the Sulam text is not used): `ZHR-WOH-{chapter}:{§}`, with the manuscript folio as locator and the Mantua daf as a concordance. The Mantua §1 opens with the printer's note (אמר אברהם המגיה …), which no manuscript has; the manuscript §1 begins at תניא אר"ש.
+- **Notation.** Unpointed, letters as written; `|` line end, `‖` page turn, `∴` the scribe's divine-name sign; later-hand margins kept apart as marginalia.
 
 ## Source file format
 
