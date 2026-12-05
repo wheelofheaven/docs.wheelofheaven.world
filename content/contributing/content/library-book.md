@@ -61,7 +61,7 @@ The catalogue currently defines 20 traditions: `raelian`,
 `levantine`, `kabbalah`, `ancient-astronaut`, `bahai`, `caodai`,
 `oomoto`, `anatolian`, `persian`, `greek`. The full list with
 descriptions is at the
-[Library Acquisition Program](@/contributing/content/library-acquisition.md#the-20-traditions).
+[Library Acquisition Program](@/contributing/content/library-acquisition.md#the-27-traditions).
 Adding a new tradition is a strategic decision documented in that
 program; adding a new collection under an existing tradition is a
 local catalog edit.

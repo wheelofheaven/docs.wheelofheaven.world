@@ -527,6 +527,19 @@ surface that was already dark. Measured on the rendered hero, the token
 version clears WCAG AA on all three lines in both themes — tightest is the
 light-theme label at 5.06:1.
 
+### Clearance for the Start-here rail
+
+The landing page also carries `.landing__start-rail`, a zero-height
+sticky rail that holds the "Start here" chip near the foot of the
+viewport for every section after the hero. Its top edge sits `7.25rem`
+above the viewport bottom, so every `.landing-section` after the rail
+keeps `padding-bottom: 8.25rem`
+([`sass/pages/_landing-polish.scss`](https://github.com/wheelofheaven/bifrost/blob/main/sass/pages/_landing-polish.scss)).
+With the old phone padding of `7rem`, long or translated copy (German and
+Russian §5, the §3 arc labels) ran under the chip. When a section's copy
+is taller than the screen, the padding still guarantees the last line
+scrolls clear of the chip.
+
 Two things this component gets asked about:
 
 - **Class names live only in JS strings**, so PurgeCSS cannot see them in
