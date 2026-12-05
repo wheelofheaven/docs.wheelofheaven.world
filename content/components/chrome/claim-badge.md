@@ -21,6 +21,14 @@ is no longer called by any template.
 [SCSS](https://github.com/wheelofheaven/bifrost/blob/main/sass/components/_claim-badge.scss)
 · [macro](https://github.com/wheelofheaven/bifrost/blob/main/templates/macros/claim-badge.html)
 
+## Meaning of Framework
+
+Since core ADR 0021 (2026-12-05), `framework` identifies an adopted, revisable project premise.
+It does not require a proposition to appear in the Raëlian Messages, and no source authority exempts it from testing.
+The ten localized descriptions are maintained in the main site's `config.toml`.
+The label keys, colours and rendering interfaces are unchanged.
+See [Independent inquiry](@/contributing/content/independent-inquiry.md).
+
 ## Interaction
 
 The component uses native `details` and `summary` elements.
