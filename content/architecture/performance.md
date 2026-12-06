@@ -60,7 +60,7 @@ persisted theme has been resolved:
     const preload = document.getElementById("landing-poster-preload");
     const filename = document.documentElement.dataset.theme === "light"
         ? "01-question-light-poster.webp"
-        : "01-question-poster.webp";
+        : "01-question-poster.webp?v=ef3c4713";
     preload.href = preload.dataset.cdnBase + "/videos/landing/" + filename;
 </script>
 ```
@@ -68,6 +68,13 @@ persisted theme has been resolved:
 This avoids fetching the dark poster for a returning light-theme visitor (or
 both posters for everyone). Theme initialization therefore belongs near the
 top of `base.html`, before this preload and before stylesheet discovery.
+
+The CDN caches landing videos and posters as immutable for one year. When
+replacing a take, use the first eight characters of the WebM's SHA-256 as
+the `?v=` value on both assets. Match the poster URL in this preload to the
+one on the video element. On portrait screens with an aspect ratio of 3:4
+or narrower, the dark opening shot uses the same 76% horizontal position
+for the poster and video to keep the foreground stonework in view.
 
 In the template it's wrapped in an `{_is_landing}` conditional set
 earlier in `base.html` — see the file for the locale-root check.
