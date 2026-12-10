@@ -53,6 +53,17 @@ same listing data with `links.canonical` pointing at the library-prefixed
 URL. Per-item legacy paths (`/v1/books/{slug}/`, `/v1/traditions/{slug}/`)
 issue a `301` to the canonical library-prefixed URL.
 
+## Passages
+
+Every unit of every library book has a passage address; see
+[Passage addresses](@/reference/passages.md). These endpoints resolve
+addresses to text.
+
+| Path | Returns | Built by |
+|---|---|---|
+| `/v1/refs/index.json` | `RefIndex`: every catalog code with its book slug, titles, kind and chapters; the anchor of every unit whose anchor is not `c{chapter}p{n}`; Bible book names and abbreviations to codes | `scripts/build_passages.py` (in `prebuild.py`) |
+| `/v1/passages/{slug}/{chapter}.json` | `PassageChapter`: one chapter's units, each with address, anchor, original, transliteration, translations, reference lines (including reference layers such as JPS 1917) and notes | `scripts/build_passages.py` |
+
 ## Sources & hubs
 
 | Endpoint | Kind | Returns |
