@@ -65,11 +65,11 @@ address it lists what points to that unit:
 
 | Kind | Source |
 |---|---|
-| `parallel` | a core parallel record that names the unit (once parallels are published) |
+| `parallel` | a core parallel record that names the unit |
 | `canon` | a passage of the Messages that cites it (`data/canon_citations`) |
 | `cited` | a page of the site that quotes it with the `library` shortcode |
 | `note` / `noteref` | an official note in another book that names it, and the reverse |
-| `sheet` | a source sheet that includes it (once sheets are published) |
+| `sheet` | a source sheet (`content/sheets/`) that includes it |
 
 The reader marks units that have connections; see
 [Passages and connections](@/components/interactive/passages.md). Run the
@@ -110,9 +110,9 @@ printing that can be reached, and record the transcription state per book.
 ## Parallels
 
 A parallel is a set of passages from different books that tell, quote or
-answer the same thing. Parallels are proposed as research records in core
-(`model/parallels/parallels.json`, RFC 0011, **draft**; none are served
-yet): each one has an id
+answer the same thing. Parallels are research records in core
+(`model/parallels/parallels.json`, RFC 0011, adopted by ADR 0022 on
+2026-12-12, when the six seed records were reviewed): each one has an id
 (`woh-par-0001`), a type (`shared-motif`, `quotation`, `retelling`,
 `allusion`, `contrast`, `parallel`), a title, a summary, the
 **differences**, the basis, its passages by address, and a status.
@@ -122,6 +122,15 @@ yet): each one has an id
   moves a record to `reviewed`.
 - `rejected` records stay in core and are not served.
 
-Once the RFC is adopted, `core/scripts/check_parallels.py` will validate
-the file and its addresses, and the API will project it to
-`/v1/parallels/index.json`.
+`core/scripts/check_parallels.py --library <data-library>` validates the
+file and checks that every address resolves to a unit. Two projections
+read it, and neither runs in a Cloudflare build (which has no core
+checkout), so both outputs are committed:
+
+- `www/scripts/build_connections.py` (default `--core ../core`) puts each
+  record beside its passages in the connections data;
+- `api/scripts/build_parallels.py` writes `/v1/parallels/` (the file is
+  `static/v1/parallels/index.html`, JSON; `/v1/parallels/index.json`
+  reaches it through the API's rewrite).
+
+Rerun both after a record changes.

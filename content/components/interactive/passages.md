@@ -22,8 +22,10 @@ library book page. The book's root carries `data-catalog-code`.
 - The marker opens one shared panel, `aside.passage-connections--panel`.
   It is a sheet on the right on desktop and from the bottom under 640px.
   It lists the connections in groups: Cited in the Messages, Quoted on
-  this site, Notes in other books that refer here, This note refers to.
-  Parallels and source sheets join the list once they are published. It closes on Escape, on a click outside and
+  this site, Notes in other books that refer here, This note refers to,
+  In source sheets, with Parallels first. A parallel shows its type
+  (Shared motif, Retelling, …), "Reviewed {date}" or "Proposed, not yet
+  reviewed", its summary, its differences and the other passages. It closes on Escape, on a click outside and
   with its button; its footer links the passage page and copies the link.
 
 Reference layers render in the same reader as extra

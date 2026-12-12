@@ -63,6 +63,7 @@ addresses to text.
 |---|---|---|
 | `/v1/refs/index.json` | `RefIndex`: every catalog code with its book slug, titles, kind and chapters; the anchor of every unit whose anchor is not `c{chapter}p{n}`; Bible book names and abbreviations to codes | `scripts/build_passages.py` (in `prebuild.py`) |
 | `/v1/passages/{slug}/{chapter}.json` | `PassageChapter`: one chapter's units, each with address, anchor, original, transliteration, translations, reference lines (including reference layers such as JPS 1917) and notes | `scripts/build_passages.py` |
+| `/v1/parallels/` | `PassageParallels`: the core parallel records (RFC 0011) that are not rejected, each with its passages by address, type, summary, differences and review status | `scripts/build_parallels.py`, run by hand with a core checkout; output committed |
 
 ## Sources & hubs
 
