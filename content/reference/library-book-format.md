@@ -393,7 +393,7 @@ Since the 2026-12 proofread the audio reads it: the narration sidecar carries it
 
 The ETTMTTP print-layout repair is recorded in `data-library/curation/2026-10-20-ett-print-layout.json`.
 It restores the five stanzas at 1:41–45, the four list lines at 3:5, and the source headings before 1:41 and 3:4 in all ten languages.
-Reviewed narration overrides retain the exact inputs used by existing recordings, including their pause punctuation.
+Narration overrides kept the exact inputs of the earlier recordings until the 2026-12 render, which drops them: the poem and the list are read line by line, in every language.
 The restored standalone headings were unspoken in those recordings; the 2026-12 render voices them (see above). All 475 reference targets stay unchanged.
 
 ### Paragraphs inside one address (`parts`)
