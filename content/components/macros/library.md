@@ -71,7 +71,17 @@ metadata without changing older book records.
 `render_verse` accepts an optional `portrait_registry` loaded from
 `data/personality_portraits.json`. When a paragraph's `speaker` matches a
 known alias in that registry, the macro renders a compact linked avatar in
-the verse gutter. The library book sidebar separately reads the book-level
+the verse gutter.
+
+A registry entry with `composite: [front, behind]` renders two overlapping
+portraits (`.library-book__speaker--pair`): the first in front, the second
+behind it, up and to the left, each linking to its own wiki page. It is used
+for `Yahweh through Rael`, where Raël's portrait sits in front of Yahweh's.
+A unit with `parts` renders each part as `.library-book__part`; a part whose
+speaker differs from the unit's carries a small inline portrait
+(`.library-book__part-speaker`).
+
+The library book sidebar separately reads the book-level
 `portraits` array from `_meta.json` to show people, speakers, and major
 figures relevant to the book.
 

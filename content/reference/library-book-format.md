@@ -372,6 +372,7 @@ Examples:
 | `headingBefore` | object | Optional unnumbered heading before this reference: `{ "text": "Source heading", "i18n": { "en": "Translated heading" } }` |
 | `reference` | object | Optional inline reference translation shown under the line: `{ "en": "…", "source": "Pickthall 1930" }`; the `source` string is the label |
 | `referenceNote` | string | Optional note on how the inline reference aligns (e.g. a verse the reference edition numbers differently) |
+| `parts` | array | Optional: the unit displayed as several paragraphs inside one address, `[{ "speaker": "Narrator", "text": "…", "i18n": { "en": "…" } }, …]`. Joined with spaces, the parts equal the unit's `text` and each `i18n` value |
 
 A WoH translation can show a public-domain reference translation under each line in two ways.
 An inline `reference` object on the paragraph wins; it suits a reference that lives only beside this book (the Qur'an's Pickthall 1930 layer, `quran-woh`).
@@ -380,7 +381,7 @@ Both paths render the same `library-book__para-reference` block, labelled with t
 
 The API's library chapter endpoints preserve `kind` when it is present, so
 clients can reconstruct reading paragraphs without merging reference IDs.
-They also preserve `preserveLineBreaks` and resolve `headingBefore` to a string in the requested language, falling back to the source heading.
+They also preserve `preserveLineBreaks`, resolve `headingBefore` to a string in the requested language (falling back to the source heading), and give `parts` as `[{ "speaker", "text" }]` in the requested language when every part is translated.
 
 Use `preserveLineBreaks` only for verified verse, stanzas, or line-separated lists.
 Ordinary prose keeps its existing whitespace behavior.
@@ -392,6 +393,19 @@ The ETTMTTP print-layout repair is recorded in `data-library/curation/2026-10-20
 It restores the five stanzas at 1:41–45, the four list lines at 3:5, and the source headings before 1:41 and 3:4 in all ten languages.
 Reviewed narration overrides retain the exact inputs used by existing recordings, including their pause punctuation.
 The restored standalone headings remain unspoken in those recordings; all 475 reference targets and all 30 chapter/language narration sidecars stay unchanged.
+
+### Paragraphs inside one address (`parts`)
+
+When the edition prints as two or more paragraphs what our data holds as one
+unit, the unit keeps its address and gains `parts`. Each part has its own
+speaker (TBWTT 3:2: Raël's line, then Yahweh speaking), its source text and
+its translations. The invariant: the parts, joined with single spaces, equal
+the unit's `text`, and likewise in every language. Bifrost renders each part
+as a block (`.library-book__part`) and adds a small portrait to a part whose
+speaker differs from the unit's; the reader falls back to the whole text in a
+language whose parts are missing. Audio reads each part in its speaker's voice.
+The splits of the 2026-12 proofread are recorded in
+`data-library/curation/2026-12-12-messages-proofread.json`.
 
 ### Reading paragraphs and reference units
 
@@ -452,7 +466,10 @@ back-renders cuneiform. Books carrying generated material say so in
 ## Speaker types
 
 - `Narrator` — narrative text
+- `Raël` — Raël speaking within a scene (a spoken reply), as distinct from his narration
 - `Yahweh` — Yahweh speaking
+- `Yahweh through Rael` — Yahweh speaking through Raël (the Keys, ETTMTTP chapter 3, founder ruling 2026-12-12): a composite portrait, read in the narrator's voice
+- `Robot` — Raël's robot companion (ETTMTTP chapter 2)
 - `Elohim` — Elohim (collective)
 - `Claude` — Claude Vorilhon
 - `Dialogue` — conversation marker
