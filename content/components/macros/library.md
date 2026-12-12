@@ -130,3 +130,17 @@ A link is emitted only when the cited verse exists in a translated book, and onl
 
 The text is escaped before the citations are replaced, so the output is as safe as the plain autoescaped branch.
 The link class `library-book__canon-cite` keeps the text colour with a faint dotted underline and shows the accent colour only on hover or focus, so the reading line stays undisturbed; its `title` names the verse ("Exodus 3:2 — Wheel of Heaven translation").
+
+### Citation marks kept as metadata (TBWTT, ETTMTTP)
+
+Since 2026-12-12 the marks are not in the text of TBWTT and ETTMTTP; each unit carries them in `cites` (see [Library Book Format](@/reference/library-book-format.md)).
+For these books `data/canon_citations/` gives, per unit and language, `{marks: [{label, href, title, after}], part_marks: [...]}`: `after` is a piece of the text that occurs once and ends where the mark stands (null: at the end); `part_marks` place the marks part by part for a unit shown as `parts`.
+`formatted_text(..., marks=...)` escapes the text and inserts each mark after its `after` piece, so the output stays as safe as the autoescaped branch.
+
+A mark renders as `.library-book__cite`: a small, muted, non-wrapping reference set slightly apart from the prose, a link to the cited verse when our translation has it and a plain span otherwise.
+`.library-book__cite--reading` marks the citation the audio is reading (citation version only).
+Word highlighting, copy and the spoken text skip the element.
+LWTE keeps the printed parenthetical and the older `links` path until it is migrated.
+
+A merged quotation (`through`) shows its range in the gutter (`.library-book__para-num--range`, "5–6", grown into the margin so the prose stays aligned; stacked on phones) and gets a zero-size `.library-book__alias` anchor per absorbed address (`id="c5p6"`), which the reader, the listen player and the study tools resolve to the unit.
+

@@ -112,6 +112,13 @@ Before the first ElevenLabs call, the data side is done:
    1-5" → "5, 1-5", "Kings, I-12" → "1, 12"). A restored
    `headingBefore` is emitted as the sidecar's `heading`, and a split
    unit as `parts`, each read in its speaker's voice.
+   Citation marks are no longer in the text at all (founder ruling
+   2026-12-12): a unit's `cites` (see
+   [Library Book Format](@/reference/library-book-format.md)) gives
+   the sidecar entry a `cited` list, the reading with the citations
+   in place: text pieces and `{cite: "Zephaniah, chapter 1, verse 10"}`
+   pieces, spoken by `scripts/citations.py` in each language. A mark
+   that stands mid-sentence is read at the end of its sentence.
 4. **Pronunciation lexicon.** Per-language YAML at
    `data-library/lexicon/{lang}.yaml` with IPA + fallback respelling
    for the ~15-20 names ElevenLabs reliably mispronounces (Raël,
@@ -491,6 +498,41 @@ paragraph; remove the highlight at `end`.
   ]
 }
 ```
+
+A chapter whose units carry `cites` (TBWTT, ETTMTTP) also has a
+**citation version**, the same reading with the citation marks read
+aloud: `c{N}.cites.mp3` (+ `.opus`, `.cites.timing.json`,
+`.cites.ambient.opus`), listed under the chapter's `cites` key with
+the same fields:
+
+```json
+{
+  "n": 5,
+  "audio_url": "audio/en/the-book-which-tells-the-truth/c5.mp3",
+  "timing_url": "audio/en/the-book-which-tells-the-truth/c5.timing.json",
+  "cites": {
+    "audio_url": "audio/en/the-book-which-tells-the-truth/c5.cites.mp3",
+    "timing_url": "audio/en/the-book-which-tells-the-truth/c5.cites.timing.json",
+    "duration_seconds": 172.4,
+    "paragraph_count": 62
+  }
+}
+```
+
+The marks are references, not prose, so the plain version is the
+default; the player's "Read citations aloud" switch
+(`localStorage` `woh:listen:citations`, shown only when a chapter has
+`cites`) picks the citation version and reloads at the unit playing.
+Both versions carry the **same words**: citation clips add none (a
+citation is a `cites: [{start, end}]` span on its unit, which the
+reader uses to mark the reference being read), and a word a citation
+splits mid-run (CJK) is rejoined. Citations are spoken by
+`voices.yaml` `citation_speaker` (AudioplayNarrator) with
+`pause_ms_around_citation` (450 ms) either side. The citation version
+reuses every clip of the plain one whose text is unchanged; only split
+text pieces (`.c{i}`) and citation clips (`.q{i}`) are new.
+`generate_audio.py --variant both|plain|cites` (default both);
+`generate_ambient.py --variant cites` lays the bed under it.
 
 The bifrost prerecorded engine checks the manifest on page load: does
 pre-recorded audio exist for this book and language? If yes, use it +

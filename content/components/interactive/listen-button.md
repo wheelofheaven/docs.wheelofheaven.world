@@ -29,3 +29,17 @@ isn't interrupted by going to a related entry.
   [/articles/](https://www.wheelofheaven.world/articles/).
 - **Audio bar** — appears at the bottom of the viewport after the
   reader clicks Listen.
+
+## Read citations aloud
+
+For a book whose audio has a citation version (manifest chapter key
+`cites`: TBWTT, ETTMTTP), the expanded panel shows a switch,
+`.audio-player__option` (`#audioCitesToggle`, label
+`audioCitations`, hint `audioCitationsHint` in all ten languages).
+Off by default: the citation marks are references, not prose. The
+choice is kept in `localStorage` under `woh:listen:citations`;
+switching reloads the chapter in the other version at the unit
+playing. Books without a citation version never show it. See
+[Audio-play pipeline](@/contributing/dev/audio-play-pipeline.md) for
+the version files.
+

@@ -373,6 +373,8 @@ Examples:
 | `headingBefore` | object | Optional unnumbered heading before this reference: `{ "text": "Source heading", "i18n": { "en": "Translated heading" } }` |
 | `reference` | object | Optional inline reference translation shown under the line: `{ "en": "…", "source": "Pickthall 1930" }`; the `source` string is the label |
 | `referenceNote` | string | Optional note on how the inline reference aligns (e.g. a verse the reference edition numbers differently) |
+| `through` | number | Optional: the last address a merged unit holds. A scripture quotation the edition cut across units is one unit (`n` 5, `through` 6, shown "5–6"); the absorbed addresses stay valid (see below) |
+| `cites` | array | Optional: the citation marks of the unit, kept as metadata rather than prose (see below) |
 | `parts` | array | Optional: the unit displayed as several paragraphs inside one address, `[{ "speaker": "Narrator", "text": "…", "i18n": { "en": "…" } }, …]`. Joined with spaces, the parts equal the unit's `text` and each `i18n` value |
 
 A WoH translation can show a public-domain reference translation under each line in two ways.
@@ -411,13 +413,45 @@ with a short pause between parts; the unit's timing entry gains
 The splits of the 2026-12 proofread are recorded in
 `data-library/curation/2026-12-12-messages-proofread.json`.
 
+### Whole quotations and citation marks (`through`, `cites`)
+
+Founder rulings of 2026-12-12, applied to TBWTT and ETTMTTP (LWTE follows later).
+
+**A quotation is never cut.** A scripture quotation is one unit, unless a commentary stands between its pieces.
+Where the 2005 edition's breaks cut one across two or three units, they are merged into the first: it keeps its `n` and `refId` and gains `through`, the last address it holds.
+No unit is renumbered.
+The reader shows the range ("5–6") and keeps a zero-size anchor (`.library-book__alias`, `id="c5p6"`) for each absorbed address, so `#c5p6`, `TBWTT-5:6`, `/ref/TBWTT-5:6`, bookmarks and the Genesis lens tables all land on the merged unit.
+The API passage shards give the merged unit `through` and `aliases`, and the refs index maps every absorbed address to the unit's anchor.
+The 23 merges are listed in `data-library/scripts/migrate_quotations_citations.py`.
+
+**A citation mark is metadata, not prose.** The marks the edition prints after a quotation ("(Sophonie, I-10)") are no longer in the text of any language.
+Each unit keeps them in `cites`, in reading order:
+
+```json
+"cites": [{
+  "ref": [{"book": "Zephaniah", "chapter": 1, "verses": ["10"]}],
+  "label": {"fr": "Sophonie, I-10", "en": "Zephaniah, I-10", "ja": "ゼパニヤ書 I-10", "…": "…"},
+  "at": {"fr": 112, "en": 98, "…": "…"}
+}]
+```
+
+- `ref`: the structured reference, one entry per cited passage (English book names; `verses` holds single verses or ranges such as `"20-21"`).
+- `label`: the mark as the edition prints it, in each language, without brackets.
+- `at`: only for a mark that stands inside the text, the character offset in each language where it belongs. Without `at` the mark follows the text.
+
+The reader renders each mark where it stands, as a small reference (`.library-book__cite`) linked to the cited verse of our translation (built by `www/scripts/build_canon_citations.py` into `data/canon_citations/`).
+Word highlighting, copy and the spoken text skip it.
+Whether the audio reads the marks is the listener's setting: see [Audio-play pipeline](@/contributing/dev/audio-play-pipeline.md).
+`data-library/scripts/test_citations.py` checks that no mark is left in any text, that every mark is complete and placed, and that no cited quotation is cut again.
+
 ### Reading paragraphs and reference units
 
 Published reference numbers are stable, even when an OCR or ingestion error
 split one source paragraph into several records. Mark the second and subsequent
 records `kind: "continuation"` to join them to the preceding record in the reader.
-For example, TBWTT 2:69–70 reads as one continuous quotation, while both
-`#c2p69` and `#c2p70` remain valid selection, bookmark, and audio targets.
+For example, TBWTT 3:257–258 read as one paragraph, while both
+`#c3p257` and `#c3p258` remain valid selection, bookmark, and audio targets.
+(A cut scripture quotation is merged instead: see `through` above.)
 
 Bifrost groups consecutive continuation records in
 `.library-book__reading-paragraph`. Normal reading mode flows their text inline
