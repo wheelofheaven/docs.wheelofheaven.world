@@ -367,7 +367,8 @@ Examples:
 | `text` | string | Original-language text |
 | `i18n` | object | Translations keyed by language code |
 | `refId` | string | Canonical reference ID |
-| `kind` | string | Optional `body` (default), `title`, or `continuation` |
+| `kind` | string | Optional `body` (default), `title`, `continuation`, or `note` (an editorial caption or footnote: shown small, no portrait, not read aloud) |
+| `attachTo` | number | Optional, with `kind: note`: the `n` of the unit the note explains; the reader shows the note right after that unit, while the note keeps its own address (TBWTT 5:44 → 5:40) |
 | `preserveLineBreaks` | boolean | Optional; render each newline in this record's source and translations as a visible line break |
 | `headingBefore` | object | Optional unnumbered heading before this reference: `{ "text": "Source heading", "i18n": { "en": "Translated heading" } }` |
 | `reference` | object | Optional inline reference translation shown under the line: `{ "en": "…", "source": "Pickthall 1930" }`; the `source` string is the label |
@@ -470,6 +471,7 @@ back-renders cuneiform. Books carrying generated material say so in
 - `Yahweh` — Yahweh speaking
 - `Yahweh through Rael` — Yahweh speaking through Raël (the Keys, ETTMTTP chapter 3, founder ruling 2026-12-12): a composite portrait, read in the narrator's voice
 - `Robot` — Raël's robot companion (ETTMTTP chapter 2)
+- `Editor` — an editorial note (with `kind: note`): a caption or footnote that is not part of the narrative (TBWTT 3:305, 5:44; founder ruling 2026-12-12)
 - `Elohim` — Elohim (collective)
 - `Claude` — Claude Vorilhon
 - `Dialogue` — conversation marker

@@ -81,6 +81,10 @@ A unit with `parts` renders each part as `.library-book__part`; a part whose
 speaker differs from the unit's carries a small inline portrait
 (`.library-book__part-speaker`).
 
+A unit of kind `note` gets `.library-book__paragraph--note`: smaller, muted
+type and no portrait. `library-book.html` shows a note that has `attachTo`
+right after the unit it names instead of at its own position.
+
 The library book sidebar separately reads the book-level
 `portraits` array from `_meta.json` to show people, speakers, and major
 figures relevant to the book.
