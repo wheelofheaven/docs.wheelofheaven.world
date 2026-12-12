@@ -388,12 +388,13 @@ Use `preserveLineBreaks` only for verified verse, stanzas, or line-separated lis
 Ordinary prose keeps its existing whitespace behavior.
 Bifrost applies the flag in the translation, source, and parallel-reference views.
 An unnumbered `headingBefore` renders as an `h3` with an anchor such as `c3p4-heading`, immediately before the existing `c3p4` reference.
-It does not add a reference, renumber paragraphs, or create an audio target.
+It does not add a reference or renumber paragraphs.
+Since the 2026-12 proofread the audio reads it: the narration sidecar carries it as `heading`, the Narrator speaks it after a title pause, and the unit's timing entry gains `heading: {start, end}` with no words of its own, so word highlighting still matches the paragraph on screen.
 
 The ETTMTTP print-layout repair is recorded in `data-library/curation/2026-10-20-ett-print-layout.json`.
 It restores the five stanzas at 1:41–45, the four list lines at 3:5, and the source headings before 1:41 and 3:4 in all ten languages.
 Reviewed narration overrides retain the exact inputs used by existing recordings, including their pause punctuation.
-The restored standalone headings remain unspoken in those recordings; all 475 reference targets and all 30 chapter/language narration sidecars stay unchanged.
+The restored standalone headings were unspoken in those recordings; the 2026-12 render voices them (see above). All 475 reference targets stay unchanged.
 
 ### Paragraphs inside one address (`parts`)
 
@@ -404,7 +405,9 @@ its translations. The invariant: the parts, joined with single spaces, equal
 the unit's `text`, and likewise in every language. Bifrost renders each part
 as a block (`.library-book__part`) and adds a small portrait to a part whose
 speaker differs from the unit's; the reader falls back to the whole text in a
-language whose parts are missing. Audio reads each part in its speaker's voice.
+language whose parts are missing. Audio reads each part in its speaker's voice,
+with a short pause between parts; the unit's timing entry gains
+`parts: [{speaker, start, end}, …]`, one range per part.
 The splits of the 2026-12 proofread are recorded in
 `data-library/curation/2026-12-12-messages-proofread.json`.
 

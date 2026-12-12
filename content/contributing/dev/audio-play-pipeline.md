@@ -104,11 +104,22 @@ Before the first ElevenLabs call, the data side is done:
    [Library Book Format](@/reference/library-book-format.md) for the
    chapter JSON schema; the normalization rules are documented inline
    in `data-library/scripts/normalize_tts.py`.
+   Since 2026-12 the rules hold in every language: every citation
+   form is stripped (Bible, Koran, "(ibid.)", fullwidth brackets);
+   editorial `(…)` and `（……）` omissions are dropped, a fullwidth one
+   between CJK words leaving a `、` pause; Roman chapter numbers become
+   digits, including a one-letter number before a verse ("Samuel, V,
+   1-5" → "5, 1-5", "Kings, I-12" → "1, 12"). A restored
+   `headingBefore` is emitted as the sidecar's `heading`, and a split
+   unit as `parts`, each read in its speaker's voice.
 4. **Pronunciation lexicon.** Per-language YAML at
    `data-library/lexicon/{lang}.yaml` with IPA + fallback respelling
    for the ~15-20 names ElevenLabs reliably mispronounces (Raël,
    Elohim, Yahvé/Yahweh, MADECH, Ezéchiel, Périgord, etc.). FR + EN
-   filled in; other languages stubbed for later. See
+   filled in; the other languages carry MADECH only (a native-script
+   respelling, so it is said as a word, not spelled out). Entries match
+   as Latin-script words, so a name directly against kana or hanzi
+   ("MADECHの") still matches. See
    `data-library/lexicon/_README.md` for the format.
 
 ## Voice casting
