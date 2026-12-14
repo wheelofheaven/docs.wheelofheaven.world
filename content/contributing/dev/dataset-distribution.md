@@ -150,6 +150,43 @@ When a source dataset changes (a regenerated graph, an edited CSV):
 3. **Kaggle** — `kaggle datasets version -p scripts/dist/kaggle/<slug> -m "notes"`
    (use `version`, not `create`, once the dataset exists).
 
+## Knowledge graph
+
+The `/graph/` knowledge graph is mirrored as
+[`wheelofheaven/knowledge-graph`](https://huggingface.co/datasets/wheelofheaven/knowledge-graph)
+and Kaggle `zarazinsfuss/wheel-of-heaven-knowledge-graph` (`graph.json`,
+`nodes.jsonl`, `links.jsonl`, `topics.json`). Refresh it after the graph is
+rebuilt, from the www repo root:
+
+```
+mise run graph                                  # static/graph/graph.json, data/graph/topics*.json
+python3 scripts/package_graph_dataset.py        # dist/knowledge-graph/{hf,kaggle}/ (untracked)
+hf upload wheelofheaven/knowledge-graph dist/knowledge-graph/hf . --repo-type=dataset
+kaggle datasets version -p dist/knowledge-graph/kaggle -m "notes"
+```
+
+The packager writes the node and link counts into both cards, so the cards
+never quote stale figures.
+
+## Keeping the mirrors in sync
+
+Mirrors drift whenever a book, a dataset or the graph changes after its last
+upload. To check, rebuild the packages from a worktree at `origin/main` and
+compare each file with the live copy: the Hugging Face tree API
+(`/api/datasets/wheelofheaven/<slug>/tree/main`) gives every file's git blob
+SHA-1, or the SHA-256 for LFS files, so no download is needed. A difference in
+the card or in an empty new column is cosmetic; compare the rows themselves
+before deciding a book needs a new Kaggle version (Kaggle versions every upload,
+Hugging Face skips unchanged files).
+
+A new book needs three things besides its upload: an entry in the
+[Parallel Scripture Corpora](https://huggingface.co/collections/wheelofheaven/parallel-scripture-corpora-6a81add7898aaad44605dcc2)
+collection (the flagship `woh-parallel-corpus` stays first), `hf_dataset` and
+`kaggle_dataset` on its `/library/` page, and new counts on the
+`/datasets/woh-parallel-corpus/` page. New public Kaggle datasets come out with
+licence "unknown" in some CLI versions; read the licence back after
+`datasets create`.
+
 ## Translation datasets
 
 The books of the Wheel of Heaven Translation Program whose translation layer is CC0 (`data-library/*-woh`)
@@ -249,7 +286,7 @@ Kaggle `zarazinsfuss/woh-parallel-corpus`): every book's rows with a `book` colu
 one HuggingFace config per book plus a default `all`, a book table on the card, and
 CC BY-SA 4.0 as the collection licence (the most restrictive source licence; each
 row keeps its own `original_license`). One page gathers the downloads, likes and
-citations the 56 small datasets would otherwise split.
+citations the per-book datasets would otherwise split.
 
 **Reciprocal links.** The `/library/` index carries a "Download the translations" row
 (`library-section.html`, strings `libraryDatasets*` in `config.toml`) that links the
