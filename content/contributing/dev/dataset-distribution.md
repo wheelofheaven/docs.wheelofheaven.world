@@ -183,13 +183,23 @@ goes live, or a published book changes:
    `kaggle_dataset` and `dataset_license` on its `/library/` page.
 4. If the site's graph changed, rebuild and upload the knowledge graph (see
    above).
-5. Run the drift check below; it should report no differences.
+5. Run the **Mirror check** workflow in `data-library` (Actions → Mirror check →
+   Run workflow); it should report no drift.
+
+The same workflow runs every Monday. It builds every dataset family from `main`
+(the translation books and corpus in `data-library`, the comparative datasets in
+the API, the knowledge graph from the site's committed graph files) and compares
+each file with Hugging Face through `scripts/check_mirrors.py`. A red run lists
+the drifted datasets in its summary, and any Hugging Face dataset no packager
+builds. It checks Hugging Face only; Kaggle needs a login, so version Kaggle
+whenever you upload a changed dataset. It does not rebuild the site graph
+itself: run `mise run graph` in www after content changes.
 
 Books on hold for rights reasons stay off both platforms: the two Raëlian
 Messages books, and the books in the packager's `HELD` set.
 
 Mirrors drift whenever a book, a dataset or the graph changes after its last
-upload. To check, rebuild the packages from a worktree at `origin/main` and
+upload. To check by hand, rebuild the packages from a worktree at `origin/main` and
 compare each file with the live copy: the Hugging Face tree API
 (`/api/datasets/wheelofheaven/<slug>/tree/main`) gives every file's git blob
 SHA-1, or the SHA-256 for LFS files, so no download is needed. A difference in
