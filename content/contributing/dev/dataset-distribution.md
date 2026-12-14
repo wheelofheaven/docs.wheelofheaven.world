@@ -170,6 +170,24 @@ never quote stale figures.
 
 ## Keeping the mirrors in sync
 
+**A library book is not published until its dataset is** (strategy Decision 16,
+2026-12-14). Hugging Face is the primary home for the datasets, Kaggle a mirror,
+and the repositories and the API stay the source of truth. On the day a book
+goes live, or a published book changes:
+
+1. Rebuild and upload the book's dataset to Hugging Face, and version it on
+   Kaggle (or create it, then read the licence back).
+2. Rebuild and upload the parallel corpus, and update the counts and version on
+   `/datasets/woh-parallel-corpus/`.
+3. For a new book, add it to the collection and set `hf_dataset`,
+   `kaggle_dataset` and `dataset_license` on its `/library/` page.
+4. If the site's graph changed, rebuild and upload the knowledge graph (see
+   above).
+5. Run the drift check below; it should report no differences.
+
+Books on hold for rights reasons stay off both platforms: the two Raëlian
+Messages books, and the books in the packager's `HELD` set.
+
 Mirrors drift whenever a book, a dataset or the graph changes after its last
 upload. To check, rebuild the packages from a worktree at `origin/main` and
 compare each file with the live copy: the Hugging Face tree API
