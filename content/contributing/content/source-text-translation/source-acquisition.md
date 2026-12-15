@@ -254,6 +254,32 @@ editions for canonical Pyramid Text and Coffin Text material.**
 `{TEXT-CODE}-{spell-id}:{line}`, e.g. `PT-228:1` for Pyramid Text
 Utterance 228 line 1.
 
+### Memphite Theology (Shabaka Stone)
+
+- **Witness.** The Shabaka Stone, British Museum EA 498, is the only
+  witness. Copy text: its first usable copy, J. H. Breasted, ZÄS 39
+  (1901), Tafel I–II, Public Domain (archive.org
+  `zeitschriftfr39brug`). British Museum photographs serve as reading
+  copies only and are never republished.
+- **Method.** Two blind readers per range record Gardiner codes on
+  the plate; a referee settles every disagreement on enlarged crops.
+  A. Erman, "Ein Denkmal memphitischer Theologie", SPAW 1911,
+  916–950 (PD), whose typeset hieroglyphs are set from Breasted's
+  copy, is a sign-identification and word-division aid: the plate
+  wins, Erman's restorations are not taken, and his readings from
+  the Berlin squeeze go into the notes only. Split columns are read
+  right file first.
+- **Reference PD translations.** Breasted 1901 (English) and Erman
+  1911 (German).
+- **Open checks.** K. Sethe, *Dramatische Texte* (UGAÄ 10, 1928; PD,
+  no scan found); Sharpe (1837) and Bryant & Read (PSBA 23, 1901), not
+  found; the Thesaurus Linguae Aegyptiae, not accessible to the
+  project; an Egyptologist's review. Junker (1940), Lichtheim and
+  Allen copyrighted.
+- **Refid convention.** `MEMP-{column}{segment}` on Breasted's
+  numbering, e.g. `MEMP-57`, `MEMP-13a`. Published as
+  `memphite-theology-woh` (2026-12-15, Provisional).
+
 ## Qur'an (Arabic)
 
 ### Canonical source
