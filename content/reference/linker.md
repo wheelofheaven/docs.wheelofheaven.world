@@ -33,7 +33,8 @@ styling.
 ## What it matches
 
 - **Addresses**: any catalog code from `/v1/refs/index.json`, in capitals,
-  followed by a locator. An unknown code is left alone.
+  followed by a locator. An unknown code is left alone, and so is an
+  address in a chapter the site does not publish (LWTE 1 and 4).
 - **Citations**: a Bible book name or abbreviation from the index's
   `aliases`, starting with a capital or a number, then `chapter:verse`. A
   range (`6:1–4`) links its first verse. The Wheel of Heaven translation is

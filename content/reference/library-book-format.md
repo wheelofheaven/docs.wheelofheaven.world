@@ -53,6 +53,33 @@ data-library/
 }
 ```
 
+### Unpublished chapters
+
+A chapter kept in the data but not published moves from `chapterFiles` to
+`unpublishedChapterFiles` (same entry shape), with an `unpublished` note
+giving the ruling and the reason. Everything that publishes reads
+`chapterFiles` only: the reader, the API passage index and shards, the
+connections and canon-citation builders, and the audio, ambient and
+speech-text scripts. A reference to an unpublished chapter stays plain
+text: the linker and the Genesis canon chips do not link it.
+`chapterCount` and `paragraphCount` count the published chapters.
+
+```json
+{
+  "chapterFiles": [
+    { "n": 2, "file": "chapter-2.json", "title": "Nouvelles Révélations", "paragraphs": 168 },
+    { "n": 3, "file": "chapter-3.json", "title": "Une Religion Athée", "paragraphs": 87 }
+  ],
+  "unpublishedChapterFiles": [
+    { "n": 1, "file": "chapter-1.json", "title": "Questions Revenant le Plus Souvent", "paragraphs": 200 },
+    { "n": 4, "file": "chapter-4.json", "title": "Commentaires et Témoignages de Raëliens", "paragraphs": 312 }
+  ],
+  "unpublished": { "chapters": [1, 4], "ruling": "founder, 2026-12-15", "reason": "…" }
+}
+```
+
+LWTE (*Let's Welcome the Extraterrestrials*) is the first book to use it.
+
 ### Portrait metadata
 
 Books may declare a top-level `portraits` array when named people or

@@ -377,7 +377,8 @@ reads through them. Consecutive paragraphs of one book are merged:
 |---|---|---|
 | `"TBWTT-2:5"` | `TBWTT 2:5` | `/library/the-book-which-tells-the-truth/#c2p5` |
 | `"ETTMTTP-2:23"` | `ETTMTTP 2:23` | `/library/extraterrestrials-took-me-to-their-planet/#c2p23` |
-| `{"ref": "LWTE-1:69", "standing": "author-opinion"}` | `LWTE 1:69 opinion` | `/library/lets-welcome-the-extraterrestrials/#c1p69` |
+| `{"ref": "LWTE-2:27", "standing": "author-opinion"}` | `LWTE 2:27 opinion` | `/library/lets-welcome-the-extraterrestrials/#c2p27` |
+| `"LWTE-1:69"` | `LWTE 1:69 opinion` | none: chapter 1 is unpublished |
 
 - Each link's `aria-label` gives the full book name and paragraph. Its
   `title` is the paragraph's English text, truncated to 180 characters and
@@ -387,6 +388,9 @@ reads through them. Consecutive paragraphs of one book are merged:
   once, after the last paragraph of the run. The aria-label names them as
   Raël's opinion, never as canon.
 - An unknown book code renders as a plain, unlinked span.
+- A chapter listed in the book's `_meta.json` `unpublishedChapterFiles`
+  (LWTE 1 and 4, since 2026-12-15) renders as `.genesis-chip--plain`: the
+  same text and aria-label, no link, no `title` quotation, no underline.
 
 ## Visuals
 
@@ -444,7 +448,7 @@ lenses". The draft rule matches the chapter page.
 | `.genesis-reading__basis--canon` / `--synthesis`, `.genesis-reading__text` | Meaning basis line and text |
 | `.genesis-coverage--{quotes,comments,alludes,silent}` | Lens 4 canon-coverage marker |
 | `.genesis-passage-note` / `__bar` / `__body` / `__para` | Passage note (lens 4) |
-| `.genesis-refs` / `__sep`, `.genesis-chip` / `--opinion` | Canon refs |
+| `.genesis-refs` / `__sep`, `.genesis-chip` / `--opinion` / `--plain` | Canon refs |
 | `.genesis-figure` | Passage-note visual |
 | `.genesis-text` | Folded literal lines in the passage note |
 | `.genesis-pending`, `.genesis-reader__pending` | "Reading in preparation" |
