@@ -519,10 +519,18 @@ classical Greek mythography, philosophy, and historiography:
 
 ### Hellenistic witnesses
 
-- **Berossus, *Babyloniaca*** (fragments via Syncellus, Eusebius,
-  Müller FHG II). All carriers PD. PD English: Cory, *Ancient
-  Fragments* (1832). Modern editions (Burstein 1978,
-  Verbrugghe-Wickersham 1996) copyrighted.
+- **Berossus, *Babyloniaca*** (fragments via Syncellus and Eusebius).
+  Copy text: the oldest witness, Paris, BnF grec 1711 (A, dated 1021),
+  the only Greek manuscript of Syncellus' *Chronographia* for these
+  excerpts, read from the Gallica images (reading copies only, never
+  republished). Dindorf (1829), Müller (FHG II, 1848) and Schoene
+  (1875) are PD collation aids; Cory, *Ancient Fragments* (1832), PD
+  English reference. The fragments lost in Greek come from the
+  Armenian Eusebius through the Latin of Mai & Zohrab (1818), labelled
+  translation-only. Still to collate: Eusebius, *Praeparatio
+  Evangelica* 9.12, and the Armenian editions. Modern editions
+  (Burstein 1978, Verbrugghe-Wickersham 1996, De Breucker in BNJ)
+  copyrighted. Published as `berossus-woh` (2026-12-15).
 - **Philo of Byblos / Sanchuniathon** (via Eusebius *PE* I.9–10).
   PD Greek: Gifford 1903 (full PE) on Archive.org;
   First1KGreek tlg2018 (CC BY-SA). PD English: Gifford 1903; Cory
