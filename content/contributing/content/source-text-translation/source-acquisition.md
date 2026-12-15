@@ -914,6 +914,17 @@ Under the oldest-witness rule each line is read from the oldest tablet that pres
 - **Line offsets.** King 1902 = modern for I:1–58; from his l. 83, modern = King + 20. Langdon 1923 = modern for I:1–105; from his l. 107, modern = Langdon + 1. *KAR* 163 obv. n = I:(15+n); *KAR* 118 (Ebeling) n = I:(n+1); K.3938 row n = I:(32+n).
 - **Pitfalls.** K.8524 carries I:128–138, not the rows a quick count suggests. Langdon's "106a" is not modern 107: on *OECT* 6 pl. XXXIV the row printed "106ᵇ" is I:106 and the row printed "107" is I:107. The 81-7-27,80 strip is mid-line, so its signs are not line openings.
 
+### Etana from the oldest tablet (`etana-woh`)
+
+The oldest witness is the Old Babylonian **Morgan tablet**, MLC 1363 (Yale; CDLI P363405). Round 1 (2026-12) translates the whole tablet, 53 lines; the eagle's flight survives only in later versions and is left for a later round.
+
+- **Copy text.** J. Novotny's transliteration on Oracc, project `cams/etana` (The Standard Babylonian Etana Epic, SAACT 2), which states "This data is released under the CC0 license". It is used unchanged. The project's JSON export (`https://oracc.museum.upenn.edu/json/cams-etana.zip`) holds every tablet of the composition; P363405 is the Morgan tablet. Line labels follow Oracc: `o i 1–15`, `o ii 1–13`, `r v 1′–17′` (no 10′), `r vi 1′–9′`.
+- **Check on the hand copy.** A. T. Clay, *Yale Oriental Series, Researches* 5/3 (1922), pl. III (hand copy) and pl. VII (photographs), PD. Two blind checkers compared each line with the copy and a referee settled the differences. Clay's columns run I = 1–15, II = 16–28, V = 29–44, VI = 45–53 in his own numbering. Where the copy shows signs the edition does not read, the notes say so and the English shows a gap. Each line carries `witness_primary`, `copy_check` and `earlier_editions`.
+- **Earlier editions in the notes.** V. Scheil, *Recueil de travaux* 23 (1901), 18–22 (archive.org `recueildetravaux23masp`), and Clay 1922, p. 37. Both transliterate only col. I, the beginning of col. II and col. VI, which is why the Oracc edition is the copy text.
+- **Later versions.** Cited in notes for comparison only, each with tablet and line (K 2606, Berkshire Museum 7.6, VAT 10529, from the same Oracc export); nothing is restored from them.
+- **Refid convention.** `ETANA-WOH-OBM:{side}.{col}.{line}`, e.g. `ETANA-WOH-OBM:r.vi.6'`; later rounds add a witness code per tablet.
+- **Open checks.** A high-resolution photograph of the reverse (r v 14′, blank on the copy); the Old Babylonian tablet from Susa (RA 24, 1927), for which no usable scan has been found; an Assyriologist's review.
+
 ## Egyptian (extension)
 
 Beyond the PD basis (Sethe, Naville, Budge) already documented:
