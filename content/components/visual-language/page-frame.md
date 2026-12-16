@@ -22,7 +22,7 @@ weights — every template centred its own container at its own max-width.
 | **Frame** | the navbar's: `min(80rem, 90vw)`, centred | `main` 0.75rem + container 0.75rem |
 | **Text edge** | under the navbar logo (91 px at 1440) | 1.5rem (29 px at 390) — also the logo's edge |
 | **Side column** | ends at the navbar's right edge | after the content, full width |
-| **Reading measure** | 44rem, left-aligned on the frame edge | full width |
+| **Reading measure** | 44rem, left-aligned on the frame edge; on wiki, timeline, library, dispatch and tradition-hub pages too, with the side panel kept on the frame's right edge (since 2026-12) | full width |
 | **First line** | header `padding-top: 2.25rem` below `main`'s top (140 px at 1440) | 147 px at 390 |
 | **Headline** | `grammar-headline`, `clamp(2.25rem, 4.2vw, 3.5rem)`, weight 500 | same |
 | **Index header** | title, lede, rainbow dash; left-aligned; no hero section glyph | same |

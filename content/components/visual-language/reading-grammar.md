@@ -18,7 +18,7 @@ the page stylesheets rather than replacing them.
 | Rule | What it means on the page |
 | --- | --- |
 | **One accent** | The accent colour appears on inline links and on the "copied" state of a copy button. Nothing else. Rules, markers and controls are ink, muted ink or a hairline. |
-| **One metadata voice** | Every label, kicker, byline, attribution and sidebar heading is the `grammar-eyebrow`: iA Writer Quattro, 0.6875rem, letter-spaced caps, muted. Values set in the same face without the caps. |
+| **One metadata voice** | Every label, kicker, byline, attribution and sidebar heading is the `grammar-eyebrow`: iA Writer Quattro, 0.6875rem, letter-spaced caps, muted. Values set in the same face without the caps. Labels carry no colon: templates strip it from the translation string with `\| trim_end_matches(pat=":") \| trim`. |
 | **One control** | Every button is the `grammar-pill`: a 999px hairline pill in the mono face. Copy, Read, edit history, agent buttons, share, chapter navigation. |
 | **Serif means quotation** | Pulled quotes, library quotes, reference lists and the citation panels set in the citation serif. A quotation is a 2px muted rule on the left, no tint, no radius; its attribution speaks in the metadata voice. |
 | **Hairline rows, not cards** | Read Next, see also, sources, related books and chapter navigation are rows separated by subtle hairlines. The index pages keep their cards. |
@@ -77,7 +77,9 @@ production design.
 On wiki entries and timeline chapters an inline script in the page
 template places the contents list: inline after the summary on phones,
 and on desktop below the metadata block in the sidebar, above the share
-and agent controls. The template markup matches that desktop order. The
+and agent controls. Library books do the same since 2026-12: on phones
+an inline script in `library-book.html` moves the chapter list under the
+lede, where `toc-compact.js` folds it to one "Contents · N" row. The template markup matches that desktop order. The
 scroll-spy scrolls the sidebar, the list's real scroll container, so the
 current chapter stays in view.
 
