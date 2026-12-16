@@ -923,7 +923,9 @@ The oldest witness is the Old Babylonian **Morgan tablet**, MLC 1363 (Yale; CDLI
 - **Earlier editions in the notes.** V. Scheil, *Recueil de travaux* 23 (1901), 18–22 (archive.org `recueildetravaux23masp`), and Clay 1922, p. 37. Both transliterate only col. I, the beginning of col. II and col. VI, which is why the Oracc edition is the copy text.
 - **Later versions.** Cited in notes for comparison only, each with tablet and line (K 2606, Berkshire Museum 7.6, VAT 10529, from the same Oracc export); nothing is restored from them.
 - **Refid convention.** `ETANA-WOH-OBM:{side}.{col}.{line}`, e.g. `ETANA-WOH-OBM:r.vi.6'`; later rounds add a witness code per tablet.
-- **Open checks.** A high-resolution photograph of the reverse (r v 14′, blank on the copy); the Old Babylonian tablet from Susa (RA 24, 1927), for which no usable scan has been found; an Assyriologist's review.
+- **The Susa tablet (round 2, 2026-12).** Sb 9469 (Louvre) is in the same Oracc export as **X000001** ("Susa Tablet"; not under its museum number or CDLI P495757), 48 lines, `o 1–24`, `r 1′–24′`; it is chapter 2, refIds `ETANA-WOH-OBS:{side}.{line}`. The only drawing is V. Scheil, *Revue d'assyriologie* 24 (1927), 103–107, copy on p. 106 (PD); a scan of the article was found as a third-party PDF (samorini.it), used as a working image only. CDLI has no image, HathiTrust's run of RA stops at 1925, Gallica did not answer, and JSTOR is closed. Scheil numbers the lines as Oracc does.
+- **Convention (founder ruling 2026-12-16).** One sign lost inside a word that the same tablet fixes (Susa o 5, r 24′) is translated with "(?)"; the transliteration keeps `[x]`. Otherwise gaps stay gaps.
+- **Open checks.** A high-resolution photograph of the Morgan tablet's reverse (r v 14′, blank on the copy); a photograph of the Susa tablet; an Assyriologist's review.
 
 ## Egyptian (extension)
 
