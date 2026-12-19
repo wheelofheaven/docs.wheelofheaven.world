@@ -17,6 +17,7 @@ drawn from the API's page-only content graph.
 · [`static/js/knowledge-graph.js`](https://github.com/wheelofheaven/bifrost/blob/main/static/js/knowledge-graph.js)
 · [`sass/pages/_graph.scss`](https://github.com/wheelofheaven/bifrost/blob/main/sass/pages/_graph.scss)
 · www [`scripts/build_graph.py`](https://github.com/wheelofheaven/www.wheelofheaven.world/blob/main/scripts/build_graph.py)
+· www [`scripts/layout_graph.mjs`](https://github.com/wheelofheaven/www.wheelofheaven.world/blob/main/scripts/layout_graph.mjs)
 · www [`data/graph/topics.toml`](https://github.com/wheelofheaven/www.wheelofheaven.world/blob/main/data/graph/topics.toml)
 
 ## The data: `static/graph/graph.json`
@@ -47,28 +48,63 @@ that match no topic — which is the vocabulary's to-do list.
 
 ## The topic vocabulary
 
-Defined in `data/tags.toml`: one entry per slug, with `name`,
+Defined in `data/graph/topics.toml`: one entry per slug, with `name`,
 `kind` (theme, tradition, figure, method, science, future), a one-sentence
 `description`, `broader` parents, an optional defining wiki `page`, and
 lower-case `match` phrases (whole-word). Add the entry, run `mise run
 graph`, read the report. Keep match terms specific: a bare "greek" or
 "bible" files hundreds of pages under the wrong hub.
 
+## The layout: `view.json` and `detail.json`
+
+`build_graph.py` ends by running `scripts/layout_graph.mjs` (Node, no
+dependencies, about two seconds). It works out every position at build time, so
+the browser lays out nothing and the page opens settled, on a phone too. It is
+deterministic: an unchanged graph gives an unchanged file.
+
+1. Topics alone, spread by how many pages they share.
+2. Pages, claims and sources cited at least twice settle around them.
+3. Overlapping dots are pushed apart.
+4. Anything with a single link is set around its one neighbour (a tradition
+   wears a crown of its books). Sources only one page cites are set around that
+   page and start hidden; showing them moves nothing.
+
+| File | What |
+|---|---|
+| `static/graph/view.json` | The first frame: nodes with position, radius and icon; links as index triples. About 90 KB gzipped. |
+| `static/graph/detail.json` | Fetched once the page is idle: descriptions, other names for the search, icon outlines. |
+
+Both carry the same `build` stamp. The page ignores a `detail.json` from another
+build and fetches it again. All three files in `static/graph/` are committed,
+because the Cloudflare build runs Zola only.
+
+Icons come from `data/icons.json`: a library book carries its tradition's, an
+encyclopedia entry its category's, a topic its own (`bindings.topic`; add one
+when adding a topic, or it falls back to a tag).
+
 ## The renderer
 
-A canvas, no libraries. The layout is the d3-force model hand-rolled:
-Barnes–Hut many-body repulsion (topics carry the most charge, so hubs
-spread out), springs weakened by degree, a weak centre pull, ~300 ticks
-from a deterministic sunflower start — the same picture on every visit.
-Labels are placed by priority (focus and neighbours, then topics, then
-pages by degree) on a screen-space occupancy grid, so they never overlap.
+`knowledge-graph.js` only draws, on a canvas, with no libraries. On an upright
+canvas the wide layout is turned on its side. Names sit under their dots, or
+above or beside them where there is room, and never under a control.
 
-Interaction: drag to pan; ⌘/Ctrl + wheel or pinch to zoom (plain wheel
-scrolls the page and shows a hint; full screen zooms on any wheel); tap a
-node for its card and lit neighbourhood; legend chips hide/show kinds;
-search selects; `#node=<id>` deep-links; Escape closes. Colours are CSS
-tokens (`--kg-<kind>`) per theme. The site's corner FABs are hidden on
-this page; the graph has its own search.
+| Gesture | Does |
+|---|---|
+| Drag, flick, pinch | Move and zoom |
+| ⌘/Ctrl + wheel | Zoom (a plain wheel scrolls the page; in full screen any wheel zooms) |
+| Click or tap a dot | Card with its neighbours grouped by relation; the view frames the neighbourhood |
+| Double-click | Open the page; on empty ground, zoom in |
+| Drag a dot (mouse) | Pull it; everything springs back |
+| Legend chip | Hide or show a kind; resting on one lights that kind |
+| *Every source* | Also show the sources only one page cites |
+| Search | By title, other name or author, ignoring diacritics; arrow keys and Enter |
+| `+` `-` `0` | Zoom and whole graph, while the figure has focus or is full screen |
+| Escape | Close the card, then leave full screen |
+
+`#node=<id>` deep-links to a dot. Each selection is a step in the browser
+history. *Export* saves the graph as filtered and selected, as PNG or SVG, or
+the data as JSON. Colours are CSS tokens (`--kg-<kind>`) per theme on
+`.graph-page`. The site's corner FABs are hidden on this page.
 
 ## Distribution
 
