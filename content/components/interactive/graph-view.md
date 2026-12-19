@@ -95,15 +95,20 @@ above or beside them where there is room, and never under a control.
 | Click or tap a dot | Card with its neighbours grouped by relation; the view frames the neighbourhood |
 | Double-click | Open the page; on empty ground, zoom in |
 | Drag a dot (mouse) | Pull it; everything springs back |
-| Legend chip | Hide or show a kind; resting on one lights that kind |
-| *Every source* | Also show the sources only one page cites |
+| Show | A strip of the kinds' icons that opens into a list: switch a kind off, or rest on one to light it. *Every source* adds the sources only one page cites |
 | Search | By title, other name or author, ignoring diacritics; arrow keys and Enter |
 | `+` `-` `0` | Zoom and whole graph, while the figure has focus or is full screen |
 | Escape | Close the card, then leave full screen |
 
 `#node=<id>` deep-links to a dot. Each selection is a step in the browser
 history. *Export* saves the graph as filtered and selected, as PNG or SVG, or
-the data as JSON. Colours are CSS tokens (`--kg-<kind>`) per theme on
+the data as JSON.
+
+The controls sit on a busy canvas, so they bring their own surface, edge and
+shadow (`--kg-raised`, `--kg-panel`, `--kg-line`, `--kg-shadow`): the site's
+`--color-border` is nearly invisible in the dark theme. Each group has at most
+one filled button. A kind's icon is its site section's, named by `section` in
+`data/graph/ontology.toml`. Colours are CSS tokens (`--kg-<kind>`) per theme on
 `.graph-page`. The site's corner FABs are hidden on this page.
 
 ## Distribution
