@@ -440,8 +440,10 @@ editions.**
   markup converted to house notation only (`work/scripts/parse_col.py`,
   `build_source.py` / `build_source2.py` in the book folder); sign
   values, breaks and restorations are the edition's and are labelled
-  as such. Column I (46 lines, round 1, 2026-12-14) and column II
-  (87 lines, round 2, 2026-12-19) are released, Provisional.
+  as such. Column I (46 lines, round 1, 2026-12-14), column II
+  (87 lines, round 2, 2026-12-19) and columns III–IV with the colophon
+  and tablet B (106 lines, round 3, 2026-12-19) are released,
+  Provisional: 239 lines, all that survives.
 - **Licence.** Transliteration and cuneiform columns CC BY 4.0 with
   credit (the dataset builder adds it per column); translation, notes
   and glossary CC0.
@@ -452,16 +454,37 @@ editions.**
 - **Conventions (founder rulings 2026-12-14/19).** The edition's
   restorations are bracketed in the English; within one word the
   whole English word is bracketed, but where one written group holds
-  several English words (the connective *nu* with enclitics, as
-  [n]a-aš) only the restored element's English is. "[…]" marks lost
+  several English words (the connective *nu*, enclitic pronouns and
+  particles, the enclitic -*a*) only the restored element's English
+  is. No quotation marks where a speech's ends are lost; {d}UTU "the
+  Sun-god", {d}EN.KI "Enki"; the colophon's song name GÁxÈ.A and the
+  logographic scribal names are printed as written. "[…]" marks lost
   text and "…" an unread word. {d}IM, {d}10 and {d}IŠKUR are all "the
   Storm-god"; {d}A.A is "Ea" (inferred from TLHdig's lemma fields in
   column IV). Words not yet understood stay in Hittite. No reference
   English.
+- **Tablet B (KUB 36.1).** Its right column runs beside A iii 26′–38′
+  with different wording in places, so it is given as its own lines
+  (`EMRG-WOH-B:{n}p`); each A line names its B parallel, paired by
+  shared words or else by TLHdig clause id (`clb id`, one series for
+  A and B; `clb nr`, the edition line number, is on A only). Where B
+  preserves signs TLHdig restores on A, the line is
+  `primary-with-fills` and the English keeps the words in [ ]. B's
+  left column (`EMRG-WOH-B:L{n}p`) cannot be placed (TLHdig).
+- **Primed and joined lines.** Columns III–IV use TLHdig Beta 0.4's
+  column numbering (`EMRG-WOH-III:62pp` = iii 62″); for lines on
+  joined pieces TLHdig gives the piece's own number and the column's,
+  and the column's is used. In TLHdig, `<space/>` inside a break is a
+  width estimate, not blank surface; a `<gap>` without `t="line"`
+  marks something on the line itself.
+- **Reader format.** A segment's `preceding_lacuna` must be an object
+  (`type`, `text`, `approx_lines_missing`, `i18n.en`), not a string:
+  the library template reads `.text` and fails the whole build on a
+  string.
 - **Open checks.** A Hittitologist's review (no Hittite dictionary
   was reachable; meanings rest on TLHdig's glosses); the check of
   line structure against the Mainz Fotoarchiv photographs (read only,
-  never republished); columns III–IV and tablet B.
+  never republished).
 
 ### PD transliterations
 
