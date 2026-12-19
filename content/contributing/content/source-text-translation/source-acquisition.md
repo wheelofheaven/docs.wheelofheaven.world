@@ -420,9 +420,48 @@ editions.**
   [acquisition-program licence policy](@/contributing/content/library-acquisition.md#source-licence-classes).
 - **URL.** <https://hethport.net/txhet_myth/textindex.php> (the old
   hethport.uni-wuerzburg.de URLs redirect here).
-- **Refid convention.** `{CODE}-{tablet}:{line}` with the CTH
-  number recorded in `_meta.json.composition`, e.g.
-  `EMRG-1:18` (CTH 344 Song of Emergence).
+- **Refid convention.** `{CODE}-WOH-{column}:{line}` by the
+  tablet's physical column and line, with the CTH number recorded in
+  `_meta.json.composition`, e.g. `EMRG-WOH-I:9` = KUB 33.120 i 9
+  (CTH 344 Song of Emergence); primed lines take `p`
+  (`EMRG-WOH-III:27p`).
+- **Open licensed alternative: TLHdig.** The edition pages state no
+  licence, but the edition's data is deposited in TLHdig Beta 0.4
+  (G. Müller, D. Prechel, E. Rieken, D. Schwemer 2026; Zenodo
+  doi:10.5281/zenodo.24373727) under **CC BY 4.0**: one AOxml file
+  per manuscript in `CTH 344_XML_MYTH/`, with physical column and
+  line numbers, break and damage marks per sign, a Unicode cuneiform
+  rendering (`cu=`) and per-word lemma fields (`mrp`, German glosses).
+
+### Song of Emergence from TLHdig (`song-of-emergence-woh`)
+
+- **Copy text.** Tablet A, KBo 52.10+ = KUB 33.120+ (Ḫattuša, New
+  Hittite copy, the oldest and fullest witness), from TLHdig Beta 0.4,
+  markup converted to house notation only (`work/scripts/parse_col.py`,
+  `build_source.py` / `build_source2.py` in the book folder); sign
+  values, breaks and restorations are the edition's and are labelled
+  as such. Column I (46 lines, round 1, 2026-12-14) and column II
+  (87 lines, round 2, 2026-12-19) are released, Provisional.
+- **Licence.** Transliteration and cuneiform columns CC BY 4.0 with
+  credit (the dataset builder adds it per column); translation, notes
+  and glossary CC0.
+- **Paragraphs.** Segments follow the edition's § numbers (§ 1–8 in
+  column I, § 9′–17′ in column II), read from the edition's page for
+  tablet A; they coincide with the tablet's rulings as TLHdig records
+  them. Segment labels say only what the English says.
+- **Conventions (founder rulings 2026-12-14/19).** The edition's
+  restorations are bracketed in the English; within one word the
+  whole English word is bracketed, but where one written group holds
+  several English words (the connective *nu* with enclitics, as
+  [n]a-aš) only the restored element's English is. "[…]" marks lost
+  text and "…" an unread word. {d}IM, {d}10 and {d}IŠKUR are all "the
+  Storm-god"; {d}A.A is "Ea" (inferred from TLHdig's lemma fields in
+  column IV). Words not yet understood stay in Hittite. No reference
+  English.
+- **Open checks.** A Hittitologist's review (no Hittite dictionary
+  was reachable; meanings rest on TLHdig's glosses); the check of
+  line structure against the Mainz Fotoarchiv photographs (read only,
+  never republished); columns III–IV and tablet B.
 
 ### PD transliterations
 
