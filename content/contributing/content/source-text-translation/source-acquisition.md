@@ -429,7 +429,7 @@ editions.**
   licence, but the edition's data is deposited in TLHdig Beta 0.4
   (G. Müller, D. Prechel, E. Rieken, D. Schwemer 2026; Zenodo
   doi:10.5281/zenodo.24373727) under **CC BY 4.0**: one AOxml file
-  per manuscript in `CTH 344_XML_MYTH/`, with physical column and
+  per manuscript in `CTH 344_XML_MYTH/`, `CTH 345_XML_MYTH/` etc., with physical column and
   line numbers, break and damage marks per sign, a Unicode cuneiform
   rendering (`cu=`) and per-word lemma fields (`mrp`, German glosses).
 
@@ -486,6 +486,43 @@ editions.**
   line structure against the Mainz Fotoarchiv photographs (read only,
   never republished).
 
+### Song of Ullikummi from TLHdig (`song-of-ullikummi-woh`)
+
+- **Copy text and other copies.** The song survives on several
+  copies of each tablet (TLHdig `CTH 345_XML_MYTH/`). Per tablet,
+  exemplar A is the copy text (all Hittite copies are New Hittite,
+  so the fullest is taken). By founder ruling (2026-12-19) a
+  duplicate's line is given as its own line **only where A is lost**:
+  the stretches are found by TLHdig clause id (`clb id`, one series
+  for every copy of a tablet), and where two copies cover a stretch
+  the one with more preserved signs carries the text
+  (`ULLI-WOH-1C.II:18` = copy C, column II, line 18). Where A and a
+  copy both survive, the copy's line is in `duplicates[]`; a clause
+  the edition marks "Kolon fehlt in A" is a variant of A, given in a
+  note, not as a line. Tablet I (204 lines: A 153, B and C 51) was
+  released Provisional on 2026-12-19; Tablets II and III follow, one
+  tablet per round.
+- **Fills, matched sign by sign.** A fill records signs the edition
+  restores on A that another copy preserves. The builder
+  (`work/scripts/build_u1.py`) compares the two words sign by sign
+  (separators ignored, so B's two-word "GIŠ {d}INANNA" matches A's
+  "GIŠ.{d}INANNA") and credits every copy that preserves the most;
+  a spelling difference (A [KUR-ma] against C KUR-TI-ma) is not a
+  fill but a note. Reviewers check each fill against the copy's line.
+- **TLHdig file quirks.** `KUB 33.98.xml` (copy B unjoined) is
+  malformed; its text is taken from the joined `KUB 33.98+.xml` and
+  only its clause ids from the unjoined file. Labels may put the
+  column first ("Vs. II 12/1′") or carry a letter ("Vs. I 10a");
+  `ras_in`/`ras_fin` (written over an erasure, house `*x*`),
+  `<surpl c>` (superfluous sign), `<c type="sign">` and
+  `AO:ParagrNr c="Kolophon"` also occur. All are handled in
+  `work/scripts/parse_any.py`.
+- **Review files** go in `work/reviews/`, not beside the chapters:
+  the dataset builder reads every `chapter-*.json` in the book folder.
+- **Hurrian version** (CTH 345.II): recorded in `_meta.json`, not
+  translated (founder ruling); KUB 45.64+ is in Middle Hittite
+  script, the oldest Ullikummi witness.
+
 ### PD transliterations
 
 - **E. Forrer, *Die Boghazköi-Texte in Umschrift* (1922/1926).**
@@ -496,8 +533,14 @@ editions.**
 
 ### Reference scholarly editions
 
-- **Güterbock, *Kumarbi* (1946) + *JCS* Ullikummi edition
-  (1951–52).** Copyrighted; URAA-restored.
+- **Güterbock, *Kumarbi* (1946).** Published abroad (Zurich/Istanbul):
+  copyrighted, URAA-restored.
+- **Güterbock, "The Song of Ullikummi", *JCS* 5 (1951) 135–161 and
+  6 (1952) 8–42 (also New Haven 1952).** First published in the US;
+  no renewal found in the 1978–1981 renewal records (NYPL
+  `cce-renewals`, checked 2026-12-19), so US public domain by
+  non-renewal. Collation aid only (founder ruling); no open scan
+  found yet.
 - **Hoffner, *Hittite Myths* (2nd ed., 1998).** Copyrighted.
 
 **Known gap: CTH 789 (Song of Release).** The only open edition
