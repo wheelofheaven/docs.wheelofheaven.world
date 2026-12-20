@@ -127,6 +127,14 @@ Chinese, Japanese and Korean lines have no word pairs and keep their `--whole` f
 
 Opening or closing the interlinear view keeps the passage being read at its place on the screen (`keepReadingPlace()`).
 
+## Words kept in the original language
+
+A translation marks a word it keeps in the original language with asterisks: `the *tiyarit*`.
+`formatted_text(..., emphasis=true)` escapes the text and turns each pair around a word or phrase into `<em>`; `render_verse` sets it for translations only.
+A lone asterisk is a footnote mark ("Mammon*") and is printed as it stands.
+Do not set `emphasis` for source text, where an asterisk is a sign of the edition.
+The `library` and `scripture` shortcodes, the source-sheet page and the `/ref/` passage page (`WohRefs.line()`) follow the same rule.
+
 ## Canon scripture citations
 
 The three Raëlian canon books cite scripture inline, for example "(Exodus, III-2)".

@@ -392,7 +392,7 @@ Examples:
 | `n` | number | Paragraph number (1-indexed) |
 | `speaker` | string | Who is speaking (Narrator, Yahweh, etc.) |
 | `text` | string | Original-language text |
-| `i18n` | object | Translations keyed by language code |
+| `i18n` | object | Translations keyed by language code. Plain text, except that `*word*` marks a word kept in the original language and is shown in italics; a lone `*` is a footnote mark |
 | `refId` | string | Canonical reference ID |
 | `kind` | string | Optional `body` (default), `title`, `continuation`, or `note` (an editorial caption or footnote: shown small, no portrait, not read aloud) |
 | `attachTo` | number | Optional, with `kind: note`: the `n` of the unit the note explains; the reader shows the note right after that unit, while the note keeps its own address (TBWTT 5:44 → 5:40) |
