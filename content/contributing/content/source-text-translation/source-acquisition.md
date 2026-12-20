@@ -503,8 +503,15 @@ editions.**
   its text runs on (Tablet II: "Die Kola 45-54 sind in A nicht
   vorhanden", C iv 12–17). Tablet I (204 lines: A 153, B and C 51) was
   released Provisional on 2026-12-19, Tablet II (129 lines: A 121, B 8
-  for the lost opening; `work/scripts/build_u2.py`) on 2026-12-20;
-  Tablet III follows.
+  for the lost opening; `work/scripts/build_u2.py`) on 2026-12-20, and
+  Tablet III (235 lines: A 205, F 11 and B 2 where A is lost, and the
+  unplaced fragment CTH 345.I.3.2 with 17 lines; `work/scripts/build_u3.py`)
+  the same day. The unplaced fragment has its own clause series and is
+  given at the end of the chapter, unpaired; where it resembles lines
+  of A, the note says so without placing it. TLHdig's per-line piece
+  numbers (€n) do not always follow the piece list in the file header
+  (for Tablet III the header's €2 is an 11-line fragment with other
+  text): Tablet III's witnesses give the €n, not a publication number.
 - **Restored person endings (founder rulings 2026-12-20).** When the
   edition restores the verb ending that carries the subject, the
   English pronoun goes inside the bracket ("[he carried]"); when the
@@ -513,6 +520,11 @@ editions.**
   person; "(he)" only where English supplies a subject nothing written
   carries. A left-edge line TLHdig leaves unnumbered ("{€4} lk. Rd.")
   is numbered 1.
+- **Further notation (founder rulings 2026-12-20, from Tablet III).**
+  Where a clause begins in a break, no pronoun is supplied. A one-sign
+  enclitic whose sign is partly restored is bracketed ("[and]",
+  "[him]"); Tablets I–II were aligned. A (?) outside a bracket marks a
+  doubtful restoration, inside it a doubtful meaning ("[divided(?)]").
 - **Fills, matched sign by sign.** A fill records signs the edition
   restores on A that another copy preserves. The builder
   (`work/scripts/build_u1.py`) compares the two words sign by sign
