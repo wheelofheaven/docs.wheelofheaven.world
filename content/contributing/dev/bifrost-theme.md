@@ -137,6 +137,9 @@ assets CDN.
 |--------|---------|
 | `navbar.js` | Navigation behavior |
 | `search.js` | Client-side search |
+| `note-peek.js` | Preview of footnotes and citations |
+| `sources-index.js` | Filters, order and row contents of the Sources page |
+| `library-labels.js` | The reader tools' words in the page's language |
 | `library-reader.js` | Book reading UI |
 | `library-storage.js` | Persistence layer |
 | `library-study-tools.js` | Bookmarks, highlights |
@@ -230,7 +233,7 @@ Entry points are declared in `themes/bifrost/scripts/bundle.js`:
 | Bundle | Loaded | Contains |
 |---|---|---|
 | `core.bundle.js` | every page, `?h=<contenthash>` | navbar, search-loader, reading-list, notification-stack, pwa, toc-scroll-spy, cite-copy, … |
-| `search.bundle.js` | lazy, on first search interaction, `?v=N` | `vendor/fuse.min.js`, `search.js` |
+| `search.bundle.js` | lazy, on first search interaction, `?v=N` | `search.js` |
 | `webmcp.bundle.js` | lazy, only when `document.modelContext` / `navigator.modelContext` exists (agentic browsers, readiness scanners), `?v=N` | `webmcp.js` — 8 page-level WebMCP tools + the 9 MCP server tools proxied |
 | `library.bundle.js` | library pages | library-storage, library-reader, … |
 

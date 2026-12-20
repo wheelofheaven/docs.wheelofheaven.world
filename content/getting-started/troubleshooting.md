@@ -212,15 +212,15 @@ reasons. Safe to ignore for now.
 
 ### Search results are stale
 
-The search index (`/search_index.en.json`) is generated at build time.
+The search data (`/search-index/`, `/<language>/search-index/`) is generated at build time and cached for an hour.
 Hard-refresh to get the new one. The dev server regenerates it on
 content changes; if you're running a long-lived dev session, restart
 `mise run serve`.
 
 ### Search returns nothing for a known-good query
 
-The search index uses Zola's `truncate_content_length` (set to 2000 in
-`config.toml`) which trims the body. Long-tail terms deep inside a
+The search data holds the first 1,800 characters of a page's text, plus all
+its headings. Long-tail terms deep inside a
 page may not be indexed. Try a shorter or more distinctive query.
 
 ## When the symptom isn't here

@@ -10,7 +10,7 @@ sort_by = "weight"
 - **Theme:** `docs-theme` — a small new theme in this repo that imports
   Bifrost's design tokens via SCSS so palette + typography stay in sync
   with the [reading site](https://www.wheelofheaven.world)
-- **Search:** [Fuse.js](https://fusejs.io/) (Cmd/Ctrl-K to focus)
+- **Search:** client-side, one data file per language (`/` or Cmd/Ctrl-`/` to open)
 - **Hosting:** Cloudflare Pages, built directly from `main`
 
 Source: [github.com/wheelofheaven/docs.wheelofheaven.world](https://github.com/wheelofheaven/docs.wheelofheaven.world).

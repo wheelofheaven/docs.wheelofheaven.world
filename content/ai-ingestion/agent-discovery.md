@@ -354,7 +354,7 @@ tools. Ordinary visitors download the stub alone.
 
 | Family | Tools | Notes |
 |---|---|---|
-| Page-level (8) | `search_site`, `get_current_page`, `get_page_text`, `fetch_entry`, `list_sections`, `cite_current_page`, `open_page`, `switch_language` | `search_site` reuses the site's own Fuse index and filters to the reader's language; `fetch_entry` reads the page's [JSON API twin](@/architecture/sites/api.md); `cite_current_page` returns what the Cite widget renders. |
+| Page-level (8) | `search_site`, `get_current_page`, `get_page_text`, `fetch_entry`, `list_sections`, `cite_current_page`, `open_page`, `switch_language` | `search_site` reuses the site's own search data and filters to the reader's language; `fetch_entry` reads the page's [JSON API twin](@/architecture/sites/api.md); `cite_current_page` returns what the Cite widget renders. |
 | MCP server (9) | `search_corpus`, `get_entry`, `get_passage`, `get_source`, `compare_traditions`, `query_graph`, `get_interpretation`, `get_method`, `get_glossary_term` | Same names and schemas as the server's `tools/list`; `execute` is a Streamable HTTP call to `mcp.wheelofheaven.world`. The session is opened lazily on the first call, so registering costs no network. |
 
 Every tool carries `readOnlyHint: true` except `open_page` and

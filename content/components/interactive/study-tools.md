@@ -129,6 +129,13 @@ is preserved.
 Editing from My Study Notes returns to that list without jumping the book
 to the paragraph first.
 
+## Languages
+
+The scripts are written in English, and the English words are the keys.
+`data/reader-labels.json` in the website repository holds the other nine languages; `templates/library-book.html` prints the table of the page's language, and `wohLabel('Save note')` (`library-labels.js`) looks a word up in it.
+A word without a translation stays English.
+The template uses the same table: `{{ L["Licensing"] | default(value="Licensing") }}`.
+
 ## Live examples
 
 - **Library book reader** — open any chapter, e.g.

@@ -57,7 +57,7 @@ mise run clean    # remove build artifacts
 
 ### Search
 
-Client-side search using Fuse.js. Index includes all content sections.
+Client-side search over one data file per language, covering all content sections.
 Keyboard shortcut: `/`.
 Results are in the reader's language; see
 [Navigation and search](../../../components/interactive/navigation-search/).

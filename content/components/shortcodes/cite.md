@@ -25,8 +25,20 @@ Genesis{{/* cite(id="sefaria", text="[1]", title="Genesis 2:7") */}}.
 | Param   | Type    | Required | Default       | What                                                  |
 |---------|---------|----------|---------------|-------------------------------------------------------|
 | `id`    | string  | yes      | —             | Anchors to `#ref-<id>` — must match a reference entry, usually a stable source ID. |
-| `text`  | string  | no       | `[<id>]`      | The visible marker label.                              |
+| `text`  | string  | no       | `[<id>]`      | Label for a source that is not in the page's reference list. Otherwise the number is looked up, so it always matches the list. |
 | `title` | string  | no       | `"Reference"` | Tooltip text on hover.                                 |
+
+## Numbering and links
+
+The marker shows the position of the source in the page's `references`, whatever `text` says.
+A source that the page cites but does not list links to its record at `/sources/<id>/` instead.
+
+## Preview
+
+With a mouse or the keyboard, the entry shows beside the marker (`static/js/note-peek.js`).
+On a touch screen the first tap shows it, with a link to the list.
+The way back from the list returns to the marker the reader came from.
+Footnotes behave the same way.
 
 ## Output
 

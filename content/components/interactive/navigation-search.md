@@ -55,9 +55,18 @@ Search changes require rebuilding both bundles and advancing the manual cache ve
 
 ### Language and matching
 
-`search_index.en.json` holds the pages of every language.
-`search.js` builds one Fuse index per language on demand: the pages in the reader's language plus the English pages without a translation.
-If a term finds nothing there, the English pages are searched.
+Each language has its own data file: `/search-index/` for English and `/<language>/search-index/` for the others.
+They are written by `templates/search-index.html` from one stub page per language (`content/search-index.md`, `content/<language>/search-index.md`) and served as JSON through `static/_headers`.
+A record holds the address, title, description, headings and the opening of the text; the questions of the FAQ and, in English, the bibliography are added as records of their own.
+A reader downloads the file of their language, and the English one for the pages without a translation.
+
+Every word of the query must occur in a page.
+Where it occurs decides the order: title, heading, description, then text, with rare words counting for more.
+If no page has all the words, the ones with most of them are shown.
+A word that occurs nowhere on the site is taken as a misspelling of the closest one that does ("utnapishtm" finds Utnapishtim).
+A result whose best match is a heading links to that heading.
+The address of a passage ("Genesis 1:26", "TBWTT-2:58") shows the passage itself above the results.
+Enter opens the first result, and Show more adds the next ones.
 Accents are ignored in both the query and the text ("raelism" finds Raëlism), and suggestions show the translated page titles.
 
 `window.wohSearchFor(words)` opens the site search with the words filled in; the 404 page and the empty state of the index pages use it.

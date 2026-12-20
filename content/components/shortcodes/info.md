@@ -32,6 +32,8 @@ literal assertion.
 The body renders through Tera's `markdown` filter so multi-paragraph
 callouts work.
 
+The title is a label, not a heading, so a box never breaks the page outline.
+
 ## Related
 
 - [Content → wiki-shortcodes](../../content/wiki-shortcodes/) — `.wiki-info-box` styling.
