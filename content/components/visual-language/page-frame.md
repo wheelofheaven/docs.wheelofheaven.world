@@ -29,7 +29,7 @@ weights — every template centred its own container at its own max-width.
 | **Breadcrumb** | footer brand column ([Breadcrumbs](../../chrome/breadcrumbs/)) | same |
 | **Side panels** | wiki / timeline / library asides: no fill, no border — a column of the page | same |
 
-Templates on the frame: about, info pages, FAQ, contact, author,
+Templates on the frame: source sheets (since 2026-12-20), about, info pages, FAQ, contact, author,
 contributors (index + page), articles and newsroom (index + page), wiki
 (index + page), library (index + book), timeline ages, sources (index +
 record), tradition hubs (index + hub), datasets (index + page), read,

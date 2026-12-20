@@ -74,3 +74,11 @@ Each badge carries its review tier's hue on the border and the dot.
 On the light theme the label itself reads in `--color-text-muted`: as
 text on white the tier hues measured between 2.4:1 and 3.9:1, under the
 4.5:1 minimum. The dark theme's lighter shades pass and are unchanged.
+
+## No jump while loading (2026-12-20)
+
+`partials/notification-stack.html` ends with a small inline script on
+translated pages. Before the first paint it hides the notice if it was
+dismissed, or publishes its real height as `--notification-stack-h`.
+`notification-stack.js` takes over once it has loaded. Without the inline
+step the page was laid out on an estimate and moved afterwards.

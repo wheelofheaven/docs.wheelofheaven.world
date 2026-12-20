@@ -109,7 +109,7 @@ mise run relatedness      # or: python3 scripts/build_relatedness_layout.py
 | `.relatedness-graph__dot--center`       | The subject — filled cyan.                                  |
 | `.relatedness-graph__dot--context`      | Second-degree node — small, unlabelled, unlinked.           |
 | `.relatedness-graph__label`             | Node label. Carries a background-coloured stroke knockout so it stays legible where it crosses an edge. |
-| `.relatedness-graph__full`              | Link out to the full graph. Sits **outside** the figure, which is `aria-hidden`. |
+| `.relatedness-graph__full`              | Link to this page's own node on /graph/ (`#node=/wiki/…/`). Sits **outside** the figure, which is `aria-hidden`. |
 
 ## Layout & behaviour
 
