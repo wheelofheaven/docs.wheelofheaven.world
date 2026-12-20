@@ -24,6 +24,19 @@ paragraph's lower edge, without reserving a column of text width.
 Visibility is gated by the parent `.library-book__para-actions` — buttons
 appear on paragraph selection (`opacity: 0 → 1`).
 
+The pill is empty in the page as built. `fillParagraphActions()` in
+`library-book.html` copies the buttons from `#library-para-actions` the
+first time a paragraph is selected, then fires `woh:para-actions` on
+`document` with the paragraph as `detail`; `library-study-tools.js` and
+`library-connections.js` add their buttons on that event. Any script that
+selects a paragraph itself must call `window.fillParagraphActions(para)`
+first. Building them for every verse cost Genesis 37,000 elements.
+
+Saved passages stay recognisable without being selected:
+`.library-book__paragraph--bookmarked` shows a ribbon beside the verse
+number, `--noted` a small sheet. `markParagraphs()` keeps both in step
+with storage.
+
 The bookmark icon is outlined when unsaved and filled when bookmarked.
 It uses the theme's text colour without a coloured circular background,
 including on hover, so its shape remains clear in light and dark themes.

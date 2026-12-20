@@ -117,6 +117,16 @@ The reader resolves `kindByLang[detected_lang]` before `kind`, so translated par
 `render_verse` accepts optional `preserve_paragraph_breaks` (default false); the book template supplies `book_data.preserveParagraphBreaks[detected_lang]` to retain blank-line breaks within translated reference units.
 Verses with notes render an always-visible bracketed commentary marker at the end of the translated line; see [Study tools → Commentary marker](@/components/interactive/study-tools.md#commentary-marker-editorial-notes).
 
+## Original lines and their word pairs
+
+`render_verse` writes the original line and its transliteration as two whole lines inside `.library-book__interlinear-row[data-pairs]`.
+`splitInterlinear()` in `library-book.html` cuts them into `.library-book__interlinear-word` columns the first time the interlinear view is shown, then removes `data-pairs`.
+Words are divided at the space; `data-pairs="uga"` divides at the Ugaritic word divider.
+Code that needs the columns must call `splitInterlinear()` first.
+Chinese, Japanese and Korean lines have no word pairs and keep their `--whole` form.
+
+Opening or closing the interlinear view keeps the passage being read at its place on the screen (`keepReadingPlace()`).
+
 ## Canon scripture citations
 
 The three Raëlian canon books cite scripture inline, for example "(Exodus, III-2)".

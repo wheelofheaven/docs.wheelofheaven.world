@@ -94,6 +94,24 @@ Below that breakpoint, the existing script moves Contents after the article
 summary; the labeled mobile Contents button also remains available.
 The page classification is now below the main title rather than in metadata.
 
+## `.library-search` — find in this book
+
+A field in the Read section of the book sidebar (`library-search.js`).
+Words are found as they are typed, ignoring case, accents, Hebrew points
+and the shape of apostrophes. `1:5` and Enter goes to the verse. The
+original or reference line is searched only while it is shown.
+
+While there are matches, `.library-search-bar` floats over the text with
+the count, previous, next and clear. The first match shown is the first
+one from the reader's place on. Matches are painted with the CSS Custom
+Highlight API (`::highlight(library-search)` and
+`::highlight(library-search-current)`), so the text is never rewritten; a
+browser without it still marks the verse (`.library-book__paragraph--found`).
+
+Book pages have their own rows in the keyboard shortcuts dialog (`?`):
+`j`/`k` passages, `n`/`p` chapters, `o` original text, `b` bookmarks the
+selected passage, or the page when none is selected.
+
 ## `.bookmark-btn` / Continue panel
 
 Inline bookmark button and the overlay card that gathers everything a
