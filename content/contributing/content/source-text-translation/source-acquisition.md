@@ -512,6 +512,10 @@ editions.**
   numbers (€n) do not always follow the piece list in the file header
   (for Tablet III the header's €2 is an 11-line fragment with other
   text): Tablet III's witnesses give the €n, not a publication number.
+  The seven small unplaced fragments CTH 345.I.4–I.10 (65 lines, one
+  manuscript each; `work/scripts/build_u4.py`) are chapter 4, released
+  the same day (`ULLI-WOH-4.I4:1p` = fragment I.4, line 1′). Each is
+  read alone: nothing is restored or identified from another fragment.
 - **Restored person endings (founder rulings 2026-12-20).** When the
   edition restores the verb ending that carries the subject, the
   English pronoun goes inside the bracket ("[he carried]"); when the
@@ -525,6 +529,11 @@ editions.**
   enclitic whose sign is partly restored is bracketed ("[and]",
   "[him]"); Tablets I–II were aligned. A (?) outside a bracket marks a
   doubtful restoration, inside it a doubtful meaning ("[divided(?)]").
+- **Word-beginnings (founder ruling 2026-12-20, from the fragments).**
+  Where the edition leaves a word open after its first sign or signs
+  and the word is not certain, the English keeps the Hittite
+  ("*ne[pi](?)*-…") and the note names the likely word. Tablet III was
+  aligned; Tablets I–II print such beginnings as "…".
 - **Fills, matched sign by sign.** A fill records signs the edition
   restores on A that another copy preserves. The builder
   (`work/scripts/build_u1.py`) compares the two words sign by sign
