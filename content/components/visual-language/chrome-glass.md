@@ -104,8 +104,13 @@ same treatment over a dark backdrop:
 
 | | Behaviour | Examples |
 |---|---|---|
-| **Chrome** | Dissolves — the glyphs carry the meaning, not the fill | `.navbar`, `.search-fab`, `.to-top`, `.map-zoom-controls__button` |
+| **Chrome** | Dissolves — the glyphs carry the meaning, not the fill | `.navbar`, `.search-fab`, `.to-top` |
 | **Panels** | Keep enough body to stay readable | `.kg__card`, `.kg__results` (on /graph/), `.claim-note`, `.snackbar` |
+| **Raised controls** | Opaque or nearly so, with an edge and a shadow: they lie on a busy drawing | `.map-zoom-controls__group`, the controls on /graph/ |
+
+Raised controls use the tokens in `sass/themes/_raised.scss`
+(`--raised-bg`, `--raised-panel`, `--raised-line`, `--raised-press`,
+`--raised-shadow`, `--raised-shadow-deep`), not this mixin.
 
 The site already draws this line: the "Chrome over a hero" block in
 [`pages/_home.scss`](https://github.com/wheelofheaven/bifrost/blob/main/sass/pages/_home.scss)
@@ -137,7 +142,6 @@ no-`backdrop-filter` fallbacks for any token you introduce — the
 | Surface | Radius | Tint |
 |---|---|---|
 | `.navbar` | `1rem` | shared (inline, predates the mixin) |
-| `.map-zoom-controls__button` | `0.5rem` | shared |
 
 The navbar, search modal, dropdowns and glossary tooltip still inline
 the recipe rather than calling the mixin; adopting it there is a

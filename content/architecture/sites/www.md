@@ -59,6 +59,15 @@ mise run clean    # remove build artifacts
 
 Client-side search using Fuse.js. Index includes all content sections.
 Keyboard shortcut: `/`.
+Results are in the reader's language; see
+[Navigation and search](../../../components/interactive/navigation-search/).
+
+### Language home pages
+
+Every `[languages.<code>]` block in `config.toml` needs its own `title` and
+`description`. Zola writes `/<code>/index.html` twice, once as the language
+root and once as the section `content/<code>/_index.md`, in no fixed order;
+without those two keys the home page can be published with an empty title.
 
 ### Dark/light mode
 

@@ -68,7 +68,7 @@ The page is driven by five JSON files under
 | `.map-earth-connectors` | The dashed connector paths drawn into the SVG at runtime when the reader hovers an Earth node. |
 | `.map-node` | A wheel entry's `<a>`. Modifiers `--source --timeline` set the type accent; `--priority-1 / 2 / 3` set the relative font size. |
 | `.map-strip__word` | The DISTORTION → DEIFICATION → … → VIOLENCE row across the bottom of the Earth. |
-| `.map-zoom-controls` / `__button` | The floating button cluster top-right (poster, zoom-out, zoom-in). |
+| `.map-zoom-controls` / `__group` / `__button` | Two button groups on a raised surface (`--raised-*`, as on the graph): graph and poster, zoom out and zoom in. Top right; on phones bottom right, so they do not cover the title. |
 
 ## Interactive behavior
 

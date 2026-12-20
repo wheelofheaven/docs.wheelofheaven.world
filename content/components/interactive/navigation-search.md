@@ -53,6 +53,24 @@ The closed dialog is inert throughout its fade-out.
 Opening an already-open search does not capture a new scroll position or install another background lock.
 Search changes require rebuilding both bundles and advancing the manual cache version in `search-loader.js`.
 
+### Language and matching
+
+`search_index.en.json` holds the pages of every language.
+`search.js` builds one Fuse index per language on demand: the pages in the reader's language plus the English pages without a translation.
+If a term finds nothing there, the English pages are searched.
+Accents are ignored in both the query and the text ("raelism" finds Raëlism), and suggestions show the translated page titles.
+
+`window.wohSearchFor(words)` opens the site search with the words filled in; the 404 page and the empty state of the index pages use it.
+
+## Filtering an index page
+
+The Encyclopedia, the Library and Sources share `static/js/section-filter.js` (`window.wohFilter`).
+Every word must occur, and accents are ignored.
+While a term is typed, the root has `.is-searching`, which hides the showcases above the list; the count reads "7 / 165".
+The term is kept in the address as `?q=`, so Back returns to the same results.
+Escape or a `[data-filter-clear]` button clears it; `[data-filter-site]` hands the words to the site search.
+Library groups that a filter opened go back to how the reader had them.
+
 ## Focus and themes
 
 Use the global [focus indicators](../../chrome/focus/) and `--color-focus` token.
