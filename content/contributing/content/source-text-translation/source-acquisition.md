@@ -499,9 +499,20 @@ editions.**
   (`ULLI-WOH-1C.II:18` = copy C, column II, line 18). Where A and a
   copy both survive, the copy's line is in `duplicates[]`; a clause
   the edition marks "Kolon fehlt in A" is a variant of A, given in a
-  note, not as a line. Tablet I (204 lines: A 153, B and C 51) was
-  released Provisional on 2026-12-19; Tablets II and III follow, one
-  tablet per round.
+  note, not as a line; so is a longer passage A does not have although
+  its text runs on (Tablet II: "Die Kola 45-54 sind in A nicht
+  vorhanden", C iv 12–17). Tablet I (204 lines: A 153, B and C 51) was
+  released Provisional on 2026-12-19, Tablet II (129 lines: A 121, B 8
+  for the lost opening; `work/scripts/build_u2.py`) on 2026-12-20;
+  Tablet III follows.
+- **Restored person endings (founder rulings 2026-12-20).** When the
+  edition restores the verb ending that carries the subject, the
+  English pronoun goes inside the bracket ("[he carried]"); when the
+  ending survives and only the stem is restored, outside ("he
+  [drank]"). Bare "he"/"she" where a written ending carries the
+  person; "(he)" only where English supplies a subject nothing written
+  carries. A left-edge line TLHdig leaves unnumbered ("{€4} lk. Rd.")
+  is numbered 1.
 - **Fills, matched sign by sign.** A fill records signs the edition
   restores on A that another copy preserves. The builder
   (`work/scripts/build_u1.py`) compares the two words sign by sign
