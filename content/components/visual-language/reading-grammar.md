@@ -58,7 +58,7 @@ scrolled out. The library reader marks its own list.
 | Newsroom dispatches | `_dispatch-grammar.scss` | Single column; canon links and sources as rows. |
 | Library book pages | `_library-grammar.scss` | Page chrome only; the reader is untouched. Links in the page's own prose (the intro, the "About this translation" block and the dataset line) take the accent with a 1px underline; `text-decoration-line` keeps the dotted underline of glossary terms. |
 | Wiki index | `_wiki-index-grammar.scss` | Header and controls only; the cards keep their design. |
-| About, info pages, FAQ, Press Kit | `_meta-grammar.scss` | One centred column; the Press Kit lives inside the info page and takes its header. |
+| About, info pages, FAQ, Press Kit | `_meta-grammar.scss` | One centred column; the Press Kit lives inside the info page and takes its header. The FAQ adds a question search, an open/close-all button and open-on-link (`static/js/faq.js`); without JavaScript it is a plain list of disclosures. |
 | Sources index and records | `_sources-grammar.scss` | Rows with an eyebrow for the kind; records with a hairline sidebar. |
 | Author, contributors, contributor pages | `_people-grammar.scss` | Round portrait, role eyebrow, "At a glance" as mono rows; the contributors grid becomes rows. |
 | Articles and Newsroom indexes | `_feeds-grammar.scss` | Index header and hairline rail; feed kickers lose the accent, the claim pill becomes the outline badge with a dot. The lead cover card keeps its design. |

@@ -36,12 +36,22 @@ persists across books in that browser.
 
 ### Direct Contents access
 
-On wiki entries with a heading list, a
+On wiki entries, articles and timeline ages with a heading list, a
 localized **Contents** button sits beside the options button. It opens
 the existing contents sheet in one tap. It is absent on pages without
 that list and hidden while the options panel occupies the same space.
 The sheet clones the page's existing links; it does not maintain another
-table of contents.
+table of contents. Subsections are indented one step.
+
+The sheet opens at the section being read, which is marked with
+`aria-current="location"` (`toc-scroll-spy.js` keeps the page's own list
+current; the sheet matches it by link target). Beside the title it shows the
+minutes left, worked out from `page.reading_time` and the reader's position in
+the text itself, not counting references and related cards.
+
+While the inline contents list is on screen or still ahead,
+`toc-compact.js` sets `toc-inline-ahead` on `<html>` and the button stays
+away.
 
 Library books keep Contents inside the collapsible options panel only.
 The separate labeled button stays hidden on book pages so it does not
@@ -73,6 +83,14 @@ while scrolling.
 The Contents sheet uses dynamic viewport height, keeps its close button
 outside the scrolling list, and wraps long chapter names instead of
 truncating them to a single line.
+
+## Long summaries
+
+Article and dispatch summaries run to 2,500 characters and are set as the
+lede. Above 620 characters (300 in Chinese, Japanese and Korean) the template
+adds `.summary-fold` and a **Show the full summary** button;
+`summary-fold.js` then shows the first six lines. The complete text is always
+in the page, and without JavaScript, or in print, nothing is folded.
 
 ## Reading paths and desktop Contents
 

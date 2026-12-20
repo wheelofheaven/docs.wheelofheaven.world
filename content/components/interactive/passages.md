@@ -35,6 +35,9 @@ as its title.
 
 ## The passage page (`/ref/`)
 
+The page sits on the shared [page frame](../../visual-language/page-frame/):
+same left edge, title size and 44rem measure as every text page.
+
 `templates/ref-page.html` with `js/dist/passage.bundle.js`
 (`passage-refs.js` + `ref-page.js`). Block `.passage`:
 

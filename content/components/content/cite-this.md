@@ -20,7 +20,8 @@ Copy-to-clipboard is [`static/js/cite-copy.js`](https://github.com/wheelofheaven
 (core bundle); styling is
 [`sass/components/_cite.scss`](https://github.com/wheelofheaven/bifrost/blob/main/sass/components/_cite.scss).
 The "Cite this page/text" label is localized via the `citeThisPage` /
-`citeThisText` translation keys.
+`citeThisText` translation keys; the Copy buttons use `copyShort` and
+`copyCitationFormat`, so both partials pass `lang=detected_lang`.
 
 ## Formats
 

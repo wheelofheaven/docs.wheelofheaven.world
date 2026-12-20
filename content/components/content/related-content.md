@@ -36,6 +36,10 @@ Zola serialise the whole section (every page with its rendered HTML) on
 each call and cost about half of the site's build time. Clients see a
 static set, no JS round-trips.
 
+Cards carry the full description and CSS shows its first four lines. Do not
+shorten descriptions with `truncate()`: it counts characters and cuts words
+in half.
+
 ## Live examples
 
 Bottom of any wiki entry, e.g.
