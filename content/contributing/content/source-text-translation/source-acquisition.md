@@ -586,6 +586,21 @@ editions.**
   character and marks superfluous signs with "?°?"; the builder prints
   the sign's name instead.
 
+### Song of Hedammu from TLHdig (`song-of-hedammu-woh`)
+
+- **Copy text.** CTH 348.I, sixteen pieces that carry the story, in the
+  order the edition reconstructs. 410 lines, four chapters; released
+  Provisional on 2026-12-21. Each line names its tablet. Builder:
+  `work/scripts/build_h1.py`.
+- **Two tablets are missing from the source.** Copies 1 G (KBo 26.71 and
+  joined pieces) and 8 A (KUB 8.66 with KUB 33.86) are neither in the
+  Beta 0.4 deposit nor in the online corpus. Their places are marked as
+  gaps; the edition's own page has no reuse terms and was used only to
+  check the transliteration.
+- **The Sea.** The scribes write the word without the sign for a god.
+  The English has "the Sea" for the person and "the sea" for the water,
+  here and in the Song of Ullikummi (founder ruling, 2026-12-21).
+
 ### Telipinu from TLHdig (`telipinu-woh`)
 
 - **Copy text.** CTH 324.1, the first version, in three copies.
