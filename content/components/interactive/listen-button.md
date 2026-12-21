@@ -23,6 +23,9 @@ The trigger and bar coordinate via a small JS module — the bar persists
 as the reader navigates within the same audio session, so playback
 isn't interrupted by going to a related entry.
 
+While the page is being read, every `.listen-trigger` carries `.listen-trigger--playing`, shows a pause icon and is labelled "Pause"; a click pauses, the next one resumes.
+Stopping the bar puts the idle icon and label back.
+
 ## Live examples
 
 - **Listen trigger** — top of any article body, e.g.

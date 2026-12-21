@@ -56,7 +56,8 @@ window.showSnackbar("Added to reading list", "saved", 5000,
 | **Types** `info`, `success`, `error`, `warning`, `saved`, `unsaved` | `saved`/`unsaved` draw a filled / outline bookmark. |
 
 Saving to the reading list offers **View** (opens the Saved tab); removing
-offers **Undo**. Labels are the `snackbarView` / `snackbarUndo` keys in all
+offers **Undo**, from the page, from the list and for "Clear all" alike;
+Undo puts the list back in its old order. Labels are the `snackbarView` / `snackbarUndo` keys in all
 ten languages. The service worker's "Page saved for offline reading" toast
 was retired — it fired on every save, replacing the localized receipt
 with English text; offline caching is now a silent side effect

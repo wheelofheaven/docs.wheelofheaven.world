@@ -173,19 +173,31 @@ System Devanāgarī fonts lack the Vedic Extensions (the nasal ꣳ, the dot sign
 boxes without the Noto face. Weber's double accent stroke, encoded U+0347, is in no Devanāgarī
 face: it stays in the data but does not show on screen.
 
-### Japanese body face
+### Chinese, Japanese and Korean use system fonts
 
-On 25 October 2026 the Japanese body face changed from Zen Kaku Gothic New to **Noto Sans JP**
-(`$font-family-ja-body`; the Google Fonts link in `partials/fonts-css.html`). In the companion
-proof Zen Kaku measured 0.84× the contract stem, visibly lighter than Firmament beside it,
-while Noto Sans JP measured 1.01× and matches the Noto Sans SC/TC/KR siblings in weight and
-rhythm. M PLUS 1p stays the Japanese display face.
+The site ships no CJK text fonts.
+Until December 2026 `partials/fonts-css.html` linked Noto Sans JP, M PLUS 1p, Pretendard and others from font services, but the site's Content-Security-Policy allows styles and fonts from its own address only, so the links were blocked on the live site and readers always saw their system fonts.
+The links are gone, and no page asks another server for a font.
+
+The stacks name those system faces (`$font-family-ja-system`, `-zh-system`, `-zh-hant-system`, `-ko-system`, and a serif list for each Chinese script and Korean).
+The labels, interface and citation stacks take their CJK part from two properties that follow the page language:
+
+| Property | Set by `:lang()` for | Used in |
+| --- | --- | --- |
+| `--font-family-cjk-sans` | zh, zh-Hant, ko | `$font-family-sans`, `$font-family-mono` |
+| `--font-family-cjk-serif` | zh, zh-Hant, ko | `$font-family-serif`, `$font-family-citation` |
+| `--font-family-hebrew-label` | he | `$font-family-mono` |
+
+Without them the fixed order put a Japanese and a Chinese face into one Chinese word.
+The `Noto Sans JP/SC/TC/KR` faces the site does ship hold only the few glyphs of the language menu, so they stand last in every stack.
+
+Russian headings take their Cyrillic from Firmament Sans: Space Grotesk has none.
 
 Every CJK body stack (`$font-family-ja-body`, `-zh-body`, `-zh-hant-body`, `-ko-body`) now
 starts with Firmament Sans. Firmament has no CJK glyphs, so kana, kanji, hanzi and hangul fall
 through to the regional face, while Latin and Cyrillic — navigation labels, brand words,
 transliterations, the "Русский" entry in the language menu — stay in the same face as on every
-other page. Before this, the regional face supplied them, and Noto Sans JP's full-width Cyrillic
+other page. Before this, the regional face supplied them, and its full-width Cyrillic
 made "Русский" render wide and wrap in the switcher on Japanese pages (found and fixed on
 25 October 2026).
 
@@ -247,8 +259,8 @@ A companion fits when its stem and colour are within a tenth of the contract at 
 nominal weight, its working letter height sits between x-height and cap height, and its
 marks and joins survive HarfBuzz shaping. Futura's geometry does not travel between
 scripts; the measurements do. Outcomes so far: Miriam Libre adopted for the Hebrew
-locale (above); Cairo and Noto Naskh Arabic adopted for Arabic (above); the Japanese body
-face moved to Noto Sans JP; no open Greek fits, which is the argument for drawing
+locale (above); Cairo and Noto Naskh Arabic adopted for Arabic (above); Noto Sans JP measured best for
+Japanese but is not shipped (see above); no open Greek fits, which is the argument for drawing
 Firmament Greek (brief in `firmament-sans/scholar/greek/`); cuneiform and the other CJK
 pairings keep their current faces, now recorded with measurements as pairing specifications.
 
