@@ -71,6 +71,9 @@ address it lists what points to that unit:
 | `note` / `noteref` | an official note in another book that names it, and the reverse |
 | `sheet` | a source sheet (`content/sheets/`) that includes it |
 
+Each book named in a file carries `langs`, the languages it has a page in.
+Links from any other language go to the English page.
+
 The reader marks units that have connections; see
 [Passages and connections](@/components/interactive/passages.md). Run the
 script after changing the library, the canon

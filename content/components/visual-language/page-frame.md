@@ -40,7 +40,9 @@ timeline landing, `/timeline/chronology/`, and the map.
 
 Hero styles retired with it: the contact page's banner box, gradient card
 and gradient button; the offline and 404 centred heroes. The 404 page now
-extends `base.html` (navbar, footer, theme) and stays `noindex`.
+extends `base.html` (navbar, footer, theme) and stays `noindex`. An address
+in another language whose page exists only in English is sent on to the
+English page.
 
 ## Checking a change
 

@@ -23,6 +23,7 @@ need to write it manually.
 {{ library::get_book_title(book_data=book, lang=detected_lang) }}
 {{ library::get_book_subtitle(book_data=book, lang=detected_lang) }}
 {{ library::get_book_description(book_data=book, lang=detected_lang) }}
+{{ library::get_book_blurb(book_data=book, lang=detected_lang) }}
 {{ library::get_book_version_title(book_data=book, lang=detected_lang) }}
 {{ library::get_book_short_version_title(book_data=book, lang=detected_lang) }}
 {{ library::lang_name(code=book.originalLang, lang=detected_lang) }}
@@ -58,6 +59,11 @@ gracefully:
 3. `book_data.<field>[book_data.primaryLang]` — the book's primary
    language (only for `get_book_title`).
 4. Empty string — for missing translations.
+
+`get_book_blurb` is the text of a card. It takes the description in the page's
+language, then the subtitle in that language, then the English description.
+Every book has its subtitle in all ten languages, so write one per language in
+`_meta.json` when a book is added.
 
 ## Version labels
 

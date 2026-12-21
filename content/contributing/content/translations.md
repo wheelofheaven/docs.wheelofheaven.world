@@ -307,6 +307,27 @@ source has already converted these to `wiki` / `libref`
 shortcodes during pre-flight, so this rule applies only to
 frontmatter survivors.
 
+## Emphasis next to CJK, Korean and Hebrew text
+
+Markdown does not close `**…。**` when a letter follows directly, and does not
+open `*「…` after one, so the asterisks show on the page. Chinese, Japanese,
+Korean and Hebrew text runs into this all the time.
+
+After a translation pass, run this from the root of `www`:
+
+```bash
+python3 scripts/fix_emphasis.py           # list what would change
+python3 scripts/fix_emphasis.py --write   # change it
+```
+
+It turns only the pairs that would not render into `<strong>` and `<em>`; all
+other emphasis stays Markdown. It covers the body and the footnotes. Asterisks
+that belong to the text (reconstructed forms such as *\*ḥ*, the *R\** of the
+Drake equation) stay as they are; look over the list before writing.
+
+Descriptions, alternative names and reference notes may hold `*…*`: pages show
+them as italics, and link previews and structured data drop the asterisks.
+
 ## Manual workflow (non-timeline content)
 
 ### 1. Find what needs translating
@@ -554,4 +575,5 @@ keep the slugs identical across languages.
 - [ ] Glossary terms used consistently
 - [ ] Per-language conventions followed (formal/informal, punctuation)
 - [ ] No broken `@/path.md` links
+- [ ] `scripts/fix_emphasis.py` lists nothing left to change
 - [ ] (Hebrew) RTL-specific issues checked

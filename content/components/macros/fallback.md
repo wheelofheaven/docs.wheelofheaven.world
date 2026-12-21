@@ -22,6 +22,16 @@ exists. This macro marks such a text as English.
 nothing. On a Hebrew page the text then keeps its punctuation in place and stays
 on the right edge.
 
+A second table, `instead`, names the text that is shown where `map` has
+nothing. The library cards use it: they show the description, or the subtitle
+in a language that has no description yet.
+
+```tera
+<p{{ fallback::attrs(map=book_data.descriptions, lang=detected_lang, instead=book_data.subtitles) }}>
+  {{ library_macros::get_book_blurb(book_data=book_data, lang=detected_lang) }}
+</p>
+```
+
 ## Related
 
 - [category](../category/)

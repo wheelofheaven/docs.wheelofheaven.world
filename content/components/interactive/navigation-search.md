@@ -58,14 +58,19 @@ Search changes require rebuilding both bundles and advancing the manual cache ve
 Each language has its own data file: `/search-index/` for English and `/<language>/search-index/` for the others.
 They are written by `templates/search-index.html` from one stub page per language (`content/search-index.md`, `content/<language>/search-index.md`) and served as JSON through `static/_headers`.
 A record holds the address, title, description, headings and the opening of the text; the questions of the FAQ and, in English, the bibliography are added as records of their own.
+It also holds the other names of a page: the `alternative_names` of a wiki entry and the catalog code of a book.
+They count for less than a title, unless one of them is exactly what was typed ("TBWTT", "Jehovah"); the result then shows that name under its title.
 A reader downloads the file of their language, and the English one for the pages without a translation.
 
 Every word of the query must occur in a page.
 Where it occurs decides the order: title, heading, description, then text, with rare words counting for more.
 If no page has all the words, the ones with most of them are shown.
 A word that occurs nowhere on the site is taken as a misspelling of the closest one that does ("utnapishtm" finds Utnapishtim).
+Names that are spelled differently from language to language ("Yahve", "Koran", "Henoch") are read as the spelling the site uses; the groups are in `SPELLINGS` in `search.js`.
 A result whose best match is a heading links to that heading.
-The address of a passage ("Genesis 1:26", "TBWTT-2:58") shows the passage itself above the results.
+The address of a passage ("Genesis 1:26", "1. Mose 1,26", "創世記 1:26", "TBWTT-2:58") shows the passage itself above the results, and "Ezekiel 1" the chapter.
+Book names work in every language of the site.
+An edition with a page in the reader's language is preferred; a book without one is linked in English.
 Enter opens the first result, and Show more adds the next ones.
 Accents are ignored in both the query and the text ("raelism" finds Raëlism), and suggestions show the translated page titles.
 
