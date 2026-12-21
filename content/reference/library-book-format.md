@@ -247,6 +247,13 @@ corpora use different ladders to honour their native structure:
 | Hidden Words | `["book", "parts", "words"]` | (planned) |
 | Caodai messages | `["book", "messages", "paragraphs"]` | (planned) |
 
+**Segment titles.** In `segments` books each segment may carry a `label`,
+which the reader prints as the heading of that passage. Write it as
+"place — title" (`§ 10, B i 13′ – B i 16′ — Hupashiya binds the serpent`):
+the part before the first " — " is shown small above the title. Keep the title
+short. Labels are English in every language version. Without a
+`label` the reader falls back to "Segment" and the `id`.
+
 ```json
 {
   "schema": ["composition", "tablets", "lines"],

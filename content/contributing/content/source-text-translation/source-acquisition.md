@@ -574,8 +574,11 @@ editions.**
   this mark until 2026-12-21. Use the copy in
   `illuyanka-woh/work/scripts/`, and compare the loss marks with the
   edition's exemplar pages (hethport.net) before translating. The
-  Song of Emergence and the Song of Ullikummi were built with the
-  older script; their correction is being prepared.
+  Song of Emergence and the Song of Ullikummi, built with the older
+  script, were corrected on 2026-12-21. A word left open by its hyphen
+  and a bracket still open at the line's end also mean lost text;
+  "[ (_) ]" and "[ …? ]" are one mark each, not a loss beside it.
+  Notes say "not preserved", not "not written", next to a loss.
 - **The two tellings** are never used to fill or explain each other.
   *illuyanka-* is "the serpent" (founder ruling), the Hittite word in
   the note.
