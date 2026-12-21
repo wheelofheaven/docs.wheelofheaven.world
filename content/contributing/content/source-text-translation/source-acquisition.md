@@ -555,6 +555,34 @@ editions.**
   translated (founder ruling); KUB 45.64+ is in Middle Hittite
   script, the oldest Ullikummi witness.
 
+### Illuyanka from TLHdig (`illuyanka-woh`)
+
+- **Copy text.** CTH 321 (`CTH 321_XML_MYTH/`, eight copies, one
+  clause series). All are New Hittite, so exemplar A (KBo 3.7), the
+  only copy with four columns and a colophon, is the copy text.
+  167 lines (A 123, B 15, C 14, D 15), two chapters, one telling in
+  each; released Provisional on 2026-12-21. Builder:
+  `work/scripts/build_i1.py`; `work/scripts/check_source.py` compares
+  every line with the raw XML without using the parser.
+- **Lines beside a damaged line (founder ruling 2026-12-21).** Where
+  A's line has lost words that another copy preserves, that copy's
+  line stands beside it as its own line, flagged and explained in the
+  note (ten lines, e.g. C i 26′, D iii 4′). Repeated words stay.
+- **Loss marks: a bracket edge apart from its word.** In TLHdig XML
+  `<w>aš-š<del_in/>a</w> <w><del_fin/></w>` means that further text is
+  lost; the edition's pages print "..." there. `parse_any.py` dropped
+  this mark until 2026-12-21. Use the copy in
+  `illuyanka-woh/work/scripts/`, and compare the loss marks with the
+  edition's exemplar pages (hethport.net) before translating. The
+  Song of Emergence and the Song of Ullikummi were built with the
+  older script; their correction is being prepared.
+- **The two tellings** are never used to fill or explain each other.
+  *illuyanka-* is "the serpent" (founder ruling), the Hittite word in
+  the note.
+- **Cuneiform column.** TLHdig writes EZEN₄ with a private-use
+  character and marks superfluous signs with "?°?"; the builder prints
+  the sign's name instead.
+
 ### PD transliterations
 
 - **E. Forrer, *Die Boghazköi-Texte in Umschrift* (1922/1926).**
