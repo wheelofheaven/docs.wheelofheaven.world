@@ -194,8 +194,9 @@ Every entry declares its epistemic status in `[extra]`:
 
 Pick the value that describes the *main* claim of the entry. See
 [Editorial Passes](@/contributing/content/editorial-passes.md) for the
-fuller framing. The badge color on the rendered page is set
-automatically.
+fuller framing. The value is metadata and is not shown on the page.
+Readers see labels on single statements instead, set with the
+[`claim` shortcode](@/components/shortcodes/claim.md).
 
 ## Terminology — get the core terms right
 

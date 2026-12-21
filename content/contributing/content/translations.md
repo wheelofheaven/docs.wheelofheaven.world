@@ -215,7 +215,9 @@ production build.**
 
 Specifically: `category`, `entry_type`, and `timeline` are looked
 up by the template via `bindings.wiki_category."<key>"` (and similar)
-against the per-language label map in `i18n/`. Translating the key
+against the per-language label map in `i18n/`. The page header, cards and
+filters get the topic name from
+[`macros/category.html`](@/components/macros/category.md). Translating the key
 produces a lookup miss locally on **Zola 0.21.0** (silent — the label
 just doesn't render) and a build-breaking panic on **Zola 0.19.2**:
 
@@ -227,10 +229,9 @@ of `bindings.wiki_category."宇宙年代学"`
 
 This is a multi-byte char-boundary bug in Tera 1.20 (the version
 bundled with Zola 0.19.2). It triggers whenever a non-ASCII key
-appears in a Tera `Context` field-access path. The local Zola
-version doesn't hit it; Cloudflare Pages currently pins Zola
-0.19.2 in production, so a translated `category` will land on `main`
-green from `mise run build` and then fail Cloudflare's deploy.
+appears in a Tera `Context` field-access path. The site now pins Zola
+0.21.0 in `mise.toml`, which does not hit it, so the failure is the silent
+one: the topic keeps its raw key, and filters and groups miss the entry.
 
 **Rule:** if a field is named in the preserve-verbatim section of the
 frontmatter table, treat it as a key. Translate the *display label*

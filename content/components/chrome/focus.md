@@ -6,7 +6,7 @@ weight = 80
 +++
 
 Bifrost's focus styles are global, not per-component. Every interactive
-element (`a`, `button`, `input`, `select`, `textarea`, `[tabindex]`,
+element (`a`, `button`, `summary`, `input`, `select`, `textarea`, `[tabindex]`,
 ARIA roles) gets a consistent `2px` accent-coloured ring on
 `:focus-visible`, with no ring on `:focus` for mouse users.
 
@@ -29,6 +29,8 @@ the ring reads correctly in both light and dark modes.
 Inline wiki and article links keep this outline as well as their subtle background highlight.
 The highlight alone is not a sufficient focus indicator against either page theme.
 Navbar component hover/focus rules must preserve the keyboard outline.
+The same holds for rules that style `:hover` and `:focus-visible` together:
+leave `outline: none` out of them, or the ring is lost with it.
 
 ## When to override
 

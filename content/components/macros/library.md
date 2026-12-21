@@ -25,7 +25,7 @@ need to write it manually.
 {{ library::get_book_description(book_data=book, lang=detected_lang) }}
 {{ library::get_book_version_title(book_data=book, lang=detected_lang) }}
 {{ library::get_book_short_version_title(book_data=book, lang=detected_lang) }}
-{{ library::lang_name(code=book.originalLang) }}
+{{ library::lang_name(code=book.originalLang, lang=detected_lang) }}
 {{ library::render_verse(
     verse=verse,
     chapter_n=chapter.n,
@@ -40,6 +40,13 @@ need to write it manually.
 `ref_label` names the source on the reference line, such as "World English
 Bible". `library-book.html` falls back to "Reference translation" when the
 parallel book has no `versionTitles`.
+
+`lang_name` prints the name of a book's original language in the language of
+the page. English names are in the macro; the other nine come from the site's
+`[extra.language_names]` table in `config.toml`. A code without a row falls
+back to the English name, an unknown code to the code itself. Add both when a
+book in a new language joins the library. The element around the name takes no
+`lang` attribute: the word is in the page's language.
 
 ## Fallback chain
 

@@ -122,7 +122,7 @@ The article header renders a byline under the headline:
 their `/author/<slug>/` profile. It reads `author` / `author_slug` from
 `[extra]` and falls back to the corpus author (Zara Zinsfuss), so a new
 Article is auto-bylined — set the fields only to credit someone else. The
-classification chips (type, claim badge, category) stay in the eyebrow row
+classification chips (type, category) stay in the eyebrow row
 *above* the title; author/date/reading-time are the provenance line *below* it.
 
 ## Structure
