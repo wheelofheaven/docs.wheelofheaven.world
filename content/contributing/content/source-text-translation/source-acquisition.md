@@ -621,6 +621,25 @@ editions.**
   were corrected for the first case on 2026-12-21.
 - **Repeated formulas** are worded alike each time: *karpi-* "wrath",
   *kardimiyatt-* "anger", *waštul* "offence", *šawar* "fury".
+- **The other versions (chapters 3–6, 2026-12-22).** CTH 324.2, .3,
+  .4, .7 and .8, 288 lines from twelve tablets; .5, .6 and .9 hold
+  single words and are not translated. Per version the oldest copy is
+  the text, by the script dates of the Konkordanz (Middle Hittite
+  before New Hittite); a younger copy of the same version is the text
+  only where the older is lost, and is otherwise a parallel paired by
+  the edition's clause numbers. Words a parallel copy preserves stand
+  in [ ] with the copy named in the note. Builder:
+  `work/scripts/build_v1.py`; letter check: `check_versions.py`.
+- **Two traps found there.** A column label that TLHdig uses twice in
+  one file (KUB 33.6+, Rs. III) made the column parser overwrite the
+  first piece: give each piece its own output name. TLHdig enters one
+  word twice in KUB 33.11 ii 13′ and has a plain h in ii 25′; both are
+  corrected in the builder and flagged on the line.
+- **A published line corrected by a parallel.** KUB 33.8 iii 18′–19′
+  has "your bed" in the sentence where KUB 17.10 ii 30′ was read
+  "foremost(?)"; chapter 1 now follows HW²'s correction (founder ruling
+  2026-12-22). Corrections of this kind go to the founder, never in
+  silently.
 
 ### PD transliterations
 
