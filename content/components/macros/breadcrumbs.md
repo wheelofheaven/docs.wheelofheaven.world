@@ -57,6 +57,9 @@ categories retain the four-item trail.
 The home link uses the brand logomark; section links use the
 [`section-icons`](section-icons/) glyph next to the section name.
 
+For search engines every page also carries one JSON-LD trail in its own language, from `partials/schema/breadcrumbs.html`: the language's home page, the sections above the page, the page.
+Home pages have none.
+
 ## Related
 
 - [Chrome → Breadcrumbs](../../chrome/breadcrumbs/) — the visual surface.

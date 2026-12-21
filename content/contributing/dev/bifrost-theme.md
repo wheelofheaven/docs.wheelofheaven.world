@@ -138,7 +138,8 @@ assets CDN.
 | `navbar.js` | Navigation behavior |
 | `search.js` | Client-side search |
 | `note-peek.js` | Preview of footnotes and citations |
-| `sources-index.js` | Filters, order and row contents of the Sources page |
+| `sources-index.js` | Filters, order, letter bar and row contents of the Sources page |
+| `graph-labels.js` | Free places for the labels of the small graphs |
 | `library-labels.js` | The reader tools' words in the page's language |
 | `library-reader.js` | Book reading UI |
 | `library-storage.js` | Persistence layer |

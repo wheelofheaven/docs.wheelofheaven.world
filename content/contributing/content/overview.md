@@ -95,6 +95,17 @@ production had no source pages without them — regenerate with
 `mise run sources` and commit them alongside `data/sources.json` (see
 [CI & Deploy](../dev/ci-deploy.md#source-detail-pages-on-cf-pages)).
 
+What the script derives for each record:
+
+| Field | Content |
+|-------|---------|
+| `name`, `note` | The title without the editor's remark, and the remark. "Title (the edition that proved …)" and "Title — why it matters" are split when the remark is long enough. |
+| `letter` | The letter the source is filed under. Leading articles and quotation marks do not count; numbers go under `#`. |
+| `library` | The editions of this text in the library, linked from the record as "Read it in the library". More than 15 become one link to the library. |
+
+The list on `/sources/` is in the order of the filing title, with a bar of letters that stays in view while scrolling (`static/js/sources-index.js`).
+The search also covers the remarks.
+
 Every emitted record carries a `licensing_status` — merged from the
 hand-maintained sidecar `data/sources/licensing.json` (the single
 authority; never regenerated). Vocabulary: `public_domain`, `licensed`,

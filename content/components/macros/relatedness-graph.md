@@ -130,6 +130,12 @@ mise run relatedness      # or: python3 scripts/build_relatedness_layout.py
 - **Theme-safe colours.** Edges and rings use a translucent cyan (not
   `--color-border`, which is near-transparent in dark); nodes fill with
   `--color-background`, so the figure reads in both light and dark.
+- **Labels keep apart.** `static/js/graph-labels.js` measures each label
+  in the page's language and gives it the first free place: above or
+  below its node, then beside it, always inside the frame. A label
+  without a free place is left out and shows on hover. Without
+  JavaScript the labels stay above or below their nodes. The graphs on
+  topic pages use the same script.
 - **Language-correct.** First-ring labels and links come from the page's
   own localised `see_also`; only the geometry is shared.
 

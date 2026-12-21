@@ -39,6 +39,7 @@ With a mouse or the keyboard, the entry shows beside the marker (`static/js/note
 On a touch screen the first tap shows it, with a link to the list.
 The way back from the list returns to the marker the reader came from.
 Footnotes behave the same way.
+Screen readers hear the marker as "Footnote" and its letter, in the page's language (`footnoteLabel` in `config.toml`).
 
 ## Output
 
