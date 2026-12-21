@@ -116,7 +116,7 @@ The counts below are from `catalog.json` as of 2026-12-02.
 | `bahai` | Bahá'í Writings | 2 / 5 | Hidden Words; Tablet of the Universe (cosmology section, 2026-11); Kitáb-i-Íqán, Some Answered Questions, Seven Valleys, Aqdas, Gems planned |
 | `caodai` | Caodaist Canon | 1 / 3 | Thánh Ngôn Hiệp Tuyển vol. 1 (re-based on the 1928 print, 2026-11); Pháp Chánh Truyền translated, held to 2028-01-01; Kinh Thiên Đạo và Thế Đạo, Tân Luật planned |
 | `oomoto` | Oomoto Scriptures | 1 / 2 | Oomoto Shin'yu; Reikai Monogatari, Michi no Shiori planned |
-| `anatolian` | Hittite & Hurrian Texts | 3 / 4 | Song of Emergence, Song of Ullikummi, Illuyanka (all from TLHdig, Provisional); Telipinu and three more planned |
+| `anatolian` | Hittite & Hurrian Texts | 4 / 3 | Song of Emergence, Song of Ullikummi, Illuyanka, Telipinu (all from TLHdig, Provisional); three more planned |
 | `persian` | Persian & Zoroastrian Texts | 1 / 5 | Vidēvdād Fargard 2; Gathas, Zamyad and Tishtar Yashts, Bundahishn, Ardā Wirāz planned |
 | `greek` | Greek Texts | 1 / 9 | Theogony (complete); Works and Days, Prometheus Bound, Timaeus, Critias, Homeric Hymns, Berossus, Philo of Byblos, Apollodorus, Diodorus planned |
 | `manichaean` | Manichaean Texts | 1 / 0 | Chinese Hymnscroll, first hymn (Classical Chinese, Taishō 1928) |

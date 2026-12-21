@@ -586,6 +586,27 @@ editions.**
   character and marks superfluous signs with "?°?"; the builder prints
   the sign's name instead.
 
+### Telipinu from TLHdig (`telipinu-woh`)
+
+- **Copy text.** CTH 324.1, the first version, in three copies.
+  Exemplar A (KUB 17.10 + KBo 55.8, Middle Hittite script) is the copy
+  text; eight lines come from B where A is lost. 184 lines, two
+  chapters; released Provisional on 2026-12-21. The other versions
+  (CTH 324.2 and following) are separate texts and never fill the
+  first (founder ruling). KBo 55.8 keeps its own line count where it
+  stands alone (`1.Ia`, `1.IIa`). Builder: `work/scripts/build_t1.py`.
+- **Brackets that do not mean lost text.** Two cases look like a loss
+  mark in the TLHdig XML and are not. An empty bracket inside one word
+  element (`<w><del_in/><del_fin/></w>`) is a damaged edge; the
+  edition's page prints "[]". It is written `[ ]`, and the English
+  shows nothing. A word element holding only an opening bracket and a
+  footnote (KUB 17.10 i 16′) belongs to the next word. The copy of
+  `parse_any.py` in `telipinu-woh/work/scripts/` handles both; three
+  published lines of the Song of Emergence and the Song of Ullikummi
+  were corrected for the first case on 2026-12-21.
+- **Repeated formulas** are worded alike each time: *karpi-* "wrath",
+  *kardimiyatt-* "anger", *waštul* "offence", *šawar* "fury".
+
 ### PD transliterations
 
 - **E. Forrer, *Die Boghazköi-Texte in Umschrift* (1922/1926).**
