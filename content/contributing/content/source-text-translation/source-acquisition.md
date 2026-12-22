@@ -586,6 +586,25 @@ editions.**
   character and marks superfluous signs with "?°?"; the builder prints
   the sign's name instead.
 
+### Song of Silver from TLHdig (`song-of-silver-woh`)
+
+- **Copy text.** CTH 364.1–.6, all six pieces of the edition from
+  thirteen tablets, in the edition's order. 165 lines, two chapters;
+  released Provisional on 2026-12-22. Where copies overlap, the older
+  copy is the text: 2 A and 2 D (New Hittite script) before 2 B
+  (KUB 36.18, Late New Hittite). Builder: `work/scripts/build_s1.py`.
+- **A tablet outside the edition.** KBo 52.262, published later,
+  repeats part of the opening; two of its lines are paired with HFAC 12
+  by wording, the rest is named in the notes. Joins made after the
+  edition (KUB 36.18 + KBo 26.113; KBo 22.80 + KBo 26.107) are recorded
+  in the source file.
+- **A gloss to ignore.** TLHdig's word aid often glosses KÙ.BABBAR as
+  the city Ḫattuša (URU KÙ.BABBAR). Without the city determinative it is
+  the hero's name: "Silver" for the person, "silver" for the metal
+  (founder ruling, 2026-12-22).
+- **A paragraph rule inside a word.** Bo 5019 writes one paragraph rule
+  inside an empty word element; `parse_any.py` now reads it as the rule.
+
 ### Song of Hedammu from TLHdig (`song-of-hedammu-woh`)
 
 - **Copy text.** CTH 348.I, sixteen pieces that carry the story, in the
