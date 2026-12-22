@@ -57,7 +57,7 @@ The page is driven by five JSON files under
 |-------|------|
 | `.map-page` | Page wrapper. Sets the `--map-bg` / `--map-line` / `--map-text` palette (pure `#000` dark, pure `#fff` light) and the `--map-zoom` variable read by the canvas. |
 | `.map-page.is-poster` | Toggled by the poster button. Hides the Earth photo and atmosphere glow, drops all color accents to `--map-text`, and thickens the age segments — emulating the print poster. |
-| `.map-canvas` | The single SVG. `aspect-ratio: 1668 / 2388`. Sized by `var(--map-zoom)`. |
+| `.map-canvas` | The single SVG. `aspect-ratio: 1668 / 2388`. Sized by `var(--map-zoom)`. It is a labelled `role="group"`, not `role="img"`: an image role hid its 240 links from screen readers. Its labelled `<g>` layers are groups too; only the Earth picture (`.map-earth`) is an image. |
 | `.map-canvas__bg` / `.map-canvas__frame` | Background rect + the dashed inner frame from the original poster. |
 | `.map-rim` | The faint dashed zodiac ellipse. |
 | `.map-age` / `.map-age-label` / `.map-age-stamp` | One age segment, its `<textPath>` name, and the rotated BCE/CE date stamp at its boundary. |

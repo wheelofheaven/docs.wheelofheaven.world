@@ -138,7 +138,8 @@ assets CDN.
 | `navbar.js` | Navigation behavior |
 | `search.js` | Client-side search |
 | `note-peek.js` | Preview of footnotes and citations |
-| `sources-index.js` | Filters, order, letter bar and row contents of the Sources page |
+| `sources-index.js` | Filters, order, letter bar and row contents of the Sources page. Only the chevron is the row's `<summary>`; title link, kind, byline and note sit beside it on the row's grid, a click anywhere else on the row opens it, and the record is added to the row as `.source-card__body` |
+| `scroll-regions.js` | Puts tables and code blocks that scroll sideways in the tab order |
 | `graph-labels.js` | Free places for the labels of the small graphs |
 | `library-labels.js` | The reader tools' words in the page's language |
 | `library-reader.js` | Book reading UI |

@@ -64,9 +64,12 @@ brand-colour hover would be arbitrary; they keep only the background + lift.
 
 Up to 768px each of the footer's link lists folds under its heading.
 `static/js/footer-fold.js` adds `.footer--folds` to the footer and turns
-each `.footer__col-title` that is followed by a `ul` into a toggle
-(`role="button"`, `aria-expanded`, `aria-controls`); the rules are at the
-end of `sass/layout/_footer.scss`.
+each `.footer__col-title` (an `h2`) that is followed by a `ul` into a toggle:
+it puts a `button.footer__fold` (`aria-expanded`, `aria-controls`) inside the
+heading, so the heading stays a heading, and takes the button out again from
+769px up. The open group's heading carries `.footer__col-title--open`; the
+rules are at the end of `sass/layout/_footer.scss`.
+The wordmark above is a `p.footer__brand`, not a heading.
 All lists start closed, which takes the phone footer from about 3,600px
 to about 1,700px.
 Without the script, and from 769px up, every list is open and the

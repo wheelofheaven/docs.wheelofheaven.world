@@ -39,10 +39,18 @@ The accent is the text ink, so an active item that merely changed colour
 would look like every other item.
 On phones the current item and the group that holds it
 (`.navbar__link--active`, `.navbar__menu-read--active`,
-`.navbar__dropdown-trigger--active`,
+`.navbar__dropdown-trigger--current`,
 `.navbar__dropdown-inline-link--active`) carry a short rainbow dash at the
 start of the row and a 700 weight.
 On the desktop bar the current section wears the rainbow as an underline.
+
+A menu button has two separate states.
+`--current` comes from the template and marks the section of the page;
+`--active` is set by `navbar.js` while the menu is open, and only it turns
+the arrow.
+Until 2026-12 both were `--active`, so the arrow of the current section
+pointed up while its menu was closed, and closing that menu once took the
+highlight away.
 
 The sub-links get their active class in the template from `nav_path`:
 each link's `class` attribute appends

@@ -38,6 +38,11 @@ A source that the page cites but does not list links to its record at `/sources/
 With a mouse or the keyboard, the entry shows beside the marker (`static/js/note-peek.js`).
 On a touch screen the first tap shows it, with a link to the list.
 The way back from the list returns to the marker the reader came from.
+A source cited more than once gives every marker the same `citeref-` id;
+`note-peek.js` keeps it on the first and renames the others `-2`, `-3`, …,
+so the plain link back lands on the first use.
+Article reference lists show a `↩` link (`.article__source-backlink`) after
+every reference the text cites; wiki and timeline lists lead with `[n]`.
 Footnotes behave the same way.
 Screen readers hear the marker as "Footnote" and its letter, in the page's language (`footnoteLabel` in `config.toml`).
 

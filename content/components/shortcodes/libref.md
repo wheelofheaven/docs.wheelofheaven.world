@@ -66,6 +66,12 @@ Two reasons:
 2. **Path centralisation.** If `/library/` ever moves or gets renamed,
    every reference still resolves.
 
+## Labels that start with a number
+
+German writes book numbers with a full stop ("2. Könige 1"), which Markdown
+reads as the start of a numbered list. `libref` and `wiki` escape a leading
+`N. ` in the label, so write it as usual.
+
 ## When to use `libref` vs `library`
 
 | Use case                                                              | Reach for     |
