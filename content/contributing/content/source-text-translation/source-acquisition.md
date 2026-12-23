@@ -586,6 +586,27 @@ editions.**
   character and marks superfluous signs with "?°?"; the builder prints
   the sign's name instead.
 
+### Elkunirsha and Ashertu from TLHdig (`elkunirsha-woh`)
+
+- **Copy text.** CTH 342.1.1–342.2.5, twelve tablet files, in the
+  edition's order. 201 lines, two chapters (the story; the ritual the
+  edition calls a second version); released Provisional on 2026-12-23.
+  Where copies overlap the older copy is the text: 1.1 B (KUB 36.34,
+  New Hittite) before 1.1 A (KUB 36.35, Late New Hittite); 2.1 B
+  before 2.1 A. Builder: `work/scripts/build_e1.py`.
+- **A joined tablet.** Joins made after the edition put 342.2.2,
+  342.2.3, 342.2.4 and the edition's 342.1.3 on one tablet (KBo 53.4 +
+  KUB 36.38 + KUB 59.65 + CHDS 7.71). TLHdig labels its lines by
+  fragment ("{€1+3} Vs. 3′/Vs. II 1′"); `join_labels.py` numbers them
+  J 1–37 and keeps TLHdig's label and the edition copy of each
+  fragment (`joinParts`). The separate files of those fragments are
+  checks only.
+- **A missing copy.** 342.1.2 B (KUB 36.37 (+) KUB 31.118) is not in the
+  Beta 0.4 deposit; its place is a gap (as Hedammu 1 G and 8 A).
+- **A gloss to ignore.** TLHdig's word aid offers the gods Sharrumma
+  and Hashshushara for LUGAL and MUNUS.LUGAL; no god sign is written,
+  so the English has "king" and "queen".
+
 ### Song of Silver from TLHdig (`song-of-silver-woh`)
 
 - **Copy text.** CTH 364.1–.6, all six pieces of the edition from
