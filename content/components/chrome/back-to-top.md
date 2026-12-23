@@ -51,6 +51,11 @@ down and clears it on any scroll up, within 400px of the top and within
 risks WebKit dropping their backdrop blur.
 An expanded reader panel is never hidden, and keyboard focus landing on a
 hidden button brings them all back.
+A button that has keyboard focus is never tucked either: Tab scrolls the
+page down, which used to tuck the button it had just focused.
+
+While back-to-top is faded out it is also `visibility: hidden`, so Tab
+skips it; the visibility change waits for the fade (0.3s) when it hides.
 
 ## Target sizes
 

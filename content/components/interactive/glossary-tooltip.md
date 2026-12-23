@@ -26,7 +26,12 @@ to leave the page to recall what a term means.
 | Arrow                        | CSS triangle pointing at the term; flips top/bottom with `--below`. |
 
 JavaScript handles fetching the summary, positioning above/below based
-on viewport room, and the visibility toggle. The panel content is
+on viewport room, and the visibility toggle.
+The panel goes below the term unless it would run past the bottom of the
+window and fits above; it measures its own height and places itself again
+once the definition has loaded, so it never covers the term.
+Moving keyboard focus from the term into the panel keeps it open; focus
+going anywhere else closes it. The panel content is
 preloaded into the page at build time so it doesn't need a network round
 trip.
 

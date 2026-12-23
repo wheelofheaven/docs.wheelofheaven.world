@@ -116,3 +116,24 @@ A step down on phones was tried in 2026-11 to shorten long pages and
 withdrawn the same week, after the founder reported the face reading
 small at the existing sizes. Do not reduce these sizes to save scroll
 length; shorten the page instead.
+
+### Large text settings
+
+Readers who raise the browser's text size get the same pages at up to
+twice the size, and nothing may run off the side of a phone. Rules that
+keep it so (checked at 200% on a 390px screen, 2026-12):
+
+- A pill (`grammar-pill`, the translation badge, the Start chip) stays
+  on one line while it fits and wraps inside the column when it does
+  not: `max-width: 100%`, no `white-space: nowrap`.
+- A single-column grid uses `minmax(0, 1fr)`, not a bare `1fr`, and a
+  flexible text column next to a fixed one does the same; a bare `1fr`
+  grows to its widest word and pushed the timeline age pages off screen.
+- German may hyphenate on phones (`:lang(de)` with `hyphens: auto`,
+  words of ten letters or more), so long compounds break at a syllable.
+- Byline dates keep `nowrap` so a wrap never strands a separator; the
+  translation badge in the byline is exempt.
+
+The timeline overview opens on a video, so its title and eyebrow keep the
+landing hero's light colours in both themes; an older override that set
+them to the page text colour made them nearly invisible on light.

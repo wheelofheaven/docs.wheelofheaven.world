@@ -32,6 +32,12 @@ Navbar component hover/focus rules must preserve the keyboard outline.
 The same holds for rules that style `:hover` and `:focus-visible` together:
 leave `outline: none` out of them, or the ring is lost with it.
 
+A component rule must never set `outline: none` (or `0`) on `:focus` or
+`:focus-visible`. A class selector such as `.x:focus` outranks the global
+`a:focus-visible`, so the ring disappeared from the Read button, the
+search fields, the share buttons and back-to-top until 2026-12 removed 42
+such lines. The global rule already hides the outline on a mouse click.
+
 ## When to override
 
 Don't. The whole point of a global rule is consistency. Per-component

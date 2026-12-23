@@ -67,6 +67,10 @@ Up to 767px it is a strip: the text is clamped to two small lines beside
 the "read in English" link and the close button, about 56px tall, where
 it used to take about 150px above the navbar.
 The full sentence stays in the markup.
+When the text would get less than 8rem (large text settings), the actions
+move under it instead of squeezing it.
+On landing pages the top of the page is a scroll-snap point, so the page
+opens with the notice in view instead of snapped to the first section.
 The cards are `div`s with their own role (`status`, `alert` or a named
 `region`); an `article` may not take those roles.
 
