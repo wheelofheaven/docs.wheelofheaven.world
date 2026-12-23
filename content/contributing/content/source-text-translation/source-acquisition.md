@@ -586,6 +586,25 @@ editions.**
   character and marks superfluous signs with "?°?"; the builder prints
   the sign's name instead.
 
+### Appu and His Two Sons from TLHdig (`appu-woh`)
+
+- **Copy text.** CTH 360.1–.4, every copy of the edition, and three
+  fragments outside it (KBo 52.12, KBo 65.43, DBH 54.15). 203 lines,
+  two chapters; released Provisional on 2026-12-23. Builder:
+  `work/scripts/build_a1.py`.
+- **When the running copy is the youngest.** Copy A (KUB 24.8 +
+  KUB 36.60) is Late New Hittite; the dated others are New Hittite but
+  mostly scraps. An older copy is the text where it has a connected
+  stretch of text or is the only witness (B i 1″–8″, E, B ii 10′–12′,
+  D with G, D with F); elsewhere A is the text, the older scraps are in
+  `duplicates[]`, and a different reading in them is named in the note.
+- **A colophon in the middle.** The colophon of A's first tablet
+  (A iv 34) follows A iv 33 directly; the judgment scene after it is
+  known only from the older copies D, G and H. Do not put a gap before
+  a colophon unless the edition marks one.
+- **Two copies, one scene.** Lines of D and G alternate there; a clause
+  that runs over both is translated once.
+
 ### Elkunirsha and Ashertu from TLHdig (`elkunirsha-woh`)
 
 - **Copy text.** CTH 342.1.1–342.2.5, twelve tablet files, in the
