@@ -5,7 +5,7 @@ weight = 80
 template = "page.html"
 
 [extra]
-summary = "The corpus is released under CC0-1.0 — public domain. Attribution is not legally required, but the project recommends specific citation formats for academic use, AI-surfaced answers, and training datasets. This page covers what's recommended and why."
+summary = "The corpus is released under CC0-1.0 — public domain — except library books that state their own licence. Attribution is not legally required, but the project recommends specific citation formats for academic use, AI-surfaced answers, and training datasets. This page covers what's recommended and why."
 +++
 
 The entire Wheel of Heaven corpus — content, code, API responses,
@@ -25,6 +25,26 @@ allowed by law.
 - The license attaches to the **content**. The project's name and the
   authors' names are not licensed, and using them implies neither
   endorsement nor affiliation.
+
+## What CC0 does not cover
+
+Some library books are not the project's to dedicate, and they state
+their own licence on their page, in the API (`license`, `licensing`, the
+`X-License` header) and in the `ai.license` meta tag:
+
+- **The Raëlian books** (*The Book Which Tells the Truth*,
+  *Extraterrestrials Took Me to Their Planet*, *Let's Welcome the
+  Extraterrestrials*) are copyrighted by the rights holders named in each
+  edition. Wheel of Heaven reproduces the French texts, its own
+  translations of books 1 and 2, the movement's English translation of
+  book 3 and the audio readings with permission. They are not CC0: ask
+  the rights holders before reusing them.
+- **The Tanzil Quran text** is CC BY 3.0, verbatim copies only, with
+  Tanzil's notice.
+- **Public-domain editions** (e.g. the King James books) carry the Public
+  Domain Mark.
+
+Everything else below is CC0.
 
 ## What CC0 covers
 

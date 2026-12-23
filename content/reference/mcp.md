@@ -15,9 +15,9 @@ editorial passes, citation URLs) attached to everything.
 |---|---|
 | Endpoint | `https://mcp.wheelofheaven.world/mcp` (Streamable HTTP) |
 | Legacy transport | `https://mcp.wheelofheaven.world/sse` (SSE) |
-| Auth | None — the corpus is CC0, the server is read-only |
+| Auth | None — the corpus is public and the server is read-only |
 | Source | [github.com/wheelofheaven/mcp.wheelofheaven.world](https://github.com/wheelofheaven/mcp.wheelofheaven.world) |
-| License | CC0-1.0, like the corpus itself |
+| License | CC0-1.0, like most of the corpus; `get_passage` returns a library book's own licence when it has one |
 
 ## Quickstart
 

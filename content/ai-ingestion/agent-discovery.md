@@ -92,8 +92,9 @@ The MCP host serves the same card at both
 ## Crawler policy
 
 **Every crawler is allowed, without exception.** The corpus is
-[CC0-1.0](@/ai-ingestion/attribution.md) — public domain — so there is
-no rights-based reason to restrict anyone, and the project's
+[CC0-1.0](@/ai-ingestion/attribution.md) — public domain — apart from
+library books that state their own licence and are published openly with
+permission, so there is no rights-based reason to restrict anyone, and the project's
 distribution strategy depends on being ingested, retrieved, and cited.
 `robots.txt` is a single open group:
 
