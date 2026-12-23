@@ -6,9 +6,13 @@ weight = 7
 +++
 
 The Wheel is the introductory figure on the English route
-`/timeline/chronology/`. The homepage clock links there from its centre.
-The individual signs still open their chapters. The Timeline introduction
-links to the same guide.
+`/timeline/chronology/`. The page title comes from the content file, so
+the heading, breadcrumb, browser tab and search all say Equinox
+Observatory. Navigation uses the short name **Observatory**
+(`navbarObservatory`, translated in every locale): in the Knowledge menu
+under Explore, in the footer under Get started, on the Timeline
+introduction and in the centre of the homepage clock. The individual
+signs still open their chapters.
 
 On each timeline chapter, the Earth image opens that age in the
 Observatory. When the sidebar moves below the article, a shortcut next to
@@ -76,6 +80,29 @@ the landing page. Its markup lives in a template until the first click,
 so the sky catalogue and Earth textures load on demand. Escape and the
 exit button pause playback and return focus to the link. The link leads
 to the full chronology when dialogs are unavailable.
+
+In full screen and in the Timeline's sky the deck adds **Read this age**,
+which follows the selected age, because the chapter text is out of view.
+
+## Controls
+
+The controls are the site's own, not browser defaults.
+
+- **Play** buttons include `partials/play-icons.html`. Set
+  `data-play-state` (`play`, `pause` or `replay`) on the button itself and
+  the matching icon shows.
+- **Time sliders** use the `time-range` mixin in `_wheel.scss`: a hairline
+  that fills with ink up to the thumb. `wheel.js` sets `--fill`.
+- **The age picker** is a native select styled as the Genesis reader's
+  chapter pill. **Full screen** is the solid pill of the Graph page.
+- The rule under the controls is a flex row of its own, so it keeps to the
+  text edges at every width.
+- **Canvas labels** use `--font-family-tech` in both figures. In the sky a
+  halo in the page colour lifts names off the lines. Names stay inside the
+  frame, and a neighbour that would collide with the active name is left
+  out.
+- **The sunrise** fades into the page at the top and bottom like the
+  other scenes.
 
 ## Integration
 
