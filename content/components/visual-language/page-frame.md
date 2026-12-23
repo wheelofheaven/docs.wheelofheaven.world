@@ -31,12 +31,14 @@ weights — every template centred its own container at its own max-width.
 
 Templates on the frame: source sheets (since 2026-12-20), about, info pages, FAQ, contact, author,
 contributors (index + page), articles and newsroom (index + page), wiki
-(index + page), library (index + book), timeline ages, sources (index +
+(index + page), library (index + book), timeline ages and the [Equinox Observatory](../equinox-observatory/), sources (index +
 record), tradition hubs (index + hub), datasets (index + page), read,
 listen, gallery, offline, 404, graph.
 
-Deliberately not on it — full-bleed, cinematic pages: the home page, the
-timeline landing, `/timeline/chronology/`, and the map.
+The home page, timeline landing and map keep their full-width layouts.
+On the Observatory page both animated figures span the viewport.
+Their controls and captions use the frame. Full screen expands the sky
+vertically and keeps the controls within reach.
 
 Hero styles retired with it: the contact page's banner box, gradient card
 and gradient button; the offline and 404 centred heroes. The 404 page now

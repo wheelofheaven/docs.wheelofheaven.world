@@ -65,7 +65,11 @@ scrolled out. The library reader marks its own list.
 | Tradition hubs and the generic section index | `_hubs-grammar.scss` | Hubs read like source records (kicker, headline, lede, dash, hairline sidebar, motifs as a comma list). `templates/section.html` lists its pages as hairline rows. |
 | Dataset pages | `_dataset-grammar.scss` | Figures as a mono strip, downloads as rows with a format pill, BibTeX in the code face. Scoped to the article, so the `/datasets/` index is untouched. |
 
-The home page, the timeline landing and chronology stage, the map,
+The [Equinox Observatory](../equinox-observatory/) uses the reading
+grammar for its header, explanations and controls. Both drawings span the viewport
+and follow the page palette when the reader changes themes.
+
+The home page, the timeline landing, the map,
 gallery, listen and `/read/` pages, Contact and the Datasets index are not
 on the grammar: they are cinematic or app surfaces, and their heroes stay
 as designed. On the index pages that are on it (wiki, library, Articles,
