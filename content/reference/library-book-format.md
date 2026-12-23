@@ -224,6 +224,22 @@ Atrahasis translation, whose eBL source transliteration is CC-BY-NC-SA).
 Be explicit and open: the `note` exists so a reader can see exactly why a
 text departs from the library's public-domain norm.
 
+**Rights-reserved texts reproduced with permission.** The Raëlian books
+are copyrighted and hosted with the rights holders' permission, so they
+are not CC0. Their `output` uses `"spdx": "LicenseRef-All-Rights-Reserved"`
+with no `url`, and `source.label` carries the copyright notice as printed in
+the edition (e.g. `© La Fondation Raëlienne 1998`). The `note` says whose
+translation the page shows. A book whose flat `versionLicense` is
+`Public Domain` gets the Creative Commons Public Domain Mark as its URL.
+
+**One licence everywhere.** `library-book.html` resolves the output licence
+once, before the Book JSON-LD. The same values feed the Licensing panel,
+the JSON-LD (`license` when there is a URL, otherwise `copyrightNotice`
+from `source.label`), the citation note (CC0 books keep `CC0-1.0`, others
+show the output label) and the page's `ai.license` meta tag
+(`licensing.output.spdx`; `LicenseRef-Public-Domain` for public-domain
+editions; CC0-1.0 otherwise).
+
 ## Schema ladder (per-corpus structure)
 
 `_meta.json.schema` declares the structural ladder of the book —

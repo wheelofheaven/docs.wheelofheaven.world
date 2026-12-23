@@ -467,7 +467,9 @@ living-tradition scriptures pending a rights review (`hidden-words-woh` Bahá'í
 `oomoto-shinyu-woh` Oomoto). `thanh-ngon-hiep-tuyen-woh` (Caodai) was released on
 2026-11-30, its text now resting on the public-domain 1928 Tây Ninh print. The Raëlian
 canon (`the-book-which-tells-the-truth`,
-`extraterrestrials-took-me-to-their-planet`) is © International Raëlian Movement
-(not CC0) and excluded outright. Packaged by
+`extraterrestrials-took-me-to-their-planet`, `lets-welcome-the-extraterrestrials`)
+is copyrighted by the rights holders named in each edition (La Fondation
+Raëlienne; Nova Distribution; The Raelian Foundation for the 2005 English),
+hosted with permission, not CC0, and excluded outright. Packaged by
 `data-library/scripts/build_translation_datasets.py`; see
 [Dataset distribution](/contributing/dev/dataset-distribution/).

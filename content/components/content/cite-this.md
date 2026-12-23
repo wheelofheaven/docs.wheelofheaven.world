@@ -61,7 +61,10 @@ next" block.
 in the book sidebar beside Licensing. It cites the *reproduced work* — author,
 title, and publication year from the catalog (`current_book_entry`) — via the
 Wheel of Heaven digital edition (`@book`, author-first; title-first when no
-author). Both share the `.cite` component.
+author). Its note names the book's own licence, as the Licensing panel
+states it: `CC0-1.0` for CC0 books, otherwise the output label (e.g.
+`Public Domain`, `All rights reserved · reproduced with permission`).
+Both share the `.cite` component.
 
 ## Live examples
 
