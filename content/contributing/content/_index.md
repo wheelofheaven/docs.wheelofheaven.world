@@ -27,7 +27,7 @@ that fits before you start writing — they're not interchangeable.
 | The Reading and Meaning lenses and passage notes of a Genesis chapter for the [Genesis four-lens reader](https://www.wheelofheaven.world/library/genesis-woh/lenses/) | [Genesis Lenses](@/contributing/content/genesis-lenses.md) | `data-library/genesis-woh/lenses/chapter-{N}.json` |
 
 The decision behind *which* texts enter the Library at all — the
-20 traditions, the original-language-first rule, the Edition vs
+28 traditions, the original-language-first rule, the Edition vs
 Translation tracks — is documented at the
 [Library Acquisition Program](@/contributing/content/library-acquisition.md).
 

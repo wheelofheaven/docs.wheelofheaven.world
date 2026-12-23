@@ -1,6 +1,6 @@
 +++
 title = "Library Acquisition Program"
-description = "How Wheel of Heaven decides which religious and mythological texts enter the Library: the original-language-first rule, Edition vs Translation tracks, the 27 traditions, and what a planned book looks like on disk."
+description = "How Wheel of Heaven decides which religious and mythological texts enter the Library: the original-language-first rule, Edition vs Translation tracks, the 28 traditions, and what a planned book looks like on disk."
 weight = 45
 +++
 
@@ -80,9 +80,9 @@ base is mixed: the source file's `source.versionTitle` declares
 "reconstruction from named scholarly editions", and every reference
 edition consulted is cited verbatim in `source.citation`.
 
-## The 27 traditions
+## The 28 traditions
 
-`data-library/catalog.json` defines twenty-seven traditions, each with
+`data-library/catalog.json` defines twenty-eight traditions, each with
 zero or more collections. The boundaries are deliberately broad
 (e.g. "Levantine" covers the Ugaritic corpus and West-Semitic
 material in Hittite preservation) and the IDs are stable. New
@@ -90,42 +90,49 @@ collections are added under an existing tradition before a new
 tradition is added.
 The 2026-11 library round added six: `manichaean`, `tenrikyo`, `jain`, `shinto`, `cheondogyo` and `korean`.
 The Buddhist pilot (2026-12) added `buddhist`.
+The category pass of 2026-12-23 added `gnostic` (six books moved from `christian`).
 
-The catalog lists **222 books**.
-157 carry text (107 `complete`, 50 `partial`) and 65 are `planned`.
-121 of them are Translation-track books: 62 with text, 59 planned.
-The counts below are from `catalog.json` as of 2026-12-02.
+Each tradition has a `group`, one of the five entries in `catalog.json.groups`: `raelian`, `bible-and-quran`, `ancient-near-east-mediterranean`, `india-east-asia`, `modern-revelations`.
+The groups order the overview, the filter menu and the list of books on `/library/`; they do not appear in URLs.
+A tradition without a published book (`judaic`, `ancient-astronaut`) stays in the catalog and is not shown to readers.
+A new tradition needs a `group`, and an icon bound to its ID in `data/icons.json` ([section-icons](@/components/macros/section-icons.md)).
+
+The catalog lists **225 books**.
+172 carry text (116 `complete`, 56 `partial`) and 53 are `planned`.
+124 of them are Translation-track books: 77 with text, 47 planned.
+The counts below are from `catalog.json` as of 2026-12-23.
 "With text" means status `partial` or `complete`; many Translation-track books are selections by design, and a selection is always `partial`.
 
 | Tradition ID | Name | With text / planned | Representative books |
 |---|---|---|---|
 | `raelian` | Raëlian Corpus | 3 / 1 | The Book Which Tells the Truth, Extraterrestrials Took Me to Their Planet, Let's Welcome the Extraterrestrials; Sensual Meditation planned |
 | `hebrew-bible` | Hebrew Bible | 60 / 0 | Tanakh Edition (36 books); 24 WoH books: Genesis and Daniel in full, Isaiah 1–45 plus the cited chapters, and every canon-cited chapter of 21 more books |
-| `christian` | Christian Texts | 34 / 5 | New Testament Edition (27 books); 7 WoH books: Matthew, Mark, Luke, Acts, 1 Thessalonians, Revelation (cited chapters), Gospel of Thomas (all 114 logia); Pistis Sophia, Apocryphon of John and three more Gnostic texts planned |
+| `christian` | Christian Texts | 33 / 0 | New Testament Edition (27 books); 6 WoH books: Matthew, Mark, Luke, Acts, 1 Thessalonians, Revelation (cited chapters) |
+| `gnostic` | Gnostic and Nag Hammadi Texts | 1 / 5 | Gospel of Thomas (all 114 logia); Pistis Sophia, Apocryphon of John, Hypostasis of the Archons, On the Origin of the World, Hymn of the Pearl planned |
 | `judaic` | Judaic Texts | 0 / 0 | Genesis Apocryphon, Book of Giants (both BLOCKED) |
 | `ancient-astronaut` | Ancient Astronaut Corpus | 0 / 0 | Reference shelf |
 | `apocrypha` | Apocrypha & Pseudepigrapha | 6 / 7 | Charles's 1 Enoch and Jubilees (Edition); WoH 1 Enoch, Jubilees 1–12, Wisdom of Solomon, Tobit; 2 Enoch, Ascension of Isaiah, Apocalypse of Abraham, Life of Adam and Eve, Sibylline Oracles, Testament of Solomon, 4 Ezra planned |
 | `islamic` | Islamic Texts | 2 / 0 | Qur'an (Edition + WoH selections) |
-| `mesopotamian` | Mesopotamian Texts | 12 / 9 | Nine WoH books (Gilgamesh XI, Adapa, Eridu Genesis, Enki and Ninmah, Enki and Ninhursag, Song of the Hoe, Atrahasis, Sumerian King List, Enūma eliš pilot IV:93–146, V:1–26, VI:1–44 from the oldest tablets); Etana, Enmerkar, the two Descents, Anzu, Erra, Shuruppak planned |
+| `mesopotamian` | Mesopotamian Texts | 13 / 8 | Ten WoH books (Gilgamesh XI, Adapa, Eridu Genesis, Enki and Ninmah, Enki and Ninhursag, Song of the Hoe, Atrahasis, Sumerian King List, Enūma eliš pilot IV:93–146, V:1–26, VI:1–44 from the oldest tablets; Etana); Enmerkar, the two Descents, Anzu, Erra, Shuruppak planned |
 | `mormon` | Latter-day Saint Texts | 19 / 0 | Book of Mormon (1830 Edition), Pearl of Great Price (Book of Abraham, Moses, JS—History), D&C selections |
 | `western_esoteric` | Western Esoteric Texts | 1 / 1 | Corpus Hermeticum; Poimandres planned |
-| `egyptian` | Egyptian Texts | 1 / 4 | Papyrus of Ani; Heavenly Cow, Memphite Theology, Pyramid Texts, Book of the Dead planned |
+| `egyptian` | Egyptian Texts | 3 / 2 | Papyrus of Ani; Book of the Heavenly Cow; Memphite Theology; Pyramid Texts, Book of the Dead planned |
 | `vedic` | Vedic Texts | 3 / 1 | Rig Veda Book X; Rig Veda, four hymns (Müller 1854, Aufrecht 1863); Śatapatha Brāhmaṇa 1.8.1, Manu and the Flood (Weber 1855); Bhagavad Gītā planned |
 | `levantine` | Levantine Texts | 1 / 4 | Baal Cycle (KTU 1.1–1.4); Aqhat, Rephaim, Kirta, Shachar and Shalim planned |
-| `kabbalah` | Kabbalah & Jewish Mysticism | 1 / 2 | Shi'ur Qomah; 3 Enoch, Sefer Yetzirah planned |
+| `kabbalah` | Kabbalah & Jewish Mysticism | 2 / 2 | Shi'ur Qomah; Zohar (Idra selection); 3 Enoch, Sefer Yetzirah planned |
 | `bahai` | Bahá'í Writings | 2 / 5 | Hidden Words; Tablet of the Universe (cosmology section, 2026-11); Kitáb-i-Íqán, Some Answered Questions, Seven Valleys, Aqdas, Gems planned |
 | `caodai` | Caodaist Canon | 1 / 3 | Thánh Ngôn Hiệp Tuyển vol. 1 (re-based on the 1928 print, 2026-11); Pháp Chánh Truyền translated, held to 2028-01-01; Kinh Thiên Đạo và Thế Đạo, Tân Luật planned |
 | `oomoto` | Oomoto Scriptures | 1 / 2 | Oomoto Shin'yu; Reikai Monogatari, Michi no Shiori planned |
 | `anatolian` | Hittite & Hurrian Texts | 9 / 0 | Song of Emergence, Song of Ullikummi, Illuyanka, Telipinu, Song of Hedammu, Song of Silver, Elkunirsha and Ashertu, Appu and His Two Sons, The Sun-god, the Cow and the Fisherman (all from TLHdig, Provisional) |
 | `persian` | Persian & Zoroastrian Texts | 1 / 5 | Vidēvdād Fargard 2; Gathas, Zamyad and Tishtar Yashts, Bundahishn, Ardā Wirāz planned |
-| `greek` | Greek Texts | 1 / 9 | Theogony (complete); Works and Days, Prometheus Bound, Timaeus, Critias, Homeric Hymns, Berossus, Philo of Byblos, Apollodorus, Diodorus planned |
+| `greek` | Greek Texts | 3 / 7 | Theogony (complete); Works and Days; Berossus; Prometheus Bound, Timaeus, Critias, Homeric Hymns, Philo of Byblos, Apollodorus, Diodorus planned |
 | `manichaean` | Manichaean Texts | 1 / 0 | Chinese Hymnscroll, first hymn (Classical Chinese, Taishō 1928) |
 | `tenrikyo` | Tenrikyō Scriptures | 1 / 0 | Ofudesaki Part 6 (Japanese, 1929 edition) |
 | `jain` | Jain Scriptures | 1 / 0 | Kalpa Sūtra, homage and sūtras 1–30 (Ardhamāgadhī Prakrit, Jacobi 1879) |
 | `shinto` | Shintō Classics | 1 / 0 | Kojiki, sections I–II (Kokushi taikei 1898); sections III–VI planned within the book |
 | `cheondogyo` | Cheondogyo Scriptures | 1 / 0 | Donggyeong Daejeon: Podeok-mun (Classical Chinese, 1883 woodblock) |
 | `korean` | Korean Myth and Classics | 1 / 0 | Samguk yusa: preface and the Old Joseon (Dangun) entry (1512 woodblock) |
-| `buddhist` | Buddhist Scriptures | 1 / 0 | Aggañña Sutta (Dīgha Nikāya 27), the whole sutta (Pāli, PTS 1911) |
+| `buddhist` | Buddhist Scriptures | 2 / 0 | Aggañña Sutta (Dīgha Nikāya 27), the whole sutta (Pāli, PTS 1911), as Edition and WoH translation |
 
 For the canonical list with full multilingual names and
 descriptions, read `catalog.json.traditions` directly.

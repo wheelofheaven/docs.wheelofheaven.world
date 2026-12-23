@@ -1,32 +1,28 @@
 {# Section / subcategory iconography.
 
    Reads bindings from data/icons.json (the central registry), so the
-   slug → icon_id mapping lives in data. Each macro is a no-op for
+   slug → icon_id mapping lives in data. Each component is a no-op for
    unknown slugs.
 
    Public API:
-     {% import "macros/section-icons.html" as section_icons %}
-     {{ section_icons::section(slug="library") }}
-     {{ section_icons::tradition(slug="raelian") }}
-     {{ section_icons::event_type(slug="announcement") }}
-     {{ section_icons::render(id="arrow-right") }}    {# generic by-id #}
+     {{ <section_icons.section slug="library" /> }}
+     {{ <section_icons.tradition slug="raelian" /> }}
+     {{ <section_icons.event_type slug="announcement" /> }}
+     {{ <section_icons.render id="arrow-right" /> }}    (by id)
 
    Adding a new icon:
      1. drop SVG into partials/icons/<id>.html
      2. add an entry under `icons` in data/icons.json
-     3. add a render-branch in the relevant macro below
+     3. add a render-branch in the relevant component below
 
    Adding a new binding (e.g. a new tradition):
      1. edit `bindings` in icons.json
      2. ensure the chosen icon_id has a render-branch in the relevant
-        macro below
+        component below
 
-   Why every macro has its own if-elif chain: Tera does not support
-   computed include paths (include cannot take a variable), and Tera
-   1.x stack-overflows on self-import — so a shared render(id) macro
-   delegated to by the semantic resolvers is not possible in one
-   file. The duplication is small: each kind-macro only branches on
-   the icons actually bound to that kind. #}
+   Why every component has its own if-elif chain: Tera has no computed
+   include paths (include cannot take a variable). The duplication is
+   small: each component only branches on the icons bound to its kind. #}
 
 {% component section_icons.section(slug) %}
 {% set registry = load_data(path="data/icons.json") %}
@@ -57,20 +53,34 @@
 {% component section_icons.tradition(slug) %}
 {% set registry = load_data(path="data/icons.json") %}
 {% set id = registry.bindings?.tradition?[slug] or "" %}
-{% if id == "game-broken-tablet" %}{% include "partials/icons/game-broken-tablet.html" %}
+{% if id == "fa-om" %}{% include "partials/icons/fa-om.html" %}
+{% elif id == "faith-dharma-wheel" %}{% include "partials/icons/faith-dharma-wheel.html" %}
+{% elif id == "faith-nine-pointed-star" %}{% include "partials/icons/faith-nine-pointed-star.html" %}
+{% elif id == "faith-torii-gate" %}{% include "partials/icons/faith-torii-gate.html" %}
+{% elif id == "game-bear-head" %}{% include "partials/icons/game-bear-head.html" %}
+{% elif id == "game-broken-tablet-cuneiform" %}{% include "partials/icons/game-broken-tablet-cuneiform.html" %}
 {% elif id == "game-circling-fish" %}{% include "partials/icons/game-circling-fish.html" %}
 {% elif id == "game-colombian-statue" %}{% include "partials/icons/game-colombian-statue.html" %}
-{% elif id == "game-column-vase" %}{% include "partials/icons/game-column-vase.html" %}
-{% elif id == "game-egyptian-profile" %}{% include "partials/icons/game-egyptian-profile.html" %}
-{% elif id == "game-hand-of-god" %}{% include "partials/icons/game-hand-of-god.html" %}
-{% elif id == "game-hexagram-eye" %}{% include "partials/icons/game-hexagram-eye.html" %}
+{% elif id == "game-deer" %}{% include "partials/icons/game-deer.html" %}
+{% elif id == "game-eclipse" %}{% include "partials/icons/game-eclipse.html" %}
+{% elif id == "game-elephant" %}{% include "partials/icons/game-elephant.html" %}
+{% elif id == "game-eye-of-horus" %}{% include "partials/icons/game-eye-of-horus.html" %}
+{% elif id == "game-fire-bowl" %}{% include "partials/icons/game-fire-bowl.html" %}
+{% elif id == "game-ibis" %}{% include "partials/icons/game-ibis.html" %}
+{% elif id == "game-ink-swirl" %}{% include "partials/icons/game-ink-swirl.html" %}
 {% elif id == "game-lotus" %}{% include "partials/icons/game-lotus.html" %}
-{% elif id == "game-meditation" %}{% include "partials/icons/game-meditation.html" %}
+{% elif id == "game-lyre" %}{% include "partials/icons/game-lyre.html" %}
+{% elif id == "game-metal-plate" %}{% include "partials/icons/game-metal-plate.html" %}
+{% elif id == "game-moon" %}{% include "partials/icons/game-moon.html" %}
 {% elif id == "game-olive" %}{% include "partials/icons/game-olive.html" %}
-{% elif id == "game-stone-block" %}{% include "partials/icons/game-stone-block.html" %}
+{% elif id == "game-ouroboros" %}{% include "partials/icons/game-ouroboros.html" %}
+{% elif id == "game-scroll-unfurled" %}{% include "partials/icons/game-scroll-unfurled.html" %}
+{% elif id == "game-secret-book" %}{% include "partials/icons/game-secret-book.html" %}
+{% elif id == "game-semi-closed-eye" %}{% include "partials/icons/game-semi-closed-eye.html" %}
+{% elif id == "game-shinto-shrine" %}{% include "partials/icons/game-shinto-shrine.html" %}
+{% elif id == "game-stone-block-door" %}{% include "partials/icons/game-stone-block-door.html" %}
 {% elif id == "game-stone-tablet" %}{% include "partials/icons/game-stone-tablet.html" %}
-{% elif id == "game-tarot-the-magician" %}{% include "partials/icons/game-tarot-the-magician.html" %}
-{% elif id == "game-trumpet" %}{% include "partials/icons/game-trumpet.html" %}
+{% elif id == "game-throne-king" %}{% include "partials/icons/game-throne-king.html" %}
 {% elif id == "game-ufo" %}{% include "partials/icons/game-ufo.html" %}
 {% endif %}
 {% endcomponent section_icons.tradition %}
@@ -84,8 +94,8 @@
 
 {# Wiki category resolver — bound to the 18 distinct categories that appear
    on /wiki/. Slug here is the raw category string from `extra.category`
-   (e.g. "Cosmology & Framework", "Raëlism") so the macro is called as
-   `section_icons::wiki_category(slug=page.extra.category)`. #}
+   (e.g. "Cosmology & Framework", "Raëlism") so the component is called as
+   `<section_icons.wiki_category … />`. #}
 {% component section_icons.wiki_category(slug) %}
 {% set registry = load_data(path="data/icons.json") %}
 {# Tera 1.20 bracket-access (`dict[key]`) panics on multi-byte UTF-8 keys
@@ -208,5 +218,24 @@
 {% elif id == "user-check" %}{% include "partials/icons/user-check.html" %}
 {% elif id == "user-plus" %}{% include "partials/icons/user-plus.html" %}
 {% elif id == "x-logo" %}{% include "partials/icons/x-logo.html" %}
+{% elif id == "fa-om" %}{% include "partials/icons/fa-om.html" %}
+{% elif id == "faith-dharma-wheel" %}{% include "partials/icons/faith-dharma-wheel.html" %}
+{% elif id == "faith-nine-pointed-star" %}{% include "partials/icons/faith-nine-pointed-star.html" %}
+{% elif id == "faith-torii-gate" %}{% include "partials/icons/faith-torii-gate.html" %}
+{% elif id == "game-bear-head" %}{% include "partials/icons/game-bear-head.html" %}
+{% elif id == "game-broken-tablet-cuneiform" %}{% include "partials/icons/game-broken-tablet-cuneiform.html" %}
+{% elif id == "game-deer" %}{% include "partials/icons/game-deer.html" %}
+{% elif id == "game-elephant" %}{% include "partials/icons/game-elephant.html" %}
+{% elif id == "game-eye-of-horus" %}{% include "partials/icons/game-eye-of-horus.html" %}
+{% elif id == "game-fire-bowl" %}{% include "partials/icons/game-fire-bowl.html" %}
+{% elif id == "game-ibis" %}{% include "partials/icons/game-ibis.html" %}
+{% elif id == "game-ink-swirl" %}{% include "partials/icons/game-ink-swirl.html" %}
+{% elif id == "game-metal-plate" %}{% include "partials/icons/game-metal-plate.html" %}
+{% elif id == "game-moon" %}{% include "partials/icons/game-moon.html" %}
+{% elif id == "game-secret-book" %}{% include "partials/icons/game-secret-book.html" %}
+{% elif id == "game-semi-closed-eye" %}{% include "partials/icons/game-semi-closed-eye.html" %}
+{% elif id == "game-shinto-shrine" %}{% include "partials/icons/game-shinto-shrine.html" %}
+{% elif id == "game-stone-block-door" %}{% include "partials/icons/game-stone-block-door.html" %}
+{% elif id == "game-throne-king" %}{% include "partials/icons/game-throne-king.html" %}
 {% endif %}
 {% endcomponent section_icons.render %}

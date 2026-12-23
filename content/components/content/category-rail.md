@@ -1,12 +1,12 @@
 +++
 title = "Category rail"
-description = "Horizontal scroll-snap rail of category tiles — traditions on /library/, categories on /wiki/, reading paths on /read/."
+description = "Horizontal scroll-snap rail of category tiles — categories on /wiki/, reading paths on /read/."
 template = "page.html"
 weight = 50
 +++
 
 `.category-rail` is the horizontal scroll-snap showcase that sits near
-the top of section indexes — traditions on /library/, categories on
+the top of section indexes — categories on
 /wiki/, reading paths on /read/. Each tile carries an icon, a label,
 and an optional count; clicking jumps the reader into the matching
 filtered view.
@@ -35,11 +35,11 @@ filtered view.
 
 ## Live examples
 
-- **Library traditions rail** — [/library/](https://www.wheelofheaven.world/library/) top of page.
 - **Wiki categories rail** — [/wiki/](https://www.wheelofheaven.world/wiki/) top of page.
 - **Reading paths rail** — [/read/](https://www.wheelofheaven.world/read/) top of page.
 
 ## Related
 
+- [Tradition index](../tradition-index/) — the grouped overview that replaced the rail on /library/.
 - [`glass-cloud-card`](../../visual-language/glass-cloud-card/) — the recipe each tile is built on.
 - [`section-mark`](../../chrome/section-mark/) — the identity glyph each tile carries.
