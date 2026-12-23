@@ -6,9 +6,9 @@
 <article class="docs-page docs-page--landing">
 
     <header class="landing-hero">
-        <h1 class="landing-hero__title">{{ section.title | default(value=config.title) }}</h1>
-        {% if section.description %}
-        <p class="landing-hero__lede">{{ section.description }}</p>
+        <h1 class="landing-hero__title">{{ section?.title or config.title }}</h1>
+        {% if section?.description %}
+        <p class="landing-hero__lede">{{ section?.description }}</p>
         {% elif config.description %}
         <p class="landing-hero__lede">{{ config.description }}</p>
         {% endif %}
@@ -77,9 +77,9 @@
         {% endfor %}
     </div>
 
-    {% if section.content %}
+    {% if section?.content %}
     <div class="docs-page__content landing-aside-content">
-        {{ section.content | safe }}
+        {{ section?.content | safe }}
     </div>
     {% endif %}
 </article>

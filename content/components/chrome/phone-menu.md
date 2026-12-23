@@ -71,7 +71,7 @@ To add an item, put the span first inside the link:
 
 ```html
 <a href="…" class="navbar__dropdown-inline-link">
-    <span class="navbar__item-icon" aria-hidden="true">{%/* include "partials/icons/game-lyre.html" */%}</span>
+    <span class="navbar__item-icon" aria-hidden="true">{% include "partials/icons/game-lyre.html" %}</span>
     Listen
 </a>
 ```

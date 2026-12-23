@@ -5,16 +5,14 @@ template = "page.html"
 weight = 96
 +++
 
-`[extra].category` is a key and stays English in every translation. This macro
+`[extra].category` is a key and stays English in every translation. This component
 prints the name a reader sees.
 
 **Source:**
 [`macros/category.html`](https://github.com/wheelofheaven/bifrost/blob/main/templates/macros/category.html)
 
 ```tera
-{%/* import "macros/category.html" as category_name */%}
-
-{{ category_name::name(cat=page.extra.category, lang=detected_lang) }}
+{{ <category.name cat={page.extra.category} lang={detected_lang} /> }}
 ```
 
 | Param | What |

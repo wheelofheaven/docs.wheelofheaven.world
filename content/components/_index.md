@@ -1,11 +1,11 @@
 +++
 title = "Bifrost components"
-description = "The Wheel of Heaven theme — design tokens, SCSS components, Tera macros, and content shortcodes that compose the visual language across www.wheelofheaven.world."
+description = "The Wheel of Heaven theme — design tokens, SCSS components, Tera components, and Markdown components that compose the visual language across www.wheelofheaven.world."
 sort_by = "weight"
 weight = 35
 
 [extra]
-summary = "Reference for Bifrost: the Zola theme behind www.wheelofheaven.world. Documents every reusable SCSS component, Tera macro, and content shortcode, with code snippets and links to canonical call sites."
+summary = "Reference for Bifrost: the Zola theme behind www.wheelofheaven.world. Documents every reusable SCSS component, Tera component, and Markdown component, with code snippets and links to canonical call sites."
 +++
 
 Bifrost is the theme that powers [www.wheelofheaven.world](https://www.wheelofheaven.world).
@@ -22,10 +22,10 @@ This section documents Bifrost from the outside-in:
 - **[Interactive](interactive/)** — JS-backed widgets: glossary tooltips,
   reader controls, sharing, keyboard shortcuts, modals, snackbars.
 - **[Content components](content/)** — pieces used inside article bodies:
-  cards, buttons, wiki-shortcode visuals, related-content blocks.
-- **[Tera macros](macros/)** — server-side render helpers imported into
-  templates with `import` and called as `namespace::name(args)`.
-- **[Content shortcodes](shortcodes/)** — Tera shortcodes invoked from
+  cards, buttons, wiki link and quote visuals, related-content blocks.
+- **[Tera components](macros/)** — server-side render helpers that
+  templates call as `<namespace.name arg={value} />`, with nothing to import.
+- **[Markdown components](shortcodes/)** — Tera components invoked from
   markdown with paired-tag (body) or inline-tag (no body) syntax.
 - **[Tokens](tokens/)** — the SCSS abstracts (colors, spacing, type,
   mixins, functions) that everything above composes from.
@@ -38,7 +38,7 @@ Every component page follows the same shape:
 2. **Anatomy** — what the recipe does and why.
 3. **Usage** — `@use` / `@include` / `import` snippets you can paste.
 4. **Tokens** — what to override per instance (CSS custom properties,
-   macro params, etc.).
+   component params, etc.).
 5. **Live examples** — links to canonical call sites on
    `www.wheelofheaven.world` where the component renders.
 6. **Related** — companion components.

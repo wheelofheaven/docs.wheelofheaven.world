@@ -5,7 +5,7 @@ template = "page.html"
 weight = 65
 +++
 
-The `diagram` shortcode inlines a hand-authored SVG figure and localizes
+The `diagram` Markdown component inlines a hand-authored SVG figure and localizes
 it to the page's language. Unlike [`figure`](../figure/) (which embeds a
 raster from the CDN), `diagram` inlines the SVG into the DOM so it
 inherits the theme's CSS custom properties and **recolours on the
@@ -21,11 +21,7 @@ light/dark toggle** with no second asset.
 ## Syntax
 
 ```markdown
-{{/* diagram(
-    name="precession",
-    alt="Earth's tilted axis sweeps a cone; the pole traces a circle past Thuban, Polaris, Vega.",
-    caption="Axial precession — one **Great Year** (≈ 25,772 years)."
-) */}}
+{{ <diagram name="precession" alt="Earth's tilted axis sweeps a cone; the pole traces a circle past Thuban, Polaris, Vega." caption="Axial precession — one **Great Year** (≈ 25,772 years)." /> }}
 ```
 
 | Param     | Type   | Required | Default | What                                                       |
@@ -46,7 +42,7 @@ a hero diagram first in the page body, directly under the header. Since
 the clearest statement of the entry; every other diagram stays inline.
 
 ```markdown
-{{/* diagram(name="great-year", hero=true, alt="…", caption="…") */}}
+{{ <diagram name="great-year" hero={true} alt="…" caption="…" /> }}
 ```
 
 ## Available diagrams
@@ -60,7 +56,7 @@ the clearest statement of the entry; every other diagram stays inline.
 
 ## Localization
 
-The shortcode detects the page language from its path (the same pattern
+The Markdown component detects the page language from its path (the same pattern
 as [`library`](../library/) / [`wiki`](../wiki/)) and loads
 `static/diagrams/{name}.{lang}.svg`, falling back to the bare
 `{name}.svg` (English) when a localized variant is absent. Every diagram
@@ -106,7 +102,7 @@ All diagrams are one family (redesigned 2026-11):
 ## Phone variants
 
 A wide figure can ship `static/diagrams/{name}-narrow.{lang}.svg`. The
-shortcode inlines both and a media query shows the narrow one below
+Markdown component inlines both and a media query shows the narrow one below
 640px. `world-ages-timeline` uses this: twelve horizontal cells on
 desktop, a vertical list with each age's dates on phones.
 
@@ -127,7 +123,7 @@ Every stroke and fill inside the SVGs is a class resolved in
 `.dg-now` / `.dg-now-halo` the present marker; `.dg-label`,
 `.dg-label--muted`, `.dg-label--now`, `.dg-title` the text; `.dg-mono`
 the monospace notes; `.dg-glyph` the zodiac glyphs reused from the
-[`zodiac`](../../macros/zodiac/) macro.
+[`zodiac`](../../macros/zodiac/) component.
 
 Don't give `.diagram__plate` a `position`: the reading pages' prism
 wash is a positioned overlay, and a positioned plate paints above it as
@@ -148,5 +144,5 @@ a dark slab.
 
 ## Related
 
-- [Shortcodes → figure](../figure/) — the raster (CDN image) analog.
-- [Macros → zodiac](../../macros/zodiac/) — the glyph set the timeline reuses.
+- [Markdown components → figure](../figure/) — the raster (CDN image) analog.
+- [Components → zodiac](../../macros/zodiac/) — the glyph set the timeline reuses.

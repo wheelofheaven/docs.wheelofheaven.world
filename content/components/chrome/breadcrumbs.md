@@ -45,12 +45,12 @@ so a wrapped line never ends on a dangling "/".
 ## Usage
 
 A template hands its trail to the footer through `base.html`'s `trail`
-block, using the [`breadcrumbs` macro](../../macros/breadcrumbs/):
+block, using the [`breadcrumbs` component](../../macros/breadcrumbs/):
 
 ```tera
-{%/* block trail */%}
-{%/* set_global page_trail = breadcrumbs::wiki(page=page, lang=detected_lang) */%}
-{%/* endblock trail */%}
+{% block trail %}
+{% set_global page_trail = <breadcrumbs.wiki page lang={detected_lang} /> %}
+{% endblock trail %}
 ```
 
 `partials/footer.html` prints `page_trail` under the description. Pages
@@ -67,5 +67,5 @@ The trail renders in the footer of every interior page. E.g.
 
 ## Related
 
-- [Macros → `breadcrumbs`](../../macros/breadcrumbs/) — the macro module that renders the markup.
+- [Components → `breadcrumbs`](../../macros/breadcrumbs/) — the component module that renders the markup.
 - [`section-mark`](../section-mark/) — the section identity glyph that often pairs with breadcrumbs in section headers.

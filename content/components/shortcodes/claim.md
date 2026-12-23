@@ -5,29 +5,29 @@ template = "page.html"
 weight = 15
 +++
 
-The `claim` shortcode labels **one assertion**, not a page. It replaced the
+The `claim` Markdown component labels **one assertion**, not a page. It replaced the
 page-header claim pill on 2026-11-07: a page argues many things at once —
 a philological fact, a canon premise, a reading, a synthesis — so one
 label per page mislabelled most of them.
 
 **Source:**
 [`templates/shortcodes/claim.html`](https://github.com/wheelofheaven/bifrost/blob/main/templates/shortcodes/claim.html)
-(markup in the shared macro [`macros/claim.html`](https://github.com/wheelofheaven/bifrost/blob/main/templates/macros/claim.html) `inline`, also used by the [Genesis reader](../../interactive/genesis-reader/))
+(markup in the shared component [`macros/claim.html`](https://github.com/wheelofheaven/bifrost/blob/main/templates/macros/claim.html) `inline`, also used by the [Genesis reader](../../interactive/genesis-reader/))
 · [`static/js/claim-notes.js`](https://github.com/wheelofheaven/bifrost/blob/main/static/js/claim-notes.js)
 · [`sass/components/_claim-inline.scss`](https://github.com/wheelofheaven/bifrost/blob/main/sass/components/_claim-inline.scss)
 
 ## Usage
 
 ```markdown
-The Hebrew word is {%/* claim(type="direct") */%}plural in form{%/* end */%},
-and {%/* claim(type="framework", id="woh-claim-0001") */%}the Elohim created
-life on Earth{%/* end */%}.
+The Hebrew word is {% <claim type="direct"> %}plural in form{% </claim> %},
+and {% <claim type="framework" id="woh-claim-0001"> %}the Elohim created
+life on Earth{% </claim> %}.
 ```
 
 | Argument | Required | |
 |---|---|---|
 | `type` | yes | `direct`, `framework`, `inferred` or `speculative` |
-| `id` | no | a core claim record (`woh-claim-0001`). Prefer it whenever a record controls the label — the record's `public_label` is the authority, the shortcode its projection. |
+| `id` | no | a core claim record (`woh-claim-0001`). Prefer it whenever a record controls the label — the record's `public_label` is the authority, the Markdown component its projection. |
 
 The body is the assertion; inline markdown is allowed.
 

@@ -7,7 +7,7 @@ weight = 10
 
 `.glossary-tooltip` is the floating panel that appears when a reader
 hovers or keyboard-focuses a `.glossary-term` link — typically the dotted
-underline wiki links rendered by the [`wiki` shortcode](../../shortcodes/wiki/).
+underline wiki links rendered by the [`wiki` Markdown component](../../shortcodes/wiki/).
 The panel previews the linked wiki entry's summary so readers don't have
 to leave the page to recall what a term means.
 
@@ -42,4 +42,4 @@ Hover any dotted wiki link inside an article body, e.g. the wikilinks in
 
 ## Related
 
-- [Shortcodes → `wiki`](../../shortcodes/wiki/) — the shortcode that renders `.glossary-term` links.
+- [Markdown components → `wiki`](../../shortcodes/wiki/) — the Markdown component that renders `.glossary-term` links.

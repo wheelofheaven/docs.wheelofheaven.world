@@ -41,14 +41,14 @@ Per entry:
    question-answering 150–160-character `description`, a one-sentence
    `tldr`, and 5–8 `keywords`. Stamp `editorial_pass = "2026-08"`.
 5. **Verify:** zero unjustified markers; frontmatter parses as TOML;
-   `cite` and shortcode token counts unchanged before and after; the
+   `cite` and Markdown component token counts unchanged before and after; the
    site builds.
 6. **Report, don't silently fix.** Factual or canon issues found along
    the way (miscited motif-index codes, list-count errors, citation
    form) are reported first and fixed in separate follow-up commits
    after editorial sign-off.
 
-Hard rule throughout: never invent or delete citations, shortcode
+Hard rule throughout: never invent or delete citations, Markdown component
 calls, reference blocks, or `[extra.references]` tables.
 
 ## Outcome and the marker floor

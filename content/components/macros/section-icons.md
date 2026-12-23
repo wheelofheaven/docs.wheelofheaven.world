@@ -6,7 +6,7 @@ weight = 60
 +++
 
 `macros/section-icons.html` is the single entry point for rendering
-icons across Bifrost. Four resolver macros expose semantic lookups
+icons across Bifrost. Four resolver components expose semantic lookups
 (section, tradition, event-type) plus a by-id renderer.
 
 **Source:**
@@ -19,15 +19,13 @@ icons across Bifrost. Four resolver macros expose semantic lookups
 ## Public API
 
 ```tera
-{%/* import "macros/section-icons.html" as section_icons */%}
-
 {# Semantic resolvers — slug → icon via data/icons.json bindings #}
-{{ section_icons::section(slug="library") }}
-{{ section_icons::tradition(slug="raelian") }}
-{{ section_icons::event_type(slug="announcement") }}
+{{ <section_icons.section slug="library" /> }}
+{{ <section_icons.tradition slug="raelian" /> }}
+{{ <section_icons.event_type slug="announcement" /> }}
 
 {# Generic by-id renderer #}
-{{ section_icons::render(id="arrow-right") }}
+{{ <section_icons.render id="arrow-right" /> }}
 ```
 
 ## Adding a new icon
@@ -48,11 +46,9 @@ For a new tradition slug, event-type slug, etc.:
 
 ## Why each macro has its own if-elif chain
 
-Tera doesn't support computed `include` paths (you can't pass a variable
-to `{%/* include */%}`), and Tera 1.x stack-overflows on self-import — so
-delegating semantic resolvers to a shared `render(id)` macro in the
-same file isn't possible. The duplication is small: each kind-macro
-only branches on the icons actually bound to that kind.
+Tera has no computed `include` paths (`{% include %}` cannot take a
+variable), so each component lists its icons in an if-elif chain. The
+duplication is small: each one branches only on the icons bound to its kind.
 
 ## Related
 

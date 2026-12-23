@@ -122,8 +122,8 @@ original or reference line is searched only while it is shown.
 While there are matches, `.library-search-bar` floats over the text with
 the count, previous, next and clear. The first match shown is the first
 one from the reader's place on. Matches are painted with the CSS Custom
-Highlight API (`::highlight(library-search)` and
-`::highlight(library-search-current)`), so the text is never rewritten; a
+Highlight API (`.highlight(library-search)` and
+`.highlight(library-search-current)`), so the text is never rewritten; a
 browser without it still marks the verse (`.library-book__paragraph--found`).
 
 Book pages have their own rows in the keyboard shortcuts dialog (`?`):
@@ -301,7 +301,7 @@ turn to mush at 11px. It takes `currentColor` so glyph and label read as one
 accent token, and the chip is a flex row: the marks have no baseline of
 their own and sat visibly low against uppercase micro-type.
 
-Runtime-built markup can't call the `section_icons::section` Tera macro, so
+Runtime-built markup can't call the `section_icons.section` Tera component, so
 `scripts/section-icons.js` generates `static/js/section-icons.js`
 (`window.WohSectionIcons.markup(slug)`) from `data/icons.json` plus
 `templates/partials/icons/`, and `npm run bundle` regenerates it into

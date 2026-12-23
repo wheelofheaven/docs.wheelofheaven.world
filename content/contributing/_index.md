@@ -31,7 +31,7 @@ for the full multi-repo environment before touching anything.
 
 Read both subsections. The line between "content" and "tooling" is
 mostly clear (markdown lives in `data-content`; templates live in
-`bifrost`), but a few things — shortcodes, frontmatter conventions —
+`bifrost`), but a few things — Markdown components, frontmatter conventions —
 sit on the fence.
 
 ## Before any PR

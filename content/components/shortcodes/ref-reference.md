@@ -1,11 +1,11 @@
 +++
 title = "ref + reference"
-description = "Two thin reference-marker shortcodes. `ref` is number-only; `reference` supports both keys and numbers."
+description = "Two thin reference-marker Markdown components. `ref` is number-only; `reference` supports both keys and numbers."
 template = "page.html"
 weight = 80
 +++
 
-Two reference-marker shortcodes besides [`cite`](../cite/). They
+Two reference-marker Markdown components besides [`cite`](../cite/). They
 exist to support different reference styles inside markdown.
 
 ## `ref`
@@ -15,7 +15,7 @@ Source: [`templates/shortcodes/ref.html`](https://github.com/wheelofheaven/bifro
 Number-only marker — for legacy / numbered reference styles.
 
 ```markdown
-…claimed by Sitchin{{/* ref(num=12) */}}.
+…claimed by Sitchin{{ <ref num={12} /> }}.
 ```
 
 | Param    | Type    | Required | Default       | What                          |
@@ -38,8 +38,8 @@ Key-or-number marker. Use when references are identified by string keys
 (e.g. `sitchin-1976`) rather than numbers.
 
 ```markdown
-…claimed by Sitchin{{/* reference(key="sitchin-1976") */}}.
-…claimed by Sitchin{{/* reference(number=12) */}}.
+…claimed by Sitchin{{ <reference key="sitchin-1976" /> }}.
+…claimed by Sitchin{{ <reference number={12} /> }}.
 ```
 
 | Param    | Type    | Required          | Default | What                                              |

@@ -2,15 +2,15 @@
    data-section attribute below, which drives the per-section accent
    color used in page headings, blockquotes, search focus, etc. #}
 {% if page %}
-    {% set _components = page.components %}
+    {% set _components = page?.components %}
 {% elif section %}
-    {% set _components = section.components %}
+    {% set _components = section?.components %}
 {% else %}
     {% set _components = [] %}
 {% endif %}
-{% set _top = _components | nth(n=0) | default(value="") %}
+{% set _top = (_components | nth(n=0)) or "" %}
 {% if _top == "contributing" %}
-    {% set _sub = _components | nth(n=1) | default(value="") %}
+    {% set _sub = (_components | nth(n=1)) or "" %}
     {% if _sub %}
         {% set _section_id = "contributing-" ~ _sub %}
     {% else %}
@@ -28,7 +28,7 @@
     <title>{% block title %}{{ config.title }}{% endblock title %}</title>
     <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
 
-    <link rel="canonical" href="{{ current_url | default(value=config.base_url) | safe }}">
+    <link rel="canonical" href="{{ (current_url or config.base_url) | safe }}">
 
     {# Preload the two first-paint webfonts so they arrive before SCSS
        parsing references them: Firmament Sans Regular (body; the other
@@ -47,10 +47,10 @@
     {# Open Graph + Twitter — static brand OG card for now (one image
        for the whole site; per-page rendering would need the
        data-images/og pipeline). #}
-    {% set og_title = page.title | default(value=section.title | default(value=config.title)) %}
-    {% set og_desc = page.description | default(value=section.description | default(value=config.description)) %}
+    {% set og_title = page?.title or section?.title or config.title %}
+    {% set og_desc = page?.description or section?.description or config.description %}
     {% set og_image = config.base_url ~ "/brand/og.jpg" %}
-    {% set og_url = current_url | default(value=config.base_url) %}
+    {% set og_url = current_url or config.base_url %}
     <meta property="og:site_name" content="{{ config.title }}">
     <meta property="og:type" content="article">
     <meta property="og:title" content="{{ og_title }}">
@@ -127,7 +127,7 @@
         {% include "partials/schema/tech-article.html" %}
         {% include "partials/schema/breadcrumbs.html" %}
     {% elif section %}
-        {% if section.ancestors and section.ancestors | length > 0 %}
+        {% if section?.ancestors and section?.ancestors | length > 0 %}
             {% include "partials/schema/collection-page.html" %}
             {% include "partials/schema/breadcrumbs.html" %}
         {% else %}
@@ -173,7 +173,7 @@
 
             <div class="site-header__spacer"></div>
 
-            {% include "partials/search.html" ignore missing %}
+            {% include "partials/search.html" %}
         </div>
         <div class="site-header__rainbow" aria-hidden="true"></div>
     </header>

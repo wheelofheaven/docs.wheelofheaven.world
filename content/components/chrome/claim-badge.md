@@ -14,12 +14,12 @@ weight = 20
 What remains of this component is the complete **legend** — the four labels
 **Direct**, **Framework**, **Inferred** and **Speculative** with their
 definitions — used on the home page and the Method page
-(`claim_badge::render(legend=true)`). The disclosure form described below
+(`claim_badge.render(legend=true)`). The disclosure form described below
 is no longer called by any template.
 
 **Source:**
 [SCSS](https://github.com/wheelofheaven/bifrost/blob/main/sass/components/_claim-badge.scss)
-· [macro](https://github.com/wheelofheaven/bifrost/blob/main/templates/macros/claim-badge.html)
+· [component](https://github.com/wheelofheaven/bifrost/blob/main/templates/macros/claim-badge.html)
 
 ## Interaction
 
@@ -51,6 +51,6 @@ one from the page topic.
 ## Related
 
 - [Inline claim markers](../../shortcodes/claim/) — the replacement
-- [Macro API](../../macros/claim-badge/)
+- [Component API](../../macros/claim-badge/)
 - [Content conventions](../../../contributing/content/)
 - [Live wiki example](https://www.wheelofheaven.world/wiki/elohim/)

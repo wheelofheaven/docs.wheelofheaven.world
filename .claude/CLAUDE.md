@@ -17,13 +17,13 @@ scratch.
 | `content/contributing/content/`      | Editorial standards: wiki entries, articles, library books, newsroom dispatches, translations, editorial passes. |
 | `content/contributing/dev/`          | Developer docs: pipelines, CI/deploy, bifrost theme, social-broadcast, OG-image pipeline. |
 | `content/architecture/`              | Multi-site overview, hosting + caching, indexing & SEO, performance. |
-| **`content/components/`**            | **Bifrost component library — every reusable SCSS component, Tera macro, content shortcode, and design token, with code snippets and links to canonical call sites on www.wheelofheaven.world.** |
+| **`content/components/`**            | **Bifrost component library — every reusable SCSS component, template and Markdown component, and design token, with code snippets and links to canonical call sites on www.wheelofheaven.world.** |
 | `content/reference/`                 | Frontmatter, library book format, repository inventory, glossary, icon registry, changelog. |
 
 The components section is the newest and the largest single addition.
 When you need to know whether something is already a reusable component
 in Bifrost — or how to use the `glass-cloud-card` / `glass-cloud-button`
-mixins, the breadcrumb macros, the `wiki` / `library` shortcodes, etc. —
+mixins, the breadcrumb components, the `wiki` / `library` Markdown components, etc. —
 start there:
 
 - Section landing: <https://docs.wheelofheaven.world/components/>
@@ -31,7 +31,7 @@ start there:
 
 ## Stack
 
-- **Zola** 0.22.1 (pinned via `mise.toml`)
+- **Zola** 0.23.6 (pinned via `mise.toml`)
 - **Custom theme:** `themes/docs-theme/` — imports Bifrost SCSS tokens
   (palette, spacing, type) via `@forward "../../../bifrost/sass/abstracts/..."`
   so the docs site shares the main site's design tokens.
@@ -147,33 +147,21 @@ summary = "Longer summary surfaced in landing-page meta."
 +++
 ```
 
-### Shortcode-escape gotcha — important
+### Component and Tera samples
 
-Zola processes shortcode tags inside **both** inline backticks AND
-fenced code blocks. If you write a literal shortcode example, you MUST
-escape it or the build fails.
-
-**Paired (block) shortcodes** — escape as `{%/* … */%}`:
+`config.toml` sets `skip_content_templating = ["**"]`: Zola renders these
+pages as plain Markdown, not as templates. Write Tera and component samples as
+they are, in backticks or fenced blocks, with no escaping and no `{% raw %}`:
 
 ```markdown
-{%/* definition(term="Elohim") */%}
+{% <definition term="Elohim"> %}
 body text
-{%/* end */%}
+{% </definition> %}
+
+{{ <cite id="1" text="[1]" /> }}
 ```
 
-**Inline (variable-style) shortcodes** — escape as `{{/* … */}}`:
-
-```markdown
-{{/* cite(id="1", text="[1]") */}}
-{{/* figure(src="…", alt="…") */}}
-```
-
-Wrong escape syntax in either direction → cryptic Zola parse errors at
-build time. The error message phrasing — "expected … an ignored inline
-shortcode … or some text" — is the tell.
-
-Inline mentions in prose: drop the braces entirely
-(``the `definition` shortcode``, not ``the `{% definition %}` shortcode``).
+The other side of this: a component called on a docs page prints as text.
 
 ### Linking to source files
 

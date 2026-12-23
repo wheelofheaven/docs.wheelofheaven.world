@@ -1,6 +1,6 @@
 +++
 title = "link"
-description = "Two link-render macros: `smart_link` (auto-detects external) and `footer_link` (internal i18n)."
+description = "Two link-render components: `smart_link` (auto-detects external) and `footer_link` (internal i18n)."
 template = "page.html"
 weight = 90
 +++
@@ -17,15 +17,13 @@ Renders a link with an external-indicator arrow (`↗`) appended when the
 URL is off-site.
 
 ```tera
-{%/* import "macros/link.html" as link */%}
-
-{{ link::smart_link(
-    url="https://example.com",
-    text="External resource",
-    title="…",
-    class="…",
+{{ <link.smart_link
+    url="https://example.com"
+    text="External resource"
+    title="…"
+    class="…"
     target=""
-) }}
+/> }}
 ```
 
 External detection: URLs that start with `http://` or `https://` and
@@ -38,12 +36,12 @@ For footer rows. Resolves internal paths against the current language
 prefix so a link to `wiki/` becomes `/de/wiki/` on German pages.
 
 ```tera
-{{ link::footer_link(
-    url="wiki/",
-    text=trans(key="navbarWiki", lang=detected_lang),
-    title="",
+{{ <link.footer_link
+    url="wiki/"
+    text={trans(key="navbarWiki", lang=detected_lang)}
+    title=""
     class="footer-link"
-) }}
+/> }}
 ```
 
 | Param    | Type   | Default | What                                                      |

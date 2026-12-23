@@ -18,15 +18,15 @@ of truth for:
    (`raelian`, `biblical`, &hellip;), and event-type slugs
    (`announcement`, `discovery`, &hellip;) to specific icon ids.
 
-At render time, the [`macros/section-icons.html`][macros] file exposes
+At render time, the [`macros/section-icons.html`][components] file exposes
 three semantic resolvers that consult the registry &mdash;
-`section_icons::section(slug)`, `section_icons::tradition(slug)`,
-`section_icons::event_type(slug)` &mdash; plus a generic
-`section_icons::render(id)` for arbitrary by-id rendering.
+`section_icons.section(slug)`, `section_icons.tradition(slug)`,
+`section_icons.event_type(slug)` &mdash; plus a generic
+`section_icons.render(id)` for arbitrary by-id rendering.
 
 This page is a **live render** of the entire registry. To refresh after
 upstream changes, run `mise run icons` in the docs repo &mdash; it copies
-`data/icons.json`, every SVG partial, and the resolver macro from the
+`data/icons.json`, every SVG partial, and the resolver component from the
 www repo via [`scripts/sync_icons.py`][sync-script].
 
 [icons-json]: https://github.com/wheelofheaven/www.wheelofheaven.world/blob/main/data/icons.json

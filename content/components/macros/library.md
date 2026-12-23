@@ -1,13 +1,13 @@
 +++
 title = "library"
-description = "Per-book metadata lookup macros — language-aware title, subtitle, description accessors that fall back through (lang → en → primaryLang)."
+description = "Per-book metadata lookup components — language-aware title, subtitle, description accessors that fall back through (lang → en → primaryLang)."
 template = "page.html"
 weight = 50
 +++
 
-`macros/library.html` exposes accessor macros that read a Library book's
+`macros/library.html` exposes accessor components that read a Library book's
 metadata dictionary and return the right localized string for the current
-language. The macros encode a consistent fallback chain so callers never
+language. The components encode a consistent fallback chain so callers never
 need to write it manually.
 
 **Source:**
@@ -16,26 +16,24 @@ need to write it manually.
 ## Public API
 
 ```tera
-{%/* import "macros/library.html" as library */%}
+{% set book = load_data(path="library/the-book-which-tells-the-truth/_meta.json") %}
 
-{%/* set book = load_data(path="library/the-book-which-tells-the-truth/_meta.json") */%}
-
-{{ library::get_book_title(book_data=book, lang=detected_lang) }}
-{{ library::get_book_subtitle(book_data=book, lang=detected_lang) }}
-{{ library::get_book_description(book_data=book, lang=detected_lang) }}
-{{ library::get_book_blurb(book_data=book, lang=detected_lang) }}
-{{ library::get_book_version_title(book_data=book, lang=detected_lang) }}
-{{ library::get_book_short_version_title(book_data=book, lang=detected_lang) }}
-{{ library::lang_name(code=book.originalLang, lang=detected_lang) }}
-{{ library::render_verse(
-    verse=verse,
-    chapter_n=chapter.n,
-    lang=detected_lang,
-    original_lang=book.originalLang,
-    ref_paragraph_text="",
-    ref_label="",
-    portrait_registry=portrait_registry
-) }}
+{{ <library.get_book_title book_data={book} lang={detected_lang} /> }}
+{{ <library.get_book_subtitle book_data={book} lang={detected_lang} /> }}
+{{ <library.get_book_description book_data={book} lang={detected_lang} /> }}
+{{ <library.get_book_blurb book_data={book} lang={detected_lang} /> }}
+{{ <library.get_book_version_title book_data={book} lang={detected_lang} /> }}
+{{ <library.get_book_short_version_title book_data={book} lang={detected_lang} /> }}
+{{ <library.lang_name code={book.originalLang} lang={detected_lang} /> }}
+{{ <library.render_verse
+    verse
+    chapter_n={chapter.n}
+    lang={detected_lang}
+    original_lang={book.originalLang}
+    ref_paragraph_text=""
+    ref_label=""
+    portrait_registry
+/> }}
 ```
 
 `ref_label` names the source on the reference line, such as "World English
@@ -43,7 +41,7 @@ Bible". `library-book.html` falls back to "Reference translation" when the
 parallel book has no `versionTitles`.
 
 `lang_name` prints the name of a book's original language in the language of
-the page. English names are in the macro; the other nine come from the site's
+the page. English names are in the component; the other nine come from the site's
 `[extra.language_names]` table in `config.toml`. A code without a row falls
 back to the English name, an unknown code to the code itself. Add both when a
 book in a new language joins the library. The element around the name takes no
@@ -83,7 +81,7 @@ metadata without changing older book records.
 
 `render_verse` accepts an optional `portrait_registry` loaded from
 `data/personality_portraits.json`. When a paragraph's `speaker` matches a
-known alias in that registry, the macro renders a compact linked avatar in
+known alias in that registry, the component renders a compact linked avatar in
 the verse gutter.
 
 A registry entry with `composite: [front, behind]` renders two overlapping
@@ -102,16 +100,16 @@ The library book sidebar separately reads the book-level
 `portraits` array from `_meta.json` to show people, speakers, and major
 figures relevant to the book.
 
-## Why these are macros, not template helpers
+## Why these are components, not template helpers
 
 Library book pages reuse these accessors in multiple positions
 (title bar, breadcrumbs, related-books panel, OG meta tags). Centralising
-the fallback logic in one macro means every position renders the same
+the fallback logic in one component means every position renders the same
 string for the same book in the same language.
 
 ## Related
 
-- [Shortcodes → library](../../shortcodes/library/) — the content-side shortcode that uses the same metadata source.
+- [Markdown components → library](../../shortcodes/library/) — the content-side Markdown component that uses the same metadata source.
 
 ## Edition alignment notices
 
@@ -146,7 +144,7 @@ A translation marks a word it keeps in the original language with asterisks: `th
 `formatted_text(..., emphasis=true)` escapes the text and turns each pair around a word or phrase into `<em>`; `render_verse` sets it for translations only.
 A lone asterisk is a footnote mark ("Mammon*") and is printed as it stands.
 Do not set `emphasis` for source text, where an asterisk is a sign of the edition.
-The `library` and `scripture` shortcodes, the source-sheet page and the `/ref/` passage page (`WohRefs.line()`) follow the same rule.
+The `library` and `scripture` Markdown components, the source-sheet page and the `/ref/` passage page (`WohRefs.line()`) follow the same rule.
 
 ## Canon scripture citations
 

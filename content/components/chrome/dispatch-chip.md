@@ -32,13 +32,12 @@ double-clicking the chip doesn't select it.
 ## Usage
 
 Don't write the markup manually. The
-[`dispatch` macro](../../macros/dispatch/) renders dispatches into list
+[`dispatch` component](../../macros/dispatch/) renders dispatches into list
 contexts, including the chip:
 
 ```tera
-{%/* import "macros/dispatch.html" as dispatch */%}
 …
-{{ dispatch::card(page=page, lang=detected_lang) }}
+{{ <dispatch.card page lang={detected_lang} /> }}
 ```
 
 The chip itself, if you need it standalone:
@@ -55,5 +54,5 @@ The chip itself, if you need it standalone:
 
 ## Related
 
-- [Macros → `dispatch`](../../macros/dispatch/) — the macro that wraps the chip + the rest of a Dispatch card.
+- [Components → `dispatch`](../../macros/dispatch/) — the component that wraps the chip + the rest of a Dispatch card.
 - [Claim badge](../claim-badge/) — the orthogonal epistemic-status pills (a Dispatch carries both a claim badge and a dispatch chip).

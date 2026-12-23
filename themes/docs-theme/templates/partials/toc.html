@@ -1,9 +1,9 @@
 {# Right-side ToC — rendered from page.toc when present. #}
 
-{% if page and page.toc %}
+{% if page and page?.toc %}
 <h3 class="toc__heading">On this page</h3>
 <ul class="toc__list">
-    {% for h1 in page.toc %}
+    {% for h1 in page?.toc %}
         <li class="toc__item">
             <a class="toc__link" href="#{{ h1.id }}">{{ h1.title }}</a>
             {% if h1.children %}

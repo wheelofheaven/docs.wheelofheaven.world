@@ -10,7 +10,7 @@ from this repository, hosted like the other sites on Cloudflare Pages.
 ## Overview
 
 - **URL:** <https://docs.wheelofheaven.world>
-- **Generator:** Zola 0.22.1
+- **Generator:** Zola 0.23.6
 - **Hosting:** Cloudflare Pages (`main` branch, `zola build`)
 - **Theme:** `docs-theme` (this repository, `themes/docs-theme/`), on top of a
   pinned Bifrost submodule

@@ -58,7 +58,7 @@ Zola isn't pre-installed on CF Pages runners, so the build command
 downloads it:
 
 ```sh
-curl -sL https://github.com/getzola/zola/releases/download/v0.22.1/zola-v0.22.1-x86_64-unknown-linux-gnu.tar.gz -o zola.tar.gz
+curl -sL https://github.com/getzola/zola/releases/download/v0.23.6/zola-v0.23.6-x86_64-unknown-linux-gnu.tar.gz -o zola.tar.gz
 tar xzf zola.tar.gz
 ```
 
@@ -304,7 +304,7 @@ Cloudflare dashboard → Pages project → Deployments → "Retry deployment."
 
 - [ ] Create `timeline/age-name.md`
 - [ ] Frontmatter with `start_year`, `end_year`, `zodiac_sign`
-- [ ] Include figure shortcodes for images
+- [ ] Include figure Markdown components for images
 - [ ] Run validation
 - [ ] Commit + push
 
@@ -404,10 +404,10 @@ Scans the processed directory, uploads to
 ### Using images in content
 
 ```markdown
-{{/* figure(src="wiki/elohim-creation", caption="The Elohim creating life") */}}
+{{ <figure src="wiki/elohim-creation" caption="The Elohim creating life" /> }}
 ```
 
-The shortcode prepends the CDN URL from config, generates `<picture>`
+The Markdown component prepends the CDN URL from config, generates `<picture>`
 with format sources, and handles lazy loading.
 
 ### Workflow
@@ -416,7 +416,7 @@ with format sources, and handles lazy loading.
 2. **Process:** run the processing script
 3. **Verify:** check output in `processed/`
 4. **Deploy:** run the deployment script
-5. **Use:** reference in content with the `figure` shortcode
+5. **Use:** reference in content with the `figure` Markdown component
 
 ### Naming convention
 
@@ -454,7 +454,7 @@ Ensure the build command downloads the Zola binary.
 ### Build fails: "template error"
 
 - Check Tera syntax in templates
-- Verify shortcodes exist
+- Verify Markdown components exist
 - Run `zola check` locally
 
 ### Slow builds

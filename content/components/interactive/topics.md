@@ -45,7 +45,7 @@ marked `en`, which the page shows as a small **EN** badge. Labels are
 translation keys (`topicsKind*`, `topicKind*`, `topicSection*`,
 `topicPartOf`, `topicIncludes`, `topicReadEntry`, `topicOpenGraph`,
 `topicSources`, `topicsChipsLabel`, and `topicPages*` / `topicSources*`
-with `One`/`Few`/`Many`: the `topics::plural` macro picks the Russian 2–4
+with `One`/`Few`/`Many`: the `topics.plural` component picks the Russian 2–4
 form).
 
 ### Neighbourhood figure
@@ -88,13 +88,12 @@ section in a two-column list.
 ## Chips
 
 ```tera
-{% import "macros/topics.html" as topics %}
-{{ topics::chips(path=page.path, lang=detected_lang, block="wiki") }}
+{{ <topics.chips path={page.path} lang={detected_lang} block="wiki" /> }}
 ```
 
 renders a `{block}__meta-row` with up to six topic pills, so it slots into
 the wiki and timeline "At a glance" panels, in every language (keys in
-`by_page` are English paths; the macro strips the language prefix).
+`by_page` are English paths; the component strips the language prefix).
 
 ## Navigation
 

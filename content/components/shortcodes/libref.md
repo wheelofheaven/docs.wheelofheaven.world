@@ -1,13 +1,13 @@
 +++
 title = "libref"
-description = "Inline library-reference link. Paired-tag, body is the visible label. The inline counterpart to the `library` blockquote shortcode."
+description = "Inline library-reference link. Paired-tag, body is the visible label. The inline counterpart to the `library` blockquote Markdown component."
 template = "page.html"
 weight = 25
 +++
 
-The `libref` shortcode is the canonical way to link to a Library
+The `libref` Markdown component is the canonical way to link to a Library
 deep-link from inside prose. It is the *inline* counterpart to the
-[`library`](../library/) blockquote shortcode — use `libref` when you
+[`library`](../library/) blockquote Markdown component — use `libref` when you
 want a small reference tucked into a sentence, use `library` when you
 want to display the quoted text as a pulled blockquote with a
 "Read in *Book*" CTA.
@@ -17,15 +17,13 @@ want to display the quoted text as a pulled blockquote with a
 
 ## Syntax
 
-{%/* raw */%}
 ```markdown
-The transition signal is preserved in {%/* libref(book="zephaniah", chapter=1, verse=10) */%}Zephaniah 1:10{%/* end */%}:
+The transition signal is preserved in {% <libref book="zephaniah" chapter={1} verse={10}> %}Zephaniah 1:10{% </libref> %}:
 
-… preserved in {%/* libref(book="genesis-woh", chapter=1, verse=1) */%}Genesis 1:1{%/* end */%}.
+… preserved in {% <libref book="genesis-woh" chapter={1} verse={1}> %}Genesis 1:1{% </libref> %}.
 
-… most importantly the {%/* libref(book="book-of-enoch") */%}Book of Enoch{%/* end */%}.
+… most importantly the {% <libref book="book-of-enoch"> %}Book of Enoch{% </libref> %}.
 ```
-{%/* endraw */%}
 
 ## Parameters
 
@@ -53,11 +51,11 @@ The class exists so future code can target libref-only behaviour
 
 | ✗ Bad                                                       | ✓ Good                                                              |
 |-------------------------------------------------------------|---------------------------------------------------------------------|
-| `[Zephaniah 1:10](/library/zephaniah/#c1p10)`               | the `libref` shortcode with `book="zephaniah", chapter=1, verse=10` |
+| `[Zephaniah 1:10](/library/zephaniah/#c1p10)`               | the `libref` Markdown component with `book="zephaniah", chapter=1, verse=10` |
 
 Two reasons:
 
-1. **Language-awareness.** The shortcode resolves the path via
+1. **Language-awareness.** The Markdown component resolves the path via
    `get_url(..., lang=lang)`, so the same source line renders
    `/library/zephaniah/#c1p10` in English and `/de/library/zephaniah/#c1p10`
    in German automatically, and falls back to the English book page when

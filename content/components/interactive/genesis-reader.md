@@ -49,7 +49,7 @@ Data moved from `schemaVersion` 1 to 2 (`readings` → `meaning`,
 - [`templates/genesis-section.html`](https://github.com/wheelofheaven/bifrost/blob/main/templates/genesis-section.html) is the index: header with a "Start with Genesis 1" link, the 50 chapter tiles in four groups, then the hand-written intro.
 - [`templates/genesis-chapter.html`](https://github.com/wheelofheaven/bifrost/blob/main/templates/genesis-chapter.html) is one chapter. It loads the data, gates drafts and renders the header, chapter switcher, slider, passages, live region, colophon and pager.
 - [`templates/macros/genesis.html`](https://github.com/wheelofheaven/bifrost/blob/main/templates/macros/genesis.html) holds `lens_slider`, `chapter_nav`, `passage`, `lens_card`, `pane_original`, `pane_literal`, `note_icon`, `pane_decoded`, `pane_meaning`, `coverage`, `passage_note`, `segment`, `canon_refs`, `canon_chip` and `visual`.
-- [`templates/macros/claim.html`](https://github.com/wheelofheaven/bifrost/blob/main/templates/macros/claim.html) is the inline claim marker, shared with the [`claim` shortcode](@/components/shortcodes/claim.md).
+- [`templates/macros/claim.html`](https://github.com/wheelofheaven/bifrost/blob/main/templates/macros/claim.html) is the inline claim marker, shared with the [`claim` Markdown component](@/components/shortcodes/claim.md).
 - [`templates/partials/schema/genesis-chapter.html`](https://github.com/wheelofheaven/bifrost/blob/main/templates/partials/schema/genesis-chapter.html) is the `Chapter` JSON-LD, `isPartOf` the Genesis-WoH `Book`.
 - [`sass/pages/_genesis-reader.scss`](https://github.com/wheelofheaven/bifrost/blob/main/sass/pages/_genesis-reader.scss) holds the lens state machine, the sticky band, motion and print. `.genesis` and `.genesis__intro` are in the `_grammar.scss` page lists.
 - [`static/js/genesis-lens.js`](https://github.com/wheelofheaven/bifrost/blob/main/static/js/genesis-lens.js) is bundled by `scripts/bundle.js` into `js/dist/genesis.bundle.js`. Only `genesis-chapter.html` loads it, not the core bundle.
@@ -82,11 +82,8 @@ range on the `/library/` row runs from the first to the last stable chapter.
 The reader lives at `library/{slug}/lenses/`. The two navbar entries are the
 exception: they point at `library/genesis-woh/lenses/` directly.
 
-All links go through `i18n_url::content`, so in the other languages they
-lead to the English reader until it is translated. `base.html` imports
-`macros/i18n-url.html` as `i18n_url`, because a macro called in an included
-partial (here the navbar) resolves against the base template, not the
-partial's own imports.
+All links go through `i18n_url.content`, so in the other languages they
+lead to the English reader until it is translated.
 
 ### Styles
 
@@ -170,7 +167,7 @@ shows there.
 - The header has an eyebrow linking back to the index, the title, the
   chapter title, and a meta line: "31 verses · Four lenses" (or "Hebrew and
   literal for now").
-- `genesis::chapter_nav` renders the **chapter switcher**: ← previous, a
+- `genesis.chapter_nav` renders the **chapter switcher**: ← previous, a
   `<details>` disclosure "Chapter N of 50" with a grid of all 50 chapters,
   and next →. It opens without JS. The script closes it on Escape and on a
   click outside. Chapters with four lenses carry a dot, under the same draft
@@ -184,7 +181,7 @@ shows there.
 
 ## The slider
 
-`genesis::lens_slider(has_lenses, chapter)` renders a `<form>` holding a
+`genesis.lens_slider(has_lenses, chapter)` renders a `<form>` holding a
 `fieldset role="radiogroup"` of **four radios** (`name="genesis-lens"`,
 `value` 1–4, lens 2 `checked`). The radios stay in the accessibility tree and
 the tab order, and arrow keys move between stops natively. The visible
@@ -245,7 +242,7 @@ slider resets every card.
 
 Both kinds of note open from the **library reader's note icon**: the same
 bracketed speech-bubble SVG and `.library-book__commentary-link` class as
-`macros/library.html` (styled in `_library.scss`). `genesis::note_icon`
+`macros/library.html` (styled in `_library.scss`). `genesis.note_icon`
 renders it with an extra `.genesis-note-link` class. Here it opens an
 inline fold (`.genesis-fold`) under its line instead of the library's
 popover.
@@ -346,24 +343,23 @@ holds, in order:
 
 Every Meaning unit and every note segment carries one of the four labels
 (`direct`, `framework`, `inferred`, `speculative`). `segment` runs the text
-through `markdown(inline=true)` and passes it to the shared macro:
+through `markdown(inline=true)` and passes it to the shared component:
 
 ```tera
-{% import "macros/claim.html" as claim_macros %}
-{{ claim_macros::inline(type=claim, text=html, lang=lang, id=core) }}
+{{ <claim.inline type={claim} text={html} lang id={core} /> }}
 ```
 
-`macros/claim.html::inline` is the same markup the
-[`claim` shortcode](@/components/shortcodes/claim.md) prints, so
+`claim.inline` is the same markup the
+[`claim` Markdown component](@/components/shortcodes/claim.md) prints, so
 `claim-notes.js` and `_claim-inline.scss` serve both. Tapping the dot opens
 the one shared note: label, definition, the Method link, and the core record
-when `coreClaim` is set. The macro emits one line with no surrounding
+when `coreClaim` is set. The component emits one line with no surrounding
 whitespace, so nothing shows between a claim and the punctuation after it.
 
 The reader changes only one thing, scoped to `.genesis-reader .claim`: the dot
 always shows, and the underline appears only on hover, on keyboard focus or
 while the note is open (`claim--active`). The founder ruled that the reader
-uses dots only. The shortcode's always-on underline elsewhere is unchanged.
+uses dots only. The Markdown component's always-on underline elsewhere is unchanged.
 
 ## Canon refs
 
@@ -395,12 +391,12 @@ reads through them. Consecutive paragraphs of one book are merged:
 ## Visuals
 
 A passage's `note.visual` (`{ "kind": "diagram", "ref": …, "alt": {…} }`)
-renders inside the passage note through `genesis::visual`, as part of the
+renders inside the passage note through `genesis.visual`, as part of the
 [diagram family](@/components/shortcodes/diagram.md):
 
 - the SVG is inlined from `static/diagrams/{ref}.svg`;
 - when `static/diagrams/{ref}-narrow.svg` exists, both are inlined and
-  `.diagram--has-narrow` swaps them with the diagram shortcode's media query;
+  `.diagram--has-narrow` swaps them with the diagram Markdown component's media query;
 - `alt` becomes the figure's accessible name (`role="group"`, `aria-label`);
 - a missing SVG renders a dashed placeholder ("Diagram … is not drawn yet")
   plus the alt as a caption, so a missing drawing is visible on the dev server.
@@ -471,7 +467,7 @@ lenses". The draft rule matches the chapter page.
 ## Related
 
 - [Genesis lenses (writing pipeline)](@/contributing/content/genesis-lenses.md)
-- [`claim` shortcode](@/components/shortcodes/claim.md), the same marker in prose
-- [`diagram` shortcode](@/components/shortcodes/diagram.md), the visual family and narrow variants
+- [`claim` Markdown component](@/components/shortcodes/claim.md), the same marker in prose
+- [`diagram` Markdown component](@/components/shortcodes/diagram.md), the visual family and narrow variants
 - [Reader controls](@/components/interactive/reader-controls.md)
 - [Source-Text Translation](@/contributing/content/source-text-translation/_index.md), where layer 2 comes from

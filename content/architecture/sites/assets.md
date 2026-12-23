@@ -43,10 +43,10 @@ in its `<meta property="og:image">`.
 
 ## Usage in templates
 
-The Bifrost theme's `figure` shortcode handles format selection:
+The Bifrost theme's `figure` Markdown component handles format selection:
 
 ```html
-{{/* figure(src="wiki/elohim-creation", caption="The Elohim creating life") */}}
+{{ <figure src="wiki/elohim-creation" caption="The Elohim creating life" /> }}
 ```
 
 Generates:

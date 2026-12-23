@@ -4,9 +4,9 @@
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "@id": "{{ current_url | safe }}#collection",
-  "name": "{{ section.title | escape }}",
-  {% if section.description %}
-  "description": "{{ section.description | escape }}",
+  "name": "{{ section?.title | escape }}",
+  {% if section?.description %}
+  "description": "{{ section?.description | escape }}",
   {% endif %}
   "url": "{{ current_url | safe }}",
   "inLanguage": "en",
@@ -19,13 +19,13 @@
   },
   "publisher": { "@id": "{{ config.base_url | safe }}/#organization" },
   "isPartOf": { "@id": "{{ config.base_url | safe }}/#website" }
-  {% set pcount = section.pages | length %}
-  {% set scount = section.subsections | length %}
+  {% set pcount = section?.pages | length %}
+  {% set scount = section?.subsections | length %}
   {% set total = pcount + scount %}
   {% if total > 0 %},
   "hasPart": [
     {% set first = true %}
-    {% for sub_path in section.subsections %}
+    {% for sub_path in section?.subsections %}
       {% set sub = get_section(path=sub_path, metadata_only=true) %}
       {% if not first %},{% endif %}{% set first = false %}
     {
@@ -37,7 +37,7 @@
       {% endif %}
     }
     {% endfor %}
-    {% for p in section.pages %}
+    {% for p in section?.pages %}
       {% if not first %},{% endif %}{% set first = false %}
     {
       "@type": "WebPage",

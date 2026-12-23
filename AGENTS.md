@@ -8,7 +8,7 @@ project conventions. The previous Claude Code context is
 
 ## Stack
 
-- Zola 0.22.1 pinned through `mise.toml`.
+- Zola 0.23.6 pinned through `mise.toml`.
 - Custom active theme in `themes/docs-theme/`.
 - Bifrost mounted as a submodule at `themes/bifrost/` for shared tokens.
 - Cloudflare Pages deploys from `main`.
@@ -37,17 +37,18 @@ The dev server chooses the first free port starting near 1112.
   - a sidebar entry in `themes/docs-theme/templates/partials/sidebar.html`
   - a section color in `themes/docs-theme/sass/abstracts/_section-colors.scss`
 
-## Zola Shortcode Escaping
+## Component and Tera samples
 
-Zola processes shortcodes inside inline code and fenced code blocks. Literal
-shortcode examples must be escaped:
+`config.toml` sets `skip_content_templating = ["**"]`: Zola renders these
+pages as plain Markdown, not as templates. Write Tera and component samples as
+they are, in backticks or fenced blocks, with no escaping and no `{% raw %}`:
 
 ```markdown
-{%/* definition(term="Elohim") */%}
+{% <definition term="Elohim"> %}
 body text
-{%/* end */%}
+{% </definition> %}
 
-{{/* cite(id="1", text="[1]") */}}
+{{ <cite id="1" text="[1]" /> }}
 ```
 
-Use this rule whenever documenting shortcode syntax.
+The other side of this: a component called on a docs page prints as text.

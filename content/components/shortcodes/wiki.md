@@ -5,8 +5,8 @@ template = "page.html"
 weight = 10
 +++
 
-The `wiki` shortcode is the canonical way to link to a wiki entry
-from inside markdown. The shortcode is paired (takes a body, which is
+The `wiki` Markdown component is the canonical way to link to a wiki entry
+from inside markdown. The Markdown component is paired (takes a body, which is
 the visible label) and language-aware (resolves the right `/wiki/<slug>/`
 path for the page's current language, and falls back to the English entry
 when that language has no translation of it — see
@@ -17,12 +17,10 @@ when that language has no translation of it — see
 
 ## Syntax
 
-{%/* raw */%}
 ```markdown
-The {%/* wiki(slug="elohim") */%}Elohim{%/* end */%} created humanity in
-laboratories described in {%/* wiki(slug="genesis") */%}Genesis{%/* end */%}.
+The {% <wiki slug="elohim"> %}Elohim{% </wiki> %} created humanity in
+laboratories described in {% <wiki slug="genesis"> %}Genesis{% </wiki> %}.
 ```
-{%/* endraw */%}
 
 | Param   | Type   | Required | Default | What                                     |
 |---------|--------|----------|---------|------------------------------------------|
@@ -46,9 +44,9 @@ these on hover.
 
 | ✗ Bad                         | ✓ Good                                            |
 |-------------------------------|---------------------------------------------------|
-| `[Elohim](/wiki/elohim/)`     | the `wiki` shortcode with `slug="elohim"` and body `Elohim` |
+| `[Elohim](/wiki/elohim/)`     | the `wiki` Markdown component with `slug="elohim"` and body `Elohim` |
 
-The shortcode form centralises the path. If `/wiki/` ever moves or gets
+The Markdown component form centralises the path. If `/wiki/` ever moves or gets
 renamed, every reference still resolves. And the rendered link gets the
 right `.wikilink` class for free.
 

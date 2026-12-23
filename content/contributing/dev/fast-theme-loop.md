@@ -97,7 +97,7 @@ end-to-end. No Zola process is running, so there is no rebuild to churn
 through on every keystroke.
 
 **The caveat is narrow but real: HTML is frozen at the last build.**
-The moment you touch a template, a shortcode, or content, switch to
+The moment you touch a template, a Markdown component, or content, switch to
 `dev`. This mode only knows about CSS.
 
 ### `mise run build-dev` — a one-off sanity check

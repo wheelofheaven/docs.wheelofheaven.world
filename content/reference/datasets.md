@@ -37,7 +37,7 @@ curated *See also* link and in-text cross-reference a typed edge.
   cross-link). `{ source, target, type }`.
 - **qa** — `orphans`, `asymmetric_see_also`, and `dangling` links. Shipped in
   the file; it's the project's broken-cross-link guard (the `{% wiki %}`
-  shortcode builds `/wiki/{slug}/` with no existence check, so the graph QA is
+  Markdown component builds `/wiki/{slug}/` with no existence check, so the graph QA is
   the only thing that catches typo'd or missing targets).
 
 ### How it's generated

@@ -5,7 +5,7 @@ template = "page.html"
 weight = 40
 +++
 
-The `definition` shortcode renders a bordered, accent-striped box
+The `definition` Markdown component renders a bordered, accent-striped box
 that calls out a definition inside an article body. Paired-tag; the
 body is the definition text.
 
@@ -17,10 +17,10 @@ body is the definition text.
 ## Syntax
 
 ```markdown
-{%/* definition(term="Elohim", type="standard") */%}
+{% <definition term="Elohim" type="standard"> %}
 Hebrew plural noun, "those who came from the sky." In the Wheel of
 Heaven framing, the Elohim are an extraterrestrial civilisation.
-{%/* end */%}
+{% </definition> %}
 ```
 
 | Param    | Type    | Required | Default    | What                                                  |

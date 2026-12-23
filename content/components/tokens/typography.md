@@ -55,10 +55,10 @@ The [one-page specimen](https://firmament.wheelofheaven.world/) includes an edit
 typesetter, four-style family proofs, letterform anatomy, Jost comparison, searchable
 character inventory, display and paragraph specimens, multilingual proofs, numbers and
 signs, design story, release limitations, and licensed downloads.
-It is Zola 0.22.1 with self-hosted fonts and small dependency-free JavaScript.
+It is Zola 0.23.6 with self-hosted fonts and small dependency-free JavaScript.
 
 Cloudflare Pages builds the showcase repository's `main` branch with `zola build`,
-publishes `public`, and uses `ZOLA_VERSION=0.22.1`. The custom domain is
+publishes `public`, and uses `ZOLA_VERSION=0.23.6`. The custom domain is
 `firmament.wheelofheaven.world`. Hosting was configured through the Cloudflare dashboard;
 there is no separate Worker application. Run `mise run build` and `mise run check`
 in the showcase repository before publishing changes.

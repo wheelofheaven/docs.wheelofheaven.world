@@ -480,7 +480,7 @@ they just concat with zero inter-paragraph silence).
      inter-paragraph silence, gets a single combined timing-sidecar
      entry
    - `body` (default) → unchanged from today
-5. Update Bifrost's library macros so the reader page renders
+5. Update Bifrost's library components so the reader page renders
    `kind: title` as `<h3>` (visual heading) and `kind: continuation`
    with tighter spacing — see `themes/bifrost/templates/macros/library.html`.
 6. Re-render TBWTT EN.

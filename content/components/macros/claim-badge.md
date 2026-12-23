@@ -6,9 +6,9 @@ weight = 20
 +++
 
 `macros/claim-badge.html` renders one page classification with an expandable
-explanation beside the page title. The macro is the single entry point for the
+explanation beside the page title. The component is the single entry point for the
 [claim badge](../../chrome/claim-badge/) UI — every template that wants
-to surface claim type calls this macro.
+to surface claim type calls this component.
 
 **Source:**
 [`themes/bifrost/templates/macros/claim-badge.html`](https://github.com/wheelofheaven/bifrost/blob/main/templates/macros/claim-badge.html)
@@ -16,9 +16,7 @@ to surface claim type calls this macro.
 ## Public API
 
 ```tera
-{%/* import "macros/claim-badge.html" as claim_badge */%}
-
-{{ claim_badge::render(claim_type=page.extra.claim_type | default(value="")) }}
+{{ <claim_badge.render claim_type={page.extra.claim_type | default(value="")} /> }}
 ```
 
 ## Parameters
@@ -29,11 +27,11 @@ to surface claim type calls this macro.
 | `legend`      | bool    | no       | `false`  | If `true`, renders the four-row "what each type means" legend used on the landing page (§6) instead of the page disclosure. |
 | `lang`        | string  | no       | `"en"`   | Language code for labels, explanations, and Method links.            |
 
-## Why one macro for both modes
+## Why one component for both modes
 
 The badge explanation (shown on individual entry pages) and the
 landing-page legend share the same descriptions — keeping them in one
-macro means the two surfaces can never drift apart. Both source their
+component means the two surfaces can never drift apart. Both source their
 text from the same four `trans()` keys
 (`claimBadgeDirectDesc`, `…FrameworkDesc`, `…InferredDesc`,
 `…SpeculativeDesc`).

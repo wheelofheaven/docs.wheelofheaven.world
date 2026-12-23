@@ -6,7 +6,7 @@ weight = 30
 +++
 
 `macros/dispatch.html` renders Newsroom Dispatch UI in index and lead-card
-contexts. Imports [`section-icons`](section-icons/) at the top to render
+contexts. Uses [`section-icons`](../section-icons/) to render
 event-type glyphs in chips.
 
 **Source:**
@@ -17,17 +17,15 @@ event-type glyphs in chips.
 ## Public API
 
 ```tera
-{%/* import "macros/dispatch.html" as dispatch */%}
-
-{{ dispatch::chip(event_type=page.extra.event_type | default(value="")) }}
-{{ dispatch::card(page=page, lang=detected_lang) }}
-{{ dispatch::card_lead(page=page, lang=detected_lang) }}
-{{ dispatch::attribution(page=page, lang=detected_lang) }}
+{{ <dispatch.chip event_type={page.extra.event_type | default(value="")} /> }}
+{{ <dispatch.card page lang={detected_lang} /> }}
+{{ <dispatch.card_lead page lang={detected_lang} /> }}
+{{ <dispatch.attribution page lang={detected_lang} /> }}
 ```
 
-## Macros
+## Components
 
-| Macro                    | What                                                              |
+| Component                    | What                                                              |
 |--------------------------|-------------------------------------------------------------------|
 | `chip(event_type, lang)` | The "Dispatch" pill. Optionally tinted + glyphed by `event_type`. |
 | `card(page, lang)`       | One Dispatch in the chronological feed.                            |
@@ -37,5 +35,5 @@ event-type glyphs in chips.
 ## Related
 
 - [Chrome → Dispatch chip](../../chrome/dispatch-chip/) — chip styling and palette.
-- [`section-icons`](section-icons/) — provides the event-type glyph used inside the chip.
-- [Article macros](article/) — the parallel render-helpers for the Articles section.
+- [`section-icons`](../section-icons/) — provides the event-type glyph used inside the chip.
+- [Article components](../article/) — the parallel render-helpers for the Articles section.

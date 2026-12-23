@@ -5,7 +5,7 @@ template = "page.html"
 weight = 70
 +++
 
-The `link` shortcode is an i18n-aware link renderer with automatic
+The `link` Markdown component is an i18n-aware link renderer with automatic
 external-detection. Use it inside markdown when you want a link that
 resolves to the current language prefix automatically — particularly
 useful for footer rows and cross-section navigation.
@@ -16,8 +16,8 @@ useful for footer rows and cross-section navigation.
 ## Syntax
 
 ```markdown
-{{/* link(url="wiki/elohim/", text="Elohim") */}}
-{{/* link(url="https://example.com", text="External", title="External resource") */}}
+{{ <link url="wiki/elohim/" text="Elohim" /> }}
+{{ <link url="https://example.com" text="External" title="External resource" /> }}
 ```
 
 | Param    | Type    | Required | Default | What                                                            |

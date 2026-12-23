@@ -5,7 +5,7 @@ template = "page.html"
 weight = 50
 +++
 
-The `info` shortcode renders a bordered, accent-striped callout
+The `info` Markdown component renders a bordered, accent-striped callout
 box for asides, notes, or warnings. Paired-tag; the body is the
 callout content.
 
@@ -17,10 +17,10 @@ callout content.
 ## Syntax
 
 ```markdown
-{%/* info(title="Note", type="info") */%}
+{% <info title="Note" type="info"> %}
 This claim is hedged — the source uses *might* and *appears to*, not
 literal assertion.
-{%/* end */%}
+{% </info> %}
 ```
 
 | Param    | Type    | Required | Default  | What                                                       |

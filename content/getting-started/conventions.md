@@ -185,7 +185,7 @@ diff tools can highlight word-level changes without false reflows.
   never commit unprocessed images larger than a few hundred KB.
 - Minimize JavaScript. The site loads its critical CSS inline; new JS
   must justify its bytes.
-- Lazy-load below-the-fold images (the `figure` shortcode does this
+- Lazy-load below-the-fold images (the `figure` Markdown component does this
   automatically).
 - Target sub-3-second page load on a cold mobile connection.
 

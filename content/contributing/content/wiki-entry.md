@@ -82,7 +82,7 @@ Mesopotamian texts describe similar collective creator-figures...
 | `alternative_names` | string[] | Other names this entry is known by — searched and surfaced |
 | `see_also` | object[] | Internal links to closely-related wiki entries |
 | `external_links` | object[] | Outbound references (Wikipedia, papers, etc.) |
-| `references` | object[] | Sources cited in the body. Prefer stable `data/sources.json` IDs: `{ id = "sefaria", note = "...", locator = "Genesis 1:26" }`. The `cite` shortcode uses the same ID so the inline marker lands on the correct reference. Legacy title/url records remain valid while new source records are being added. |
+| `references` | object[] | Sources cited in the body. Prefer stable `data/sources.json` IDs: `{ id = "sefaria", note = "...", locator = "Genesis 1:26" }`. The `cite` Markdown component uses the same ID so the inline marker lands on the correct reference. Legacy title/url records remain valid while new source records are being added. |
 
 ## Reference anchors
 
@@ -196,7 +196,7 @@ Pick the value that describes the *main* claim of the entry. See
 [Editorial Passes](@/contributing/content/editorial-passes.md) for the
 fuller framing. The value is metadata and is not shown on the page.
 Readers see labels on single statements instead, set with the
-[`claim` shortcode](@/components/shortcodes/claim.md).
+[`claim` Markdown component](@/components/shortcodes/claim.md).
 
 ## Terminology — get the core terms right
 

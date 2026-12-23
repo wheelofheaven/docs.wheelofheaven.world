@@ -1,6 +1,6 @@
 +++
 title = "zodiac"
-description = "Hand-drawn SVG zodiac-sign glyphs — one macro covering all twelve signs, stroke-based, inherits `currentColor`."
+description = "Hand-drawn SVG zodiac-sign glyphs — one component covering all twelve signs, stroke-based, inherits `currentColor`."
 template = "page.html"
 weight = 100
 +++
@@ -16,10 +16,8 @@ colour via `currentColor`.
 ## Public API
 
 ```tera
-{%/* import "macros/zodiac.html" as zodiac */%}
-
-{{ zodiac::icon(name="aquarius") }}
-{{ zodiac::icon(name="pisces", size=32) }}
+{{ <zodiac.icon name="aquarius" /> }}
+{{ <zodiac.icon name="pisces" size={32} /> }}
 ```
 
 | Param  | Type    | Required | Default | What                                                |
@@ -29,5 +27,5 @@ colour via `currentColor`.
 
 ## Live examples
 
-Each Timeline age renders its sign's glyph via this macro. E.g.
+Each Timeline age renders its sign's glyph via this component. E.g.
 [/timeline/age-of-aquarius/](https://www.wheelofheaven.world/timeline/age-of-aquarius/).

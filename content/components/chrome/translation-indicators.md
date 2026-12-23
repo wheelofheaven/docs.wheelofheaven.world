@@ -28,8 +28,7 @@ Small inline pill rendered next to article titles on non-English pages.
 | `en-only`         | muted       | English fallback — no translation exists yet.  |
 
 ```tera
-{%/* import "macros/translation-badge.html" as t */%}
-{{ t::render(status=page.extra.translation_status) }}
+{{ <translation_badge.render status={page.extra.translation_status} /> }}
 ```
 
 ## `.translation-notice`
@@ -56,7 +55,7 @@ navbar's `:has()` override keeps it fixed regardless.
 
 ## Related
 
-- [Macros → `translation-badge`](../../macros/translation-badge/) — the macro that renders the badge.
+- [Components → `translation-badge`](../../macros/translation-badge/) — the component that renders the badge.
 - [Contributing → Translations](../../../contributing/content/translations/) — the editorial side of translation status.
 
 ## The notice on phones

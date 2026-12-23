@@ -8,7 +8,7 @@ Lives at <https://docs.wheelofheaven.world>.
 
 ## Stack
 
-- [Zola](https://www.getzola.org/) 0.22.1
+- [Zola](https://www.getzola.org/) 0.23.6
 - Custom `docs-theme` (in `themes/docs-theme/`) that imports the Bifrost
   design tokens for visual continuity with the main site
 - [mise](https://mise.jdx.dev/) for tool versioning

@@ -101,7 +101,7 @@ The prebuild step extracts wiki / timeline / articles / news / tradition hubs fr
 Same pattern, pinned to a more recent Zola:
 
 ```sh
-curl -sL https://github.com/getzola/zola/releases/download/v0.22.1/zola-v0.22.1-x86_64-unknown-linux-gnu.tar.gz -o zola.tar.gz && tar xzf zola.tar.gz && ./zola build
+curl -sL https://github.com/getzola/zola/releases/download/v0.23.6/zola-v0.23.6-x86_64-unknown-linux-gnu.tar.gz -o zola.tar.gz && tar xzf zola.tar.gz && ./zola build
 ```
 
 **Build output directory:** `public`

@@ -1,6 +1,6 @@
 +++
 title = "Figure"
-description = "Centred image block with caption — the styling target of the `figure` shortcode."
+description = "Centred image block with caption — the styling target of the `figure` Markdown component."
 template = "page.html"
 weight = 60
 +++
@@ -12,7 +12,7 @@ corners, drop a subtle shadow, and italicise the caption underneath.
 **Source:**
 [`themes/bifrost/sass/components/_figure.scss`](https://github.com/wheelofheaven/bifrost/blob/main/sass/components/_figure.scss)
 &middot; rendered by the
-[`figure` shortcode](../../shortcodes/figure/)
+[`figure` Markdown component](../../shortcodes/figure/)
 
 ## Structure
 
@@ -31,11 +31,11 @@ corners, drop a subtle shadow, and italicise the caption underneath.
 
 ## Usage
 
-Use the [`figure` shortcode](../../shortcodes/figure/) inside
+Use the [`figure` Markdown component](../../shortcodes/figure/) inside
 markdown — it wraps the markup correctly and handles alt/caption args.
 Don't write the `<figure>` element by hand in markdown if you can avoid
-it; the shortcode keeps the contract consistent.
+it; the Markdown component keeps the contract consistent.
 
 ## Related
 
-- [Shortcodes → `figure`](../../shortcodes/figure/) — the content-side entry point.
+- [Markdown components → `figure`](../../shortcodes/figure/) — the content-side entry point.

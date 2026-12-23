@@ -28,15 +28,14 @@ visually balances with whatever heading it sits next to. Uses
 
 ## Usage
 
-Pair with the `section-icons` macro to render a registered icon by id
+Pair with the `section-icons` component to render a registered icon by id
 or by semantic slug:
 
 ```tera
-{%/* import "macros/section-icons.html" as section_icons */%}
 …
 <h1>
     <span class="section-mark section-mark--hero">
-        {{ section_icons::section(slug="wiki") }}
+        {{ <section_icons.section slug="wiki" /> }}
     </span>
     Wiki
 </h1>
@@ -58,5 +57,5 @@ or by semantic slug:
 
 ## Related
 
-- [Macros → `section-icons`](../../macros/section-icons/) — the resolver macros (`section`, `tradition`, `event_type`, `render`).
+- [Components → `section-icons`](../../macros/section-icons/) — the resolver components (`section`, `tradition`, `event_type`, `render`).
 - [Icon registry](../../../reference/icons/) — every icon catalogued, with slug bindings.

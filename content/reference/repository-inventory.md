@@ -88,7 +88,7 @@ bifrost/
     └── js/
 ```
 
-**Stats:** 9 shortcodes, 28 templates, 12 JS modules.
+**Stats:** 9 Markdown components, 28 templates, 12 JS modules.
 
 ### core
 
@@ -143,7 +143,7 @@ The main website vendors reviewed releases; this repository is not its submodule
 
 [Showcase source](https://github.com/wheelofheaven/firmament.wheelofheaven.world),
 deployed at [firmament.wheelofheaven.world](https://firmament.wheelofheaven.world/).
-Zola 0.22.1 on Cloudflare Pages. Owns the interactive specimen, design story, generated
+Zola 0.23.6 on Cloudflare Pages. Owns the interactive specimen, design story, generated
 glyph inventory, licensed downloads, brand renderer, README screenshots, and multiscript
 feasibility study. Public homepage for both Firmament repositories.
 

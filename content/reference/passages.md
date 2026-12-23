@@ -67,7 +67,7 @@ address it lists what points to that unit:
 |---|---|
 | `parallel` | a core parallel record that names the unit |
 | `canon` | a passage of the Messages that cites it (`data/canon_citations`) |
-| `cited` | a page of the site that quotes it with the `library` shortcode |
+| `cited` | a page of the site that quotes it with the `library` Markdown component |
 | `note` / `noteref` | an official note in another book that names it, and the reverse |
 | `sheet` | a source sheet (`content/sheets/`) that includes it |
 

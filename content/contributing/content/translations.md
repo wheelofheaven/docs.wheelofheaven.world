@@ -63,11 +63,11 @@ target languages you need at once.
 
 | Path | When to use | How |
 |---|---|---|
-| **Automated fan-out** (recommended for `/timeline/`) | Translating a `/timeline/` chapter into one or many target languages in one go. Pipeline applies the glossary, preserves shortcodes, runs a reviewer pass. | `/woh-fanout` skill |
+| **Automated fan-out** (recommended for `/timeline/`) | Translating a `/timeline/` chapter into one or many target languages in one go. Pipeline applies the glossary, preserves Markdown components, runs a reviewer pass. | `/woh-fanout` skill |
 | **Manual workflow** | Any other section (`/wiki/`, `/articles/`, `/news/`), or single-file touch-ups where the pipeline overhead doesn't pay. | Copy + edit + validate, described below |
 
 The automated fan-out is **timeline-only at present** because the
-timeline chapters' shortcode density and structural complexity make
+timeline chapters' Markdown component density and structural complexity make
 mechanical preservation rules worth automating. The pipeline will
 extend to other sections as it earns confidence; until then, follow
 the manual workflow for those.
@@ -102,7 +102,7 @@ Per target language:
    `missing_glossary_terms`.
 2. **`woh-fan-reviewer`** reads source + translation independently
    and runs structural checks (see
-   [shortcode preservation](#shortcode-preservation-rules) and
+   [Markdown component preservation](#markdown-component-preservation-rules) and
    [frontmatter rules](#frontmatter-what-to-translate-what-to-preserve)),
    applies mechanical fixes via Edit, surfaces substantive flags
    for human judgement.
@@ -136,12 +136,12 @@ to clean up after distribution across 9 languages:
    `[Genesis 1:1](/library/genesis-woh/#c1p1)` hard-point at the
    English path from every translated chapter. Convert to
    [`wiki`](@/components/shortcodes/wiki.md) and
-   [`libref`](@/components/shortcodes/libref.md) shortcodes
+   [`libref`](@/components/shortcodes/libref.md) Markdown components
    first.
 2. **Malformed frontmatter** (closing `+++` glued to the previous
    line without a newline). Zola tolerates it; downstream tooling
    does not. Fix in English first.
-3. **Shortcode calls with corrupted args** (e.g. `[Elohim](/wiki/elohim/)`
+3. **Markdown component calls with corrupted args** (e.g. `[Elohim](/wiki/elohim/)`
    embedded in a `scripture(translit="…")` arg, which renders as
    literal markdown). Fix in English first.
 
@@ -154,23 +154,23 @@ to clean up after distribution across 9 languages:
 - Single-file touch-ups to an already-translated file — use
   `woh-fan-reviewer` directly with a narrow scope, or edit by hand.
 
-## Shortcode preservation rules
+## Markdown component preservation rules
 
-Every Tera shortcode in the source must appear in the translation
+Every Tera component in the source must appear in the translation
 with **identical argument values**. Only the visible body text of
-paired-tag shortcodes is translated. The reviewer pass (and any
-human reviewer) will diff shortcode calls between source and
+paired-tag Markdown components is translated. The reviewer pass (and any
+human reviewer) will diff Markdown component calls between source and
 translation; a mismatch on args is a hard fail.
 
-| Shortcode | Translate | Preserve verbatim |
+| Markdown component | Translate | Preserve verbatim |
 |---|---|---|
-| `{%/* wiki(slug="elohim") */%}Elohim{%/* end */%}` | the body label | `slug="elohim"` |
-| `{%/* libref(book="zephaniah", chapter=1, verse=10) */%}Zephaniah 1:10{%/* end */%}` | the body label (book name + ref localised) | `book="zephaniah", chapter=1, verse=10` |
-| `{%/* library(book="genesis-woh", chapter=1, verse=1) */%}…{%/* end */%}` | the quoted body | `book="genesis-woh", chapter=1, verse=1` |
-| `{{/* scripture(book="exodus", chapter=3, verse=2, english="…", translit="…", hebrew="…") */}}` | `english=` arg only | `book=`, `chapter=`, `verse=`, `translit=`, `hebrew=` |
-| `{{/* figure(src="…", alt="…", caption="…") */}}` | `alt=` and `caption=` (incl. the `Ill. N -` prefix → `Abb./Илл./图…` per locale) | `src=` |
-| `{{/* footnote(id="2") */}}` | nothing | the whole call |
-| `{{/* cite(id="3") */}}` | nothing | the whole call |
+| `{% <wiki slug="elohim"> %}Elohim{% </wiki> %}` | the body label | `slug="elohim"` |
+| `{% <libref book="zephaniah" chapter={1} verse={10}> %}Zephaniah 1:10{% </libref> %}` | the body label (book name + ref localised) | `book="zephaniah", chapter=1, verse=10` |
+| `{% <library book="genesis-woh" chapter={1} verse={1}> %}…{% </library> %}` | the quoted body | `book="genesis-woh", chapter=1, verse=1` |
+| `{{ <scripture book="exodus" chapter={3} verse={2} english="…" translit="…" hebrew="…" /> }}` | `english=` arg only | `book=`, `chapter=`, `verse=`, `translit=`, `hebrew=` |
+| `{{ <figure src="…" alt="…" caption="…" /> }}` | `alt=` and `caption=` (incl. the `Ill. N -` prefix → `Abb./Илл./图…` per locale) | `src=` |
+| `{{ <footnote id="2" /> }}` | nothing | the whole call |
+| `{{ <cite id="3" /> }}` | nothing | the whole call |
 
 The common failure mode is translating a `book="..."` or `slug="..."`
 arg because the value *looks* like English. These are path
@@ -188,7 +188,7 @@ Hebrew and the *na'aseh* alone) gets localised.
 | `title` | translate |
 | `description` | translate |
 | `[extra].summary` | translate |
-| `[extra].footnotes[].content` | translate prose; rewrite any inline markdown link `[label](/wiki/foo/)` as `[label](/{lang}/wiki/foo/)` (shortcodes don't work inside TOML strings) |
+| `[extra].footnotes[].content` | translate prose; rewrite any inline markdown link `[label](/wiki/foo/)` as `[label](/{lang}/wiki/foo/)` (Markdown components don't work inside TOML strings) |
 | `[extra].references[].title` | translate display title; keep original-language book title in parens where appropriate |
 | `[extra].references[].note` | translate |
 | `[extra].references[].description` | translate |
@@ -230,7 +230,7 @@ of `bindings.wiki_category."宇宙年代学"`
 This is a multi-byte char-boundary bug in Tera 1.20 (the version
 bundled with Zola 0.19.2). It triggers whenever a non-ASCII key
 appears in a Tera `Context` field-access path. The site now pins Zola
-0.21.0 in `mise.toml`, which does not hit it, so the failure is the silent
+0.23.6 in `mise.toml`, which does not hit it, so the failure is the silent
 one: the topic keeps its raw key, and filters and groups miss the entry.
 
 **Rule:** if a field is named in the preserve-verbatim section of the
@@ -291,8 +291,8 @@ internal ASCII `"` with `\"`, or to use a TOML literal string
 
 ## Markdown links inside TOML frontmatter strings
 
-Shortcodes don't work inside TOML — they only execute in markdown
-body. So when a markdown link appears inside `extra.footnotes[].content`
+Markdown components don't work inside TOML — they only run in the
+Markdown body. So when a markdown link appears inside `extra.footnotes[].content`
 (or any frontmatter string rendered through the markdown filter), the
 translator and reviewer must hand-prefix the path with the target
 language code:
@@ -304,7 +304,7 @@ language code:
 
 Inside the body (not frontmatter), the expectation is that the
 source has already converted these to `wiki` / `libref`
-shortcodes during pre-flight, so this rule applies only to
+Markdown components during pre-flight, so this rule applies only to
 frontmatter survivors.
 
 ## Emphasis next to CJK, Korean and Hebrew text

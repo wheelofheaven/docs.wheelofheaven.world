@@ -6,7 +6,7 @@
   "@id": "{{ config.base_url | safe }}/#organization",
   "name": "Wheel of Heaven",
   "alternateName": ["WoH", "Wheel of Heaven Project"],
-  "url": "{{ config.extra.upstream_site | default(value='https://www.wheelofheaven.world') | safe }}",
+  "url": "{{ (config.extra.upstream_site or 'https://www.wheelofheaven.world') | safe }}",
   "logo": {
     "@type": "ImageObject",
     "url": "{{ get_url(path='brand/favicon-192x192.png') | safe }}",

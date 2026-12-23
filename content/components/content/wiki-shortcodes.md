@@ -1,13 +1,13 @@
 +++
-title = "Wiki shortcode visuals"
-description = "Three SCSS files that style content rendered by the markdown shortcodes — wiki-quotes (blockquotes + `library`), wiki-cite (`cite`), wiki-shortcodes (info / definition boxes)."
+title = "Wiki Markdown component visuals"
+description = "Three SCSS files that style content rendered by the Markdown components — wiki-quotes (blockquotes + `library`), wiki-cite (`cite`), wiki-shortcodes (info / definition boxes)."
 template = "page.html"
 weight = 30
 +++
 
 Three Bifrost SCSS files style the visual surface of the
-[content shortcodes](../../shortcodes/). They're documented together
-because they form a single rendering layer — every shortcode invoked
+[Markdown components](../../shortcodes/). They're documented together
+because they form a single rendering layer — every Markdown component invoked
 inside markdown ends up styled by one of these files.
 
 ## `.wiki-content blockquote` + `.library-quote`
@@ -20,7 +20,7 @@ Styles two things:
 | Selector                             | What                                              |
 |--------------------------------------|---------------------------------------------------|
 | `.wiki-content blockquote`           | Enhanced markdown blockquotes inside articles — gradient border, rounded corners, decorative quote glyph. |
-| `.library-quote`                     | The structured library-quote block rendered by the [`library` shortcode](../../shortcodes/library/). |
+| `.library-quote`                     | The structured library-quote block rendered by the [`library` Markdown component](../../shortcodes/library/). |
 | `.library-quote__button`             | The "Read in *Book*" CTA — uses [`glass-cloud-button`](../../visual-language/glass-cloud-button/) with a mauve→cyan duo. |
 
 ## `.wiki-cite`
@@ -29,7 +29,7 @@ Source:
 [`themes/bifrost/sass/components/_wiki-cite.scss`](https://github.com/wheelofheaven/bifrost/blob/main/sass/components/_wiki-cite.scss)
 
 Styles the inline citation markers rendered by the
-[`cite` shortcode](../../shortcodes/cite/), and — through the shared
+[`cite` Markdown component](../../shortcodes/cite/), and — through the shared
 `%ref-marker` / `%ref-marker-link` placeholders — the lettered
 `footnote` markers (`.wiki-footnote`) and Markdown footnote refs
 (`.footnote-ref`), so all three read as the same kind of annotation: a small
@@ -66,5 +66,5 @@ and a header row (icon + title) above the body content.
 
 ## Related
 
-- [Content shortcodes](../../shortcodes/) — the markdown-facing API these styles render.
+- [Markdown components](../../shortcodes/) — the markdown-facing API these styles render.
 - [`glass-cloud-button`](../../visual-language/glass-cloud-button/) — used by `.library-quote__button`.

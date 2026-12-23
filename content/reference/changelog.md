@@ -15,7 +15,7 @@ commit. For day-to-day commit history, use Git.
   pages, each matched to the English assertion and its core record. The
   API exposes them as a `claims` field.
 - **Links fall back to English.** See-also, references, library cards,
-  "cited by" lists and the `wiki` / `libref` / `library` shortcodes used to
+  "cited by" lists and the `wiki` / `libref` / `library` Markdown components used to
   build the translated address even when no translation existed — about
   100 broken targets per language. They now link the English page instead;
   see [Links to other content](../../contributing/dev/bifrost-theme/#links-to-other-content-fall-back-to-english).
@@ -42,7 +42,7 @@ A mobile-first pass over the whole site, prompted by reading on an iPhone.
 - **Breadcrumbs moved to the footer**, under the site description; every
   interior page has one.
 - **Claim labels move from pages to assertions**: the page-header pill is
-  retired; the [`claim` shortcode](../../components/shortcodes/claim/)
+  retired; the [`claim` Markdown component](../../components/shortcodes/claim/)
   labels individual sentences. `claim_type` stays as page metadata.
 - **Snackbar redesigned**: one compact receipt with View / Undo; the
   duplicate English offline toast is gone.
@@ -311,8 +311,8 @@ spans wiki, timeline, and library.
 
 Several infrastructure defects surfaced during the benchmark work and were
 fixed. The static JSON API had silently failed to deploy since 2026-07-17 —
-content had begun using a Bifrost-only shortcode the API repo lacked; six
-shortcode stubs restored green builds. The API's page generator was leaking
+content had begun using a Bifrost-only Markdown component the API repo lacked; six
+Markdown component stubs restored green builds. The API's page generator was leaking
 draft entries into its indexes (advertising URLs that then 404), closed by
 a draft filter. On the main site, Bifrost had never emitted
 `<meta name="description">` at all, and the Open Graph generator keyed
@@ -328,7 +328,7 @@ entries with telegraphic filler prose. The incident left a reliable
 lexical marker — "substantive" / "substantively" used as padding — and
 the campaign used it as the audit signal: read every flagged passage in
 context, rewrite sentences that carry real information awkwardly, delete
-pure padding, and never touch citations, shortcode calls, reference
+pure padding, and never touch citations, Markdown component calls, reference
 blocks, or `[extra.references]` tables.
 
 The campaign ran in tiers across the ~140-entry English wiki corpus and
@@ -418,7 +418,7 @@ the component reads consistently across `www` and `docs`.
 
 Second, wiki references moved onto stable source IDs as the canonical
 citation key. `extra.references` now accepts `id = "<source-id>"`, the
-`cite` shortcode lands on the matching `#ref-<source-id>` anchor, and the
+`cite` Markdown component lands on the matching `#ref-<source-id>` anchor, and the
 site build validates those IDs against `data/sources.json` before deploy.
 A small pilot backfill seeded the new contract in
 `reference-corpus-of-the-raelian-canon.md`, and the docs here were updated
@@ -543,10 +543,10 @@ Domain references were updated across the following repos. **Commit and
 push these in dependency order** (the website repos depend on the theme
 and content submodules).
 
-1. **`bifrost`** — theme: hardcoded CDN URL fallbacks in image macros,
+1. **`bifrost`** — theme: hardcoded CDN URL fallbacks in image components,
    `preconnect`/`dns-prefetch` in `base.html`, `alternateName` and email in
    JSON-LD schema partials, `beta.wheelofheaven.io` check generalized to
-   `beta.wheelofheaven.` in link macros, hardcoded asset URLs in
+   `beta.wheelofheaven.` in link components, hardcoded asset URLs in
    `timeline.js`, regenerated `static/js/dist/*.bundle.js`, sitemap
    homepage detection made TLD-agnostic, ask-ai prompt domain mention,
    `_pwa.scss` external-link selector generalized to

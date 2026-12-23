@@ -102,15 +102,15 @@ blocking request shaves an RTT off LCP.
 The chunk in `themes/bifrost/templates/partials/fonts-css.html`:
 
 ```tera
-{%/* if _is_landing */%}
-{%/* set critical_css = load_data(path="public/critical.css", format="plain", required=false) */%}
-{%/* if critical_css */%}<style>{{/* critical_css | safe */}}</style>{%/* else */%}<link rel="stylesheet" href="{{/* get_url(path='critical.css') */}}">{%/* endif */%}
-{%/* set reveal = "document.documentElement.classList.add('css-loaded')" */%}
-<link rel="preload" as="style" href="{{/* get_url(path='main.css') */}}" onload="this.onload=null;this.rel='stylesheet';{{/* reveal */}}" onerror="{{/* reveal */}}">
+{% if _is_landing %}
+{% set critical_css = load_data(path="public/critical.css", format="plain", required=false) %}
+{% if critical_css %}<style>{{ critical_css | safe }}</style>{% else %}<link rel="stylesheet" href="{{ get_url(path='critical.css') }}">{% endif %}
+{% set reveal = "document.documentElement.classList.add('css-loaded')" %}
+<link rel="preload" as="style" href="{{ get_url(path='main.css') }}" onload="this.onload=null;this.rel='stylesheet';{{ reveal }}" onerror="{{ reveal }}">
 <noscript>…</noscript>
-{%/* else */%}
-<link rel="stylesheet" href="{{/* get_url(path='main.css') */}}">
-{%/* endif */%}
+{% else %}
+<link rel="stylesheet" href="{{ get_url(path='main.css') }}">
+{% endif %}
 ```
 
 The `<link>` fallback covers the first build pass (when

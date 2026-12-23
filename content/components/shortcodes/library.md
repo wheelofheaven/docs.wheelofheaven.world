@@ -5,7 +5,7 @@ template = "page.html"
 weight = 20
 +++
 
-The `library` shortcode renders a structured library-quote block:
+The `library` Markdown component renders a structured library-quote block:
 the quoted text in a blockquote, a "Read in *Book*" CTA built on
 [`glass-cloud-button`](../../visual-language/glass-cloud-button/), and a
 citation row. Use it to quote a Library book inside markdown.
@@ -15,29 +15,25 @@ citation row. Use it to quote a Library book inside markdown.
 
 ## Syntax — auto-resolve mode
 
-When `book` is set (and optionally `chapter` + `verse`), the shortcode
+When `book` is set (and optionally `chapter` + `verse`), the Markdown component
 auto-resolves the deep-link path and looks up the book's English title
 from `data/library/<book>/_meta.json`:
 
-{%/* raw */%}
 ```markdown
-{%/* library(book="genesis-woh", chapter=1, verse=1) */%}
+{% <library book="genesis-woh" chapter={1} verse={1}> %}
 When the Elohim began to shape the skies and the land—
-{%/* end */%}
+{% </library> %}
 ```
-{%/* endraw */%}
 
 ## Syntax — manual mode
 
 For legacy callers or one-off cases, pass `path` and `title` directly:
 
-{%/* raw */%}
 ```markdown
-{%/* library(path="/library/some-book/", title="Some Book") */%}
+{% <library path="/library/some-book/" title="Some Book"> %}
 Quoted text here.
-{%/* end */%}
+{% </library> %}
 ```
-{%/* endraw */%}
 
 Manual `path` always wins over the resolved one.
 
@@ -49,13 +45,11 @@ transliteration beneath each translated line, pulled live from the chapter
 data. The translation text comes from the data too, so the body is ignored
 in this mode — keep it as a fallback for when the data can't be resolved.
 
-{%/* raw */%}
 ```markdown
-{%/* library(book="gilgamesh-woh", chapter=11, verse=14, verse_end=19, interlinear=true) */%}
+{% <library book="gilgamesh-woh" chapter={11} verse={14} verse_end={19} interlinear={true}> %}
 (fallback English — ignored when the data resolves)
-{%/* end */%}
+{% </library> %}
 ```
-{%/* endraw */%}
 
 Each verse renders as the translation followed by a word-paired original
 line: cuneiform-over-transliteration for Sumerian/Akkadian, script-over-
@@ -109,4 +103,4 @@ per verse, each with a `library-quote__il-en` translation line and a
 
 - [`glass-cloud-button`](../../visual-language/glass-cloud-button/) — the recipe behind the "Read in *Book*" CTA.
 - [Content → wiki-shortcodes](../../content/wiki-shortcodes/) — the visual surface around library-quote blocks.
-- [Macros → library](../../macros/library/) — the metadata accessors this shortcode uses to look up titles.
+- [Components → library](../../macros/library/) — the metadata accessors this Markdown component uses to look up titles.

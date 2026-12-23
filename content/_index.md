@@ -6,7 +6,7 @@ sort_by = "weight"
 
 ## What this site is built with
 
-- **Generator:** [Zola](https://www.getzola.org/) 0.22.1
+- **Generator:** [Zola](https://www.getzola.org/) 0.23.6
 - **Theme:** `docs-theme` — a small new theme in this repo that imports
   Bifrost's design tokens via SCSS so palette + typography stay in sync
   with the [reading site](https://www.wheelofheaven.world)

@@ -175,7 +175,7 @@ command in the CF Pages project settings starts with the curl-tar-zola
 prelude:
 
 ```sh
-curl -sL https://github.com/getzola/zola/releases/download/v0.22.1/zola-v0.22.1-x86_64-unknown-linux-gnu.tar.gz -o zola.tar.gz && \
+curl -sL https://github.com/getzola/zola/releases/download/v0.23.6/zola-v0.23.6-x86_64-unknown-linux-gnu.tar.gz -o zola.tar.gz && \
     tar xzf zola.tar.gz && \
     ./zola build
 ```

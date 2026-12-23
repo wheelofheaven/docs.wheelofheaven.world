@@ -12,7 +12,7 @@ and served from `https://assets.wheelofheaven.world/images/og/…`.
 This page covers the whole loop — what feeds it, what it produces, when
 and by whom it gets run, and the guardrails that keep it honest.
 
-The closely-related general image processing chain (figure shortcodes,
+The closely-related general image processing chain (figure Markdown components,
 AVIF/WebP/JPG conversion) lives one section over in
 [Pipelines → Image pipeline](@/contributing/dev/pipelines.md#image-pipeline);
 this page is specifically for the per-page OG card renderer.

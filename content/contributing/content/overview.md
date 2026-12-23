@@ -93,7 +93,7 @@ They are nevertheless **tracked** in data-content since 2026-09-15,
 because the Cloudflare Pages build does not run `build_sources.py` and
 production had no source pages without them — regenerate with
 `mise run sources` and commit them alongside `data/sources.json` (see
-[CI & Deploy](../dev/ci-deploy.md#source-detail-pages-on-cf-pages)).
+[CI & Deploy](@/contributing/dev/ci-deploy.md#source-detail-pages-on-cf-pages)).
 
 What the script derives for each record:
 
@@ -145,7 +145,7 @@ see [Translations](@/contributing/content/translations.md).
 - Markdown headings (`##` for h2)
 - Link to related wiki entries
 - Include references for claims (six-source minimum on new entries)
-- Use shortcodes for special content
+- Use Markdown components for special content
 
 See the [Frontmatter Reference](@/reference/frontmatter.md) for the full
 field list.

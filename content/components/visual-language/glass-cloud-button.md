@@ -85,5 +85,5 @@ Don't pick contrasting colours — both should sit at the same tonal value.
 
 - [`glass-cloud-card`](../glass-cloud-card/) — the parent recipe; same
   blur + drift, no button-shape concerns.
-- [`library` shortcode](../../shortcodes/library/) — where the
+- [`library` Markdown component](../../shortcodes/library/) — where the
   `.library-quote__button` adoption ships.

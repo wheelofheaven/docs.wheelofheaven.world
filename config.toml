@@ -9,6 +9,10 @@ build_search_index = true
 generate_feeds = false
 minify_html = true
 
+# The docs quote Tera and component code but never call any: keep Zola from
+# rendering the pages as templates.
+skip_content_templating = ["**"]
+
 [markdown]
 smart_punctuation = true
 external_links_target_blank = true

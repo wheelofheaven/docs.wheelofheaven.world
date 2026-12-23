@@ -1,6 +1,6 @@
 +++
 title = "Bifrost Theme"
-description = "The multilingual reading theme — templates, shortcodes, SCSS architecture, and how to extend it."
+description = "The multilingual reading theme — templates, Markdown components, SCSS architecture, and how to extend it."
 weight = 20
 +++
 
@@ -108,9 +108,9 @@ bifrost/
 | `news-page.html` | Newsroom dispatches |
 | `info-page.html` | Standalone pages (about, press, contact) |
 
-## Shortcodes
+## Markdown components
 
-| Shortcode | Usage |
+| Markdown component | Usage |
 |-----------|-------|
 | `figure` | Responsive images with CDN |
 | `cite` | Citation references |
@@ -122,10 +122,10 @@ bifrost/
 | `author` | Author attribution |
 | `library` | Library links |
 
-### Figure shortcode
+### Figure Markdown component
 
 ```markdown
-{{/* figure(src="wiki/elohim", caption="The Elohim") */}}
+{{ <figure src="wiki/elohim" caption="The Elohim" /> }}
 ```
 
 Generates a responsive `<picture>` with AVIF/WebP/JPG sources from the
@@ -158,7 +158,7 @@ Zola's `get_url` drops the trailing slash from a page path even when the
 literal has one: `get_url(path="wiki/", lang=detected_lang)` renders
 `…/wiki`. Cloudflare Pages answers that with a `308` to `…/wiki/`, so
 every link in the navbar, footer, breadcrumbs, see-also cards and the
-`wiki` shortcode cost a redirect per click — and per crawl. In one week
+`wiki` Markdown component cost a redirect per click — and per crawl. In one week
 of October 2026, 6,240 of the 35k requests from AI crawlers were exactly
 those redirects. Since bifrost `78278f7` all 174 page-link call sites
 pass the flag:
@@ -190,28 +190,27 @@ that translation exists. A German page linking to an entry nobody has
 translated yet sent readers to `/de/wiki/graham-hancock/` — a 404. Any link
 whose target comes from content data (see-also, `canon_links`, references,
 "cited by" lists, library cards, map nodes, the `wiki` / `libref` /
-`library` / `scripture` shortcodes) goes through the `i18n_url` macro
+`library` / `scripture` Markdown components) goes through the `i18n_url` component
 instead:
 
 ```tera
-{% import "macros/i18n-url.html" as i18n_url %}
-<a href="{{ i18n_url::content(path=item_path, lang=detected_lang) | safe }}">…</a>
-{% set href = i18n_url::content(path="library/" ~ book ~ anchor, lang=detected_lang) %}
+<a href="{{ <i18n_url.content path={item_path} lang={detected_lang} /> | safe }}">…</a>
+{% set href = <i18n_url.content path={"library/" ~ book ~ anchor} lang={detected_lang} /> %}
 ```
 
 It links the translated page when `content/<lang>/<path>.md` (or
 `_index.md` / `index.md`) exists, the English page when only the English
 file exists, and keeps the translated address when neither file matches by
 name (a page whose `slug` differs from its file name, such as
-`council-of-eternals.md`). Tera has no page-exists test, so the macro uses
-`load_data(required=false)`, which Zola caches per path. The path may carry
+`council-of-eternals.md`). The component tests for the file
+with `load_data(required=false)`, which Zola caches per path. The path may carry
 a leading/trailing slash and a `#anchor`; pass the anchor inside `path`,
-because a macro call cannot be concatenated with `~`.
+because a component call cannot be concatenated with `~`.
 
 Navigation links to sections that exist in every language (home, `wiki/`,
 `articles/`, breadcrumbs) keep plain `get_url`.
 
-Two things the macro cannot see: aliases (a `{% wiki(slug=…) %}` pointing at
+Two things the component cannot see: aliases (a `{% <wiki slug="…"> %}` pointing at
 an alias such as `planet-of-the-eternals` still 404s in other languages —
 link the canonical slug) and source ids with no generated stub page.
 

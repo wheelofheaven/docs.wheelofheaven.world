@@ -4,24 +4,24 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "@id": "{{ current_url | safe }}#article",
-  "headline": "{{ page.title | escape }}",
-  {% if page.description %}
-  "description": "{{ page.description | escape }}",
+  "headline": "{{ page?.title | escape }}",
+  {% if page?.description %}
+  "description": "{{ page?.description | escape }}",
   {% endif %}
   "url": "{{ current_url | safe }}",
   "inLanguage": "en",
   "isAccessibleForFree": true,
-  {% if page.reading_time %}
-  "timeRequired": "PT{{ page.reading_time }}M",
+  {% if page?.reading_time %}
+  "timeRequired": "PT{{ page?.reading_time }}M",
   {% endif %}
-  {% if page.word_count %}
-  "wordCount": {{ page.word_count }},
+  {% if page?.word_count %}
+  "wordCount": {{ page?.word_count }},
   {% endif %}
-  {% if page.date %}
-  "datePublished": "{{ page.date | date(format='%Y-%m-%dT%H:%M:%S') }}+00:00",
+  {% if page?.date %}
+  "datePublished": "{{ page?.date | date(format='%Y-%m-%dT%H:%M:%S') }}+00:00",
   {% endif %}
-  {% if page.updated %}
-  "dateModified": "{{ page.updated | date(format='%Y-%m-%dT%H:%M:%S') }}+00:00",
+  {% if page?.updated %}
+  "dateModified": "{{ page?.updated | date(format='%Y-%m-%dT%H:%M:%S') }}+00:00",
   {% endif %}
   "image": {
     "@type": "ImageObject",

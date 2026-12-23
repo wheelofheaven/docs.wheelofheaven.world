@@ -5,7 +5,7 @@ template = "page.html"
 weight = 60
 +++
 
-The `figure` shortcode renders an image with a caption, generating
+The `figure` Markdown component renders an image with a caption, generating
 a `<picture>` element with AVIF and WebP sources from the assets CDN.
 
 **Source:**
@@ -16,11 +16,7 @@ a `<picture>` element with AVIF and WebP sources from the assets CDN.
 ## Syntax
 
 ```markdown
-{{/* figure(
-    src="wiki/human-genesis",
-    alt="Illustration: humanity created in laboratories.",
-    caption="The Eden genome hypothesis, after Raël."
-) */}}
+{{ <figure src="wiki/human-genesis" alt="Illustration: humanity created in laboratories." caption="The Eden genome hypothesis, after Raël." /> }}
 ```
 
 | Param      | Type    | Required | Default       | What                                                  |
@@ -51,4 +47,4 @@ images, but prefer the CDN for project-controlled assets.
 ## Related
 
 - [Chrome → Figure](../../chrome/figure/) — `.figure` / `.figure__image` / `.figure__caption` styling.
-- [Macros → image](../../macros/image/) — the template-side equivalent for non-markdown contexts.
+- [Components → image](../../macros/image/) — the template-side equivalent for non-markdown contexts.

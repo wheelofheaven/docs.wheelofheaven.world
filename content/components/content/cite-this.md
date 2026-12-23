@@ -14,7 +14,7 @@ everything from page metadata, so there's **no per-page editorial cost**
 [`partials/cite-this.html`](https://github.com/wheelofheaven/bifrost/blob/main/templates/partials/cite-this.html)
 and the book partial
 [`partials/cite-book.html`](https://github.com/wheelofheaven/bifrost/blob/main/templates/partials/cite-book.html)
-compute citation fields and defer rendering to the shared macro
+compute citation fields and defer rendering to the shared component
 [`macros/cite.html`](https://github.com/wheelofheaven/bifrost/blob/main/templates/macros/cite.html).
 Copy-to-clipboard is [`static/js/cite-copy.js`](https://github.com/wheelofheaven/bifrost/blob/main/static/js/cite-copy.js)
 (core bundle); styling is

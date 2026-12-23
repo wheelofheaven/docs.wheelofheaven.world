@@ -1,6 +1,6 @@
 +++
 title = "relatedness-graph"
-description = "Scoped view of the content graph rendered above the See also list on wiki and article pages: the entry, its neighbours, and one ring of context. Single macro, precomputed geometry."
+description = "Scoped view of the content graph rendered above the See also list on wiki and article pages: the entry, its neighbours, and one ring of context. Single component, precomputed geometry."
 template = "page.html"
 weight = 55
 +++
@@ -35,13 +35,11 @@ content graph).
 ## Public API
 
 ```tera
-{%/* import "macros/relatedness-graph.html" as relatedness_graph */%}
-
-{{ relatedness_graph::neighborhood(
-     title=page.title,
-     see_also=page.extra.see_also,
-     lang=detected_lang,
-     page_path=page.path) }}
+{{ <relatedness_graph.neighborhood
+     title={page.title}
+     see_also={page.extra.see_also}
+     lang={detected_lang}
+     page_path={page.path} /> }}
 ```
 
 ## Parameters
@@ -51,9 +49,9 @@ content graph).
 | `title`     | string | yes      | Centre-node label — the current entry's title.                              |
 | `see_also`  | array  | yes      | The page's `see_also` array (`{ title, path \| url, description }`). Used for the first ring's labels and links. |
 | `lang`      | string | yes      | Language code; used to resolve each neighbour's `path` via `get_url`.       |
-| `page_path` | string | yes      | The page's own `page.path`. Keys the layout lookup. Without it the macro renders nothing. |
+| `page_path` | string | yes      | The page's own `page.path`. Keys the layout lookup. Without it the component renders nothing. |
 
-The macro renders nothing when the page has no entry in
+The component renders nothing when the page has no entry in
 `data/relatedness.json` — an entry whose `see_also` targets all fall
 outside the graph sections, for instance.
 
@@ -67,8 +65,8 @@ time**, not in the template.
 derives the graph from content — curated `see_also` / `canon_links` plus
 prose cross-links, mirroring the derivation in the api repo's
 `prebuild.py` — and writes `data/relatedness.json`. What reaches the
-macro is already drawable: line segments and points in viewBox
-coordinates. The macro only loops and emits SVG.
+component is already drawable: line segments and points in viewBox
+coordinates. The component only loops and emits SVG.
 
 ```json
 {

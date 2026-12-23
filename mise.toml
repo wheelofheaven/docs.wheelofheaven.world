@@ -1,7 +1,7 @@
 min_version = "2025.8.3"
 
 [tools]
-zola = "0.22.1"
+zola = "0.23.6"
 
 [tasks.dates]
 description = "Refresh data/updated-dates.json from git log per content file"

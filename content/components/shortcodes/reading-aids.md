@@ -5,7 +5,7 @@ template = "page.html"
 weight = 16
 +++
 
-The reading aids are four shortcodes for pages that walk a newcomer through
+The reading aids are four Markdown components for pages that walk a newcomer through
 an argument, such as [Start Here](https://www.wheelofheaven.world/start/).
 Each one shows the shape of a step before the prose explains it.
 They use the reading grammar's hairlines, the eyebrow voice and the
@@ -22,9 +22,9 @@ They use the reading grammar's hairlines, the eyebrow voice and the
 
 All four take a body with **one item per line** and **columns separated by
 `|`**.
-Three rules follow from how Zola handles shortcodes:
+Three rules follow from how Zola handles Markdown components:
 
-1. **No nesting.** A shortcode body cannot contain another shortcode, so
+1. **No nesting.** A Markdown component body cannot contain another Markdown component, so
    `wiki`, `libref` and `claim` do not work inside a row. Write a plain
    markdown link instead; cells are rendered as inline markdown.
 2. **No `|` inside a cell** and no blank line inside a body.
@@ -40,11 +40,11 @@ A timed table of contents: a bar divided in proportion to each step's
 length, then the steps as numbered jump links.
 
 ```markdown
-{%/* route(label="Ten minutes, five steps", unit="min") */%}
+{% <route label="Ten minutes, five steps" unit="min"> %}
 premise | The premise, and who is making it | 1
 labels | How to tell a source from an interpretation | 2
 verse | One verse, read closely | 3
-{%/* end */%}
+{% </route> %}
 ```
 
 | Argument | Required | |
@@ -64,10 +64,10 @@ A short passage word by word: the original script, a transliteration, a
 gloss and a grammatical note under each word.
 
 ```markdown
-{%/* interlinear(script="he", dir="rtl", caption="Genesis 1:26, opening words.") */%}
+{% <interlinear script="he" dir="rtl" caption="Genesis 1:26, opening words."> %}
 וַיֹּאמֶר | vayyomer | and said | verb, singular
 אֱלֹהִים | Elohim | Elohim | noun, plural in form | *
-{%/* end */%}
+{% </interlinear> %}
 ```
 
 | Argument | Required | |
@@ -77,8 +77,8 @@ gloss and a grammatical note under each word.
 | `caption` | no | a line under the strip, inline markdown |
 
 The argument is `script`, not `lang`: Zola defines `lang` itself inside
-every shortcode (the page's language), and an argument of that name is
-silently shadowed. Do not name any shortcode argument `lang`.
+every Markdown component (the page's language), and an argument of that name is
+silently shadowed. Do not name any Markdown component argument `lang`.
 
 Glosses and notes take `dir="auto"`, so on a right-to-left page they
 follow their own script.
@@ -96,18 +96,18 @@ Labelled statements on hairlines: facts at a glance, a set of
 alternatives, or a list of ways onward.
 
 ```markdown
-{%/* rows() */%}
+{% <rows> %}
 A council | God addressing attendant beings. | Most scholars today
 Plural makers | More than one maker. | !Wheel of Heaven
-{%/* end */%}
+{% </rows> %}
 
-{%/* rows() */%}
+{% <rows> %}
 Follow the story | The [timeline](/timeline/) tells it in twelve chapters. | | timeline
-{%/* end */%}
+{% </rows> %}
 
-{%/* rows() */%}
+{% <rows> %}
 claim:direct | Stated in a primary source and uncontroversial.
-{%/* end */%}
+{% </rows> %}
 ```
 
 Each line is `label | text | tag | icon`; only the first two are required.
@@ -128,10 +128,10 @@ only `<dt>` and `<dd>`; it is positioned in the row's leading pad.
 Two readings of the same evidence side by side, question by question.
 
 ```markdown
-{%/* compare(left="The council reading", right="The plural-makers reading", shared="Both take the plural seriously.") */%}
+{% <compare left="The council reading" right="The plural-makers reading" shared="Both take the plural seriously."> %}
 Who says "us"? | One God, to a council | The makers, to one another
 Held by | Most biblical scholars today | The Raëlian Messages and Wheel of Heaven
-{%/* end */%}
+{% </compare> %}
 ```
 
 | Argument | Required | |

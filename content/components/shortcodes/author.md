@@ -5,7 +5,7 @@ template = "page.html"
 weight = 90
 +++
 
-The `author` shortcode wraps a quote in a blockquote with an
+The `author` Markdown component wraps a quote in a blockquote with an
 author-profile card sourced from `authors.toml`. Paired-tag; the body
 is the quoted text.
 
@@ -15,9 +15,9 @@ is the quoted text.
 ## Syntax
 
 ```markdown
-{%/* author(author="rael", year=1974) */%}
+{% <author author="rael" year={1974}> %}
 The Elohim created humanity in their image, in laboratories.
-{%/* end */%}
+{% </author> %}
 ```
 
 | Param      | Type    | Required          | Default | What                                                  |
@@ -33,7 +33,7 @@ The Elohim created humanity in their image, in laboratories.
 
 When `author` matches a key in
 [`authors.toml`](https://github.com/wheelofheaven/www.wheelofheaven.world/blob/main/data/authors.toml),
-the shortcode loads the full record (avatar, name, title, birth/death
+the Markdown component loads the full record (avatar, name, title, birth/death
 years) and renders the author profile card via
 [`macros/author.html`](../../macros/wiki-helpers/) → `author_profile`.
 
@@ -54,5 +54,5 @@ gradient border, rounded corners.
 
 ## Related
 
-- [Macros → wiki-helpers](../../macros/wiki-helpers/) → `author_profile` — the underlying card renderer.
+- [Components → wiki-helpers](../../macros/wiki-helpers/) → `author_profile` — the underlying card renderer.
 - [Content → wiki-shortcodes](../../content/wiki-shortcodes/) — blockquote styling.
