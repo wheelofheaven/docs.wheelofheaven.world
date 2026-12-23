@@ -586,6 +586,24 @@ editions.**
   character and marks superfluous signs with "?°?"; the builder prints
   the sign's name instead.
 
+### The Sun-god, the Cow and the Fisherman from TLHdig (`cow-and-fisherman-woh`)
+
+- **Copy text.** CTH 363.1–.2: KUB 24.7, the only copy, and the
+  fragment KBo 34.266, both New Hittite. 137 lines, two chapters;
+  released Provisional on 2026-12-23. Builder:
+  `work/scripts/build_c1.py`.
+- **Two texts on one tablet.** TLHdig files KUB 24.7 under CTH 717, the
+  hymn to Ishtar in its first half. The tale starts in col. ii after a
+  gap of about nineteen lines; search by tablet number, not only by
+  composition number.
+- **A line with nothing left is still a line.** Col. iv 21″ holds only a
+  break, with a ruling after it. A builder that drops lines without
+  signs also drops the ruling and hides the loss; such a line must
+  become a stated gap.
+- **Slips in the deposit.** One line of col. iv is labelled Rs. III 31″
+  (here iv 30″a), and in iii 64″ A-NA stands after the break instead of
+  before the god's name. Both are kept as given and flagged.
+
 ### Appu and His Two Sons from TLHdig (`appu-woh`)
 
 - **Copy text.** CTH 360.1–.4, every copy of the edition, and three
