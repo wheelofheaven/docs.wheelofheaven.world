@@ -164,7 +164,7 @@ The second strawmans and dismisses.
 Articles can make stronger claims than wiki entries because they earn
 those claims with argument. But:
 
-- Direct claims about the canon: state directly
+- Source reports: attribute what the source says; distinguish that report from the project’s hypothesis and from evidence of occurrence
 - Claims about other traditions: hedged, sourced
 - Scientific claims: measured, sourced
 
