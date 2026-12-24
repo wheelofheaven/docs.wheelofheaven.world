@@ -108,7 +108,7 @@ use every section — drop what doesn't apply.
    and by the description snippet. Must stand alone.
 2. **Etymology / origin** — where the word or concept comes from.
 3. **Main explanation** — the body. Subdivide with `##` headings as needed.
-4. **In Wheel of Heaven canon** — how the Raëlian framework reads this.
+4. **In the Wheel of Heaven investigation** — the proposed interpretation, evidence and alternatives.
 5. **In comparative tradition** *(if applicable)* — how Mesopotamian /
    Egyptian / Vedic / scholarly traditions read this. Preserve
    irreducible differences; don't flatten.
@@ -135,15 +135,17 @@ Bad:
 
 The wiki is **scholarly, accessible, and stance-aware**. Three rules:
 
-### Canon claims can be stated directly
+### Distinguish the source report from the hypothesis
 
-Raëlian doctrine, Elohim hypothesis, precessional cosmology:
+An attributed source report can state directly what a text says:
 
-> The Elohim created humanity in laboratories.
+> The Messages describe the Elohim creating humanity in laboratories.
 
-Not:
+A proposition about events must identify the project's hypothesis and its support:
 
-> Some interpretations suggest that the Elohim may have created…
+> Wheel of Heaven investigates whether a human-like civilization engineered terrestrial life.
+
+The [independent-inquiry stance](@/contributing/content/independent-inquiry.md) applies to all source families.
 
 ### Comparative claims stay hedged
 
@@ -169,17 +171,11 @@ in the parent repo.
 
 ## Sourcing — the six-source minimum
 
-Every new wiki entry should reach for at least six sources, mixed across:
-
-- 1× **Raëlian canon** (Tier 0)
-- 1× **ancient primary source** (Tier 1) — the text being read
-- 1× **scholarly secondary** (Tier 2) — academic analysis
-- 1× **scientific or historical** (Tier 3) — genetics, archaeology, history
-- 1× **comparative tradition** (Tier 2) — another religion's take
-- 1× **critical** (Tier 4) — a serious objection or skeptical reading
-
-It's not a strict checklist — some entries can't reach all six. The point
-is to *try*. Entries from before 2026-04 are grandfathered.
+Every new wiki entry requires at least six relevant sources.
+Choose appropriate primary texts or observations, scholarship, scientific or historical context, comparative material and serious criticism.
+A source belongs because it bears on the question; a Raëlian citation is not compulsory for an unrelated subject.
+Sources from one dependent tradition do not count as independent confirmations.
+Existing entries from before 2026-04 retain their grandfathered status.
 
 ## Claim type
 
@@ -188,7 +184,7 @@ Every entry declares its epistemic status in `[extra]`:
 | Value | Meaning | Example |
 |---|---|---|
 | `direct` | Explicit in a primary source, or describing project/method, or scientifically established | "The precession of the equinoxes is observable since Hipparchus" |
-| `framework` | A foundational premise of the canon — stated plainly in the Raëlian material, but not endorsed by mainstream scholarship | "The Elohim are an extraterrestrial civilization" |
+| `framework` | An adopted, revisable Wheel of Heaven premise; no source authority exempts it from testing | "The Elohim are an extraterrestrial civilization" |
 | `inferred` | A reasonable reading of a source, not literally stated | "The Sumerian Anunnaki and the biblical Nephilim describe overlapping figures" |
 | `speculative` | Interpretive synthesis going beyond any single source | "Genesis as engineering log" |
 

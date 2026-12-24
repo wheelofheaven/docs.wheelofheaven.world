@@ -52,17 +52,15 @@ with a "when to write this" decision table.
 
 ## The editorial register, briefly
 
-Wheel of Heaven reads the comparative material **through** the
-Raëlian frame — that's a stance, not a tone. The register stays
-**scholarly, accessible, and stance-aware**:
+Wheel of Heaven independently investigates the parent-civilization hypothesis.
+Raëlism is a major source and the founder's conviction; neither determines research results.
+The [independent-inquiry guide](@/contributing/content/independent-inquiry.md) explains the stance adopted in core ADR 0021.
+The register remains scholarly and accessible.
 
-- Canon claims can be stated directly ("The Elohim created humanity
-  in laboratories")
-- Comparative claims stay hedged ("The Mesopotamian *Atrahasis*
-  describes a similar reset narrative…")
-- Scientific claims stay measured ("Current genetic evidence is
-  consistent with…")
-- Critical material gets its own voice, not dismissed
+- Attribute source reports and keep them distinct from events.
+- Identify adopted framework premises as revisable hypotheses.
+- Preserve differences between traditions and the strongest alternative explanations.
+- State scientific claims in proportion to their evidence.
 
 The full editorial guide is in
 [`.claude/rules/content-editing.md`](https://github.com/wheelofheaven/.claude/blob/main/rules/content-editing.md)
@@ -71,8 +69,6 @@ relevant slice.
 
 ## Sourcing floor
 
-Most new entries should reach for at least six sources, mixed across
-Raëlian canon, ancient primary, scholarly secondary, scientific /
-historical, comparative tradition, and critical. Newsroom Dispatches
-are exempt (they need primary news + at least one canon link). Details
-on each content-type page.
+New wiki entries and articles require at least six relevant sources, with primary, scholarly, scientific or historical, comparative and critical coverage appropriate to the question.
+A Raëlian source is relevant when it supplies a premise or is itself examined; it is not a compulsory citation for every subject.
+Newsroom Dispatches retain their existing exemption: primary news sources plus a link to a relevant research topic or claim in the legacy `canon_links` field.
