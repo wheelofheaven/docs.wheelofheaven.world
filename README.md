@@ -1,10 +1,21 @@
-# docs.wheelofheaven.world
+<p align="center">
+  <a href="https://docs.wheelofheaven.world">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png">
+      <img alt="Wheel of Heaven docs: how to write, translate and build with us" src=".github/assets/banner-light.png" width="100%">
+    </picture>
+  </a>
+</p>
 
 The Wheel of Heaven documentation site — for content authors, translators,
 theme developers, and anyone trying to understand how the project's
 multi-repo organization fits together.
 
 Lives at <https://docs.wheelofheaven.world>.
+
+<p align="center">
+  <a href="https://docs.wheelofheaven.world"><img src=".github/assets/docs.png" alt="The documentation home page with paths for authors, developers and architecture readers" width="820"></a>
+</p>
 
 ## Stack
 
