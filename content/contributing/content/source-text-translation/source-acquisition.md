@@ -353,6 +353,9 @@ respect:
 
 - **Charles, *The Book of Jubilees* (1902).** Public Domain.
 - **VanderKam, *The Book of Jubilees* (1989).** Copyrighted.
+- **Copy text of `jubilees-woh` (2026-12):** a Ge'ez manuscript of the 15th century, British Library, Endangered Archives Programme, EAP286/1/1/409, transcribed from its images.
+  Gaps are filled from EAP286/1/1/414 (1505–1506), then from Charles's Ethiopic text of 1895 (Public Domain).
+  Only our transcription is published, never the images.
 
 ### Refid convention
 

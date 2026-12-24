@@ -30,7 +30,7 @@ lives at
 A further 62 Translation-track books are registered as `planned`.
 Nearly every drafted chapter is signed off as `stable`.
 Three books are still at `reviewer-approved`: Atrahasis, the Hidden Words and the Oomoto Shin'yu.
-The Ge'ez source layers of 1 Enoch and Jubilees are marked provisional since 2026-11-26 (see [Lessons](#lessons-from-2026-08-to-2026-11)).
+The Ge'ez source layer of 1 Enoch is marked provisional since 2026-11-26 (see [Lessons](#lessons-from-2026-08-to-2026-11)).
 
 | Tradition | Books | Scope |
 |---|---|---|
@@ -143,7 +143,8 @@ These are open items, not blockers: the Hymnscroll manuscript S.2659 and Tsui Ch
   The same rule now covers CBETA, Wikisource, the Bahá'í Reference Library e-texts and similar portals.
 - **A source layer must be a real edition.**
   A check on 2026-11-26 found that the Ge'ez of 1 Enoch and Jubilees did not reproduce the printed editions.
-  Both are now marked provisional; Jubilees 1–12 needs re-translation against VanderKam's Ge'ez.
+  Jubilees 1–12 was transcribed and translated again from a 15th-century manuscript in 2026-12.
+  1 Enoch is still marked provisional and is next.
 - **The working rule since the 2026-11 round:** every source is a public-domain print, transcribed by hand from page images and second-read by a separate pass.
   The second read is recorded in each source file's `verificationStatus`.
 
@@ -173,7 +174,7 @@ Runners-up from the same audit: Baal Cycle KTU 1.5–1.6, Kalevala runes 10 and 
 Closing existing clusters still comes before breadth.
 
 - **Hebrew Bible:** Isaiah 46–47, 49–52, 55–64 and 66; Job 39 (closes the `{1–2, 38–42}` scope).
-- **Pseudepigrapha:** Jubilees 1–12 re-translated against VanderKam's Ge'ez, then more chapters; Enoch Parables 37–71 (deferred, Ge'ez competence risk).
+- **Pseudepigrapha:** 1 Enoch transcribed again from a Ge'ez manuscript, then more chapters of Jubilees; Enoch Parables 37–71 (deferred, Ge'ez competence risk).
 - **Mesopotamian:** Etana, Enmerkar and Aratta, Enūma Eliš, Descent of Inanna / Descent of Ishtar, Anzu, Erra and Ishum, Instructions of Shuruppak.
 - **Levantine/Ugaritic:** Baal Cycle KTU 1.5–1.6, Aqhat, Rephaim texts, Kirta, Shachar and Shalim.
 - **Shintō:** Kojiki sections III–VI (Onogoro, the union, the birth of the islands and of the many kami).
