@@ -441,7 +441,7 @@ both platforms):
 | Song of the Hoe | 110 | reviewed per chapter | [song-of-the-hoe-woh](https://huggingface.co/datasets/wheelofheaven/song-of-the-hoe-woh) | [song-of-the-hoe-woh](https://www.kaggle.com/datasets/zarazinsfuss/song-of-the-hoe-woh) |
 | Isaiah (partial) | 94 | reviewed per chapter | [isaiah-woh](https://huggingface.co/datasets/wheelofheaven/isaiah-woh) | [isaiah-woh](https://www.kaggle.com/datasets/zarazinsfuss/isaiah-woh) |
 | Genesis | 1,533 | reviewed per chapter | [genesis-woh](https://huggingface.co/datasets/wheelofheaven/genesis-woh) | [genesis-woh](https://www.kaggle.com/datasets/zarazinsfuss/genesis-woh) |
-| Book of Enoch | 403 | signed off | [book-of-enoch-woh](https://huggingface.co/datasets/wheelofheaven/book-of-enoch-woh) | [book-of-enoch-woh](https://www.kaggle.com/datasets/zarazinsfuss/book-of-enoch-woh) |
+| Book of Enoch | 403 | signed off (Provisional) | [book-of-enoch-woh](https://huggingface.co/datasets/wheelofheaven/book-of-enoch-woh) | [book-of-enoch-woh](https://www.kaggle.com/datasets/zarazinsfuss/book-of-enoch-woh) |
 | Jubilees | 376 | signed off (Provisional) | [jubilees-woh](https://huggingface.co/datasets/wheelofheaven/jubilees-woh) | [jubilees-woh](https://www.kaggle.com/datasets/zarazinsfuss/jubilees-woh) |
 | Daniel | 357 | signed off | [daniel-woh](https://huggingface.co/datasets/wheelofheaven/daniel-woh) | [daniel-woh](https://www.kaggle.com/datasets/zarazinsfuss/daniel-woh) |
 | Matthew | 287 | pending verification | [matthew-woh](https://huggingface.co/datasets/wheelofheaven/matthew-woh) | [matthew-woh](https://www.kaggle.com/datasets/zarazinsfuss/matthew-woh) |

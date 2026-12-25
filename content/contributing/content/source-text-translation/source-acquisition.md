@@ -348,6 +348,11 @@ respect:
 - **Nickelsburg, *1 Enoch 1: A Commentary on the Book of 1 Enoch,
   Chapters 1–36; 81–108* (2001).** Hermeneia. Copyrighted.
   Scholarly reference only.
+- **Copy text of `book-of-enoch-woh` (2026-12):** two manuscripts, transcribed from their images.
+  Chapters 1–32 follow the Greek Codex Panopolitanus (Cairo, CG 10759), from the plates in Lods 1893 (Public Domain).
+  Chapters 33–36 and 72–82 follow the Ge'ez manuscript Gunda Gunde 151 (15th century), which also fills the gaps of the codex.
+  Compared with British Library Or. 485 and with Charles's Ethiopic text of 1906 (Public Domain).
+  Only our transcription is published, never the images.
 
 **Jubilees:**
 

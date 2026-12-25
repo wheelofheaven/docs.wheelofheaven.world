@@ -30,7 +30,7 @@ lives at
 A further 62 Translation-track books are registered as `planned`.
 Nearly every drafted chapter is signed off as `stable`.
 Three books are still at `reviewer-approved`: Atrahasis, the Hidden Words and the Oomoto Shin'yu.
-The Ge'ez source layer of 1 Enoch is marked provisional since 2026-11-26 (see [Lessons](#lessons-from-2026-08-to-2026-11)).
+1 Enoch and Jubilees 1–12 were transcribed and translated again from manuscripts in 2026-12 (see [Lessons](#lessons-from-2026-08-to-2026-11)).
 
 | Tradition | Books | Scope |
 |---|---|---|
@@ -144,7 +144,8 @@ These are open items, not blockers: the Hymnscroll manuscript S.2659 and Tsui Ch
 - **A source layer must be a real edition.**
   A check on 2026-11-26 found that the Ge'ez of 1 Enoch and Jubilees did not reproduce the printed editions.
   Jubilees 1–12 was transcribed and translated again from a 15th-century manuscript in 2026-12.
-  1 Enoch is still marked provisional and is next.
+  1 Enoch 1–36 and 72–82 followed, from the Greek Codex Panopolitanus and the Ge'ez manuscript Gunda Gunde 151.
+  Both stay Provisional until a specialist has checked them.
 - **The working rule since the 2026-11 round:** every source is a public-domain print, transcribed by hand from page images and second-read by a separate pass.
   The second read is recorded in each source file's `verificationStatus`.
 
@@ -174,7 +175,7 @@ Runners-up from the same audit: Baal Cycle KTU 1.5–1.6, Kalevala runes 10 and 
 Closing existing clusters still comes before breadth.
 
 - **Hebrew Bible:** Isaiah 46–47, 49–52, 55–64 and 66; Job 39 (closes the `{1–2, 38–42}` scope).
-- **Pseudepigrapha:** 1 Enoch transcribed again from a Ge'ez manuscript, then more chapters of Jubilees; Enoch Parables 37–71 (deferred, Ge'ez competence risk).
+- **Pseudepigrapha:** more chapters of Jubilees; Enoch Parables 37–71 (deferred, Ge'ez competence risk).
 - **Mesopotamian:** Etana, Enmerkar and Aratta, Enūma Eliš, Descent of Inanna / Descent of Ishtar, Anzu, Erra and Ishum, Instructions of Shuruppak.
 - **Levantine/Ugaritic:** Baal Cycle KTU 1.5–1.6, Aqhat, Rephaim texts, Kirta, Shachar and Shalim.
 - **Shintō:** Kojiki sections III–VI (Onogoro, the union, the birth of the islands and of the many kami).

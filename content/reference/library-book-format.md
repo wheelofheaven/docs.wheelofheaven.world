@@ -122,7 +122,7 @@ sidebar provenance panel when it is present.
     "shortTitle": "WoH, 2026",
     "type": "curated-translation",
     "language": "en",
-    "sourceLanguage": "arc",
+    "sourceLanguage": "grc",
     "refSystem": "chapter-verse",
     "scope": "1 Enoch 1-36 and 72-82",
     "license": {
@@ -132,19 +132,19 @@ sidebar provenance panel when it is present.
     },
     "provenance": {
       "sourceRecordId": "book-of-enoch",
-      "baseText": "Layered Aramaic, Greek, and Ge'ez witness reconstruction",
-      "method": "Best-effort reconstruction with per-verse layered witness attribution.",
+      "baseText": "Greek Codex Panopolitanus (chapters 1–32) and Ge'ez manuscript Gunda Gunde 151 (chapters 33–36 and 72–82)",
+      "method": "Transcribed from photographs in two independent readings, translated, reviewed and signed off.",
       "citation": "See sourceCitation for bibliography.",
       "witnesses": [
         {
           "role": "primary",
-          "language": "arc",
-          "label": "Aramaic Dead Sea Scrolls fragments"
+          "language": "grc",
+          "label": "Codex Panopolitanus, chapters 1–32"
         },
         {
-          "role": "secondary",
-          "language": "grc",
-          "label": "Greek Akhmim Panopolitanus witness where extant"
+          "role": "primary",
+          "language": "gez",
+          "label": "Gunda Gunde 151, chapters 33–36 and 72–82"
         }
       ]
     },
@@ -153,7 +153,7 @@ sidebar provenance panel when it is present.
       "reviewer": "zarazinsfuss"
     }
   },
-  "sourceCitation": "Milik, J. T., The Books of Enoch..."
+  "sourceCitation": "Copy texts: Codex Panopolitanus (Cairo, Egyptian Museum, CG 10759)..."
 }
 ```
 
