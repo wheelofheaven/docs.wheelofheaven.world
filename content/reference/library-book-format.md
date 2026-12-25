@@ -532,7 +532,7 @@ transliteration beneath, word by word. It reads these verse fields:
 | `rasm` + `witness_label` | Oldest-witness books (e.g. `quran-woh`): the manuscript text as written, shown above the vocalised reading in `text` and labelled "Manuscript: {witness_label}" (e.g. "Paris, BnF Arabe 328(a), fol. 54r"). `text` is then the received reading, not the copy text. The datasets carry it as `manuscript_rasm`. |
 | `he` | Legacy Hebrew original (Shiʿur Qomah); `text` is preferred. |
 | `original` | The original-language text in **public-domain editions**, whose `text` is a translation (ASV Genesis, KJV Matthew). Added by `scripts/add_pd_originals.py` from the Westminster Leningrad Codex and SBLGNT, aligned to the English verse numbering. |
-| `text_lang` | The line's own language in books that mix witnesses (1 Enoch, Jubilees, Daniel). It sets the line's `lang` and direction; otherwise the book's language applies. |
+| `text_lang` | The line's own language in books that mix witnesses (1 Enoch, Daniel). It sets the line's `lang` and direction; otherwise the book's language applies. A book based on manuscripts in two languages also sets `secondOriginalLang` in `_meta.json` and `catalog.json`; the reader then names both. |
 
 Whether `text` is the original is decided per book: `_meta.primaryLang ==
 _meta.originalLang`. When they differ, `text` stays the reading line and only
