@@ -42,7 +42,7 @@ reading site and the API on the next submodule-pointer bump.
 
 `firmament-sans` owns the scholarly Jost derivative and its reproducible font builds.
 `firmament.wheelofheaven.world` owns the Zola showcase. The main reading site vendors
-reviewed WOFF2 releases and selects them through Bifrost; these are explicit release
+reviewed WOFF2 releases and selects them through Meridian; these are explicit release
 updates, not automatic submodule updates from the font repository.
 See [Firmament Sans and scholarly typography](@/components/tokens/typography.md).
 
@@ -128,7 +128,7 @@ flowchart TB
 | Add a wiki entry, edit prose, translate | `data-content` | [Content overview](@/contributing/content/overview.md) |
 | Add a book to the library | `data-library` | [Library Book](@/contributing/content/library-book.md) |
 | Add images to a page | `data-images` | [Pipelines → Image pipeline](@/contributing/dev/pipelines.md) |
-| Theme / styling work | `bifrost` (via `www` for testing) | [Bifrost Theme](@/contributing/dev/bifrost-theme.md) |
+| Theme / styling work | `www/themes/meridian` | [Meridian site theme](@/components/meridian.md) |
 | Site-level config, build chain, CI | `www.wheelofheaven.io` | [CI & Deploy](@/contributing/dev/ci-deploy.md) |
 | API endpoints | `api.wheelofheaven.io` | [Architecture → Sites → api](@/architecture/sites/api.md) |
 | Edit *these docs* | `docs.wheelofheaven.world` | (you're reading them) |

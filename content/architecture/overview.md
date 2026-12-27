@@ -12,19 +12,19 @@ to share content and themes across multiple sites.
 ```mermaid
 flowchart TB
     subgraph CF["Cloudflare Pages"]
-        www["www<br/>Static Site<br/><i>1,251 pages</i>"]
+        www["www<br/>Static Site"]
         api["api<br/>JSON API<br/><i>REST endpoints</i>"]
         assets["assets<br/>CDN<br/><i>images / media</i>"]
     end
 
     subgraph BUILD["Build layer (Zola)"]
-        wwwsrc["www.wheelofheaven.io<br/>+ themes/bifrost<br/>+ content<br/>+ data/library"]
+        wwwsrc["www.wheelofheaven.world<br/>+ themes/meridian<br/>+ content<br/>+ data/library"]
         apisrc["api.wheelofheaven.io<br/>+ data/content<br/>+ data/library<br/>+ templates/"]
         imgsrc["data-images<br/>sources / processed /<br/>scripts/"]
     end
 
     subgraph SUB["Shared submodules"]
-        bifrost["<b>bifrost</b><br/>theme"]
+        bifrost["<b>bifrost</b><br/>previous theme"]
         content["<b>data-content</b><br/>markdown"]
         library["<b>data-library</b><br/>books JSON"]
     end
@@ -33,7 +33,7 @@ flowchart TB
     apisrc --> api
     imgsrc --> assets
 
-    bifrost --> wwwsrc
+    bifrost -.previous theme.-> wwwsrc
     content --> wwwsrc
     library --> wwwsrc
     content --> apisrc
@@ -54,7 +54,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    subgraph www["www.wheelofheaven.io"]
+    subgraph www["www.wheelofheaven.world"]
         wcontent["content/"]
         wlibrary["data/library/"]
         wtheme["themes/bifrost/"]
@@ -105,13 +105,10 @@ missing pointers.
 
 ### Theme extraction (Bifrost)
 
-**Decision:** the Zola theme is its own repo (`bifrost`), submoduled
-into the consumer sites.
-
-**Why:** even though only www currently uses it as a full theme, the
-theme is also imported (just SCSS tokens) by this docs site, and could
-be reused elsewhere. Decoupling templates + styles from content makes
-visual changes a one-repo operation that lights up everywhere.
+The main site tracks [Meridian](@/components/meridian.md) in
+`themes/meridian/` alongside the templates’ data and build scripts.
+The previous theme remains a separate submodule at `themes/bifrost/`.
+The docs site pins Bifrost independently for its design tokens.
 
 ### Split book format
 
@@ -153,10 +150,10 @@ That's been fine so far.
 
 | Component | Responsibility |
 |-----------|----------------|
-| www | User-facing knowledge base |
+| www | User-facing knowledge base and Meridian theme |
 | api | Machine-readable JSON endpoints |
 | assets | Image CDN with format optimization |
-| bifrost | Templates, styles, JavaScript |
+| bifrost | Previous theme and design tokens for the documentation site |
 | core | Research corpus — framework claims, evidence, source notes, decisions ([details](@/architecture/research-core.md)) |
 | data-content | Markdown content (1,330+ files) |
 | data-library | Book data (catalog + chapters) |

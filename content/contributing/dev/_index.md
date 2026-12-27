@@ -9,8 +9,8 @@ template = "section.html"
 For people writing or modifying the code that turns the
 [content repos](@/contributing/content/_index.md) into deployed sites.
 Zola builds the reading site, the JSON API, the asset CDN and this docs
-site. The live reading site uses Bifrost. The local preview uses the
-separate [Meridian theme](@/components/meridian.md). Python runs the
+site. The reading site uses the
+[Meridian theme](@/components/meridian.md). Python runs the
 image and video pipelines.
 
 ## Most contributors only touch one or two of these
@@ -18,7 +18,7 @@ image and video pipelines.
 | If you're working on… | Start here |
 |---|---|
 | Setting up the multi-repo dev environment | [Local Setup](@/contributing/dev/local-setup.md) |
-| Reviewing the new full-site theme locally | [Meridian site theme](@/components/meridian.md) |
+| Developing and testing the reading site | [Meridian site theme](@/components/meridian.md) |
 | Templates, SCSS, Markdown components (Bifrost) | [Bifrost Theme](@/contributing/dev/bifrost-theme.md) |
 | Iterating on the theme without a 3-minute rebuild | [Fast Theme Loop](@/contributing/dev/fast-theme-loop.md) |
 | Image processing, build pipeline, content validation | [Pipelines](@/contributing/dev/pipelines.md) |

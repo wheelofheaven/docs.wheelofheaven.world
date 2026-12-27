@@ -20,8 +20,8 @@ content-validation work.
 ### 1. Clone with submodules
 
 ```sh
-git clone --recursive git@github.com:wheelofheaven/www.wheelofheaven.io.git
-cd www.wheelofheaven.io
+git clone --recursive git@github.com:wheelofheaven/www.wheelofheaven.world.git
+cd www.wheelofheaven.world
 ```
 
 Or if already cloned:
@@ -64,19 +64,17 @@ mise run serve
 
 Site available at <http://127.0.0.1:1199>.
 
-On the reading site, `mise run serve` builds all ten languages — about
-three minutes per rebuild, including for a one-line SCSS change. If
-you're working on the theme, use `mise run dev` (English only, ~19s) or
-`mise run css` (~0.5s, SCSS only) instead. See
-[Fast Theme Loop](@/contributing/dev/fast-theme-loop.md).
+For a full review of [Meridian](@/components/meridian.md), run
+`mise run meridian` and then `mise run preview-meridian`. This serves all
+ten editions on port 18348 with the website’s headers and redirect rules.
 
 ## Per-repo setup
 
-### www.wheelofheaven.io (deployed at www.wheelofheaven.world)
+### www.wheelofheaven.world
 
 ```sh
-git clone --recursive git@github.com:wheelofheaven/www.wheelofheaven.io.git
-cd www.wheelofheaven.io
+git clone --recursive git@github.com:wheelofheaven/www.wheelofheaven.world.git
+cd www.wheelofheaven.world
 mise run serve
 ```
 
@@ -187,10 +185,11 @@ git commit -m "Update content submodule"
 
 ### Theme changes
 
-1. Edit files in `themes/bifrost/`
-2. Preview with `mise run serve`
-3. Commit to the `bifrost` repo
-4. Update submodule pointer in www
+1. Edit `themes/meridian/` in `www.wheelofheaven.world`.
+2. Run `mise run meridian`, then `mise run preview-meridian`.
+3. Open the [local preview](http://127.0.0.1:18348/) and follow the
+   [Meridian checks](@/components/meridian.md).
+4. Commit the theme and any changed bundles in the website repository.
 
 ### Validation
 
@@ -207,7 +206,7 @@ python scripts/i18n_dashboard.py
 
 ```
 wheelofheaven/
-├── www.wheelofheaven.io/
+├── www.wheelofheaven.world/
 │   ├── content/          # ← data-content
 │   ├── data/library/     # ← data-library
 │   └── themes/bifrost/   # ← bifrost

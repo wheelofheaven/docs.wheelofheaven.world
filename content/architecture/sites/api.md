@@ -182,7 +182,7 @@ with no new infrastructure.
 
 ### Which pages emit it
 
-The [Meridian preview](@/components/meridian.md#feeds-and-machine-readable-editions)
+The [Meridian theme](@/components/meridian.md#feeds-and-machine-readable-editions)
 checks the API inventory when building page links. A book record uses
 `/v1/library/books/{slug}/` or its localized counterpart. Only a matching
 edition gets a document alternate. The reader labels any available

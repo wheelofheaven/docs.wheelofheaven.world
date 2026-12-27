@@ -1,17 +1,20 @@
 +++
-title = "Bifrost components"
-description = "The Wheel of Heaven theme — design tokens, SCSS components, Tera components, and Markdown components that compose the visual language across www.wheelofheaven.world."
+title = "Site components"
+description = "Meridian for the main site and the Bifrost component reference for the previous theme and shared design tokens."
 sort_by = "weight"
 weight = 35
 
 [extra]
-summary = "Reference for Bifrost: the Zola theme behind www.wheelofheaven.world. Documents every reusable SCSS component, Tera component, and Markdown component, with code snippets and links to canonical call sites."
+summary = "Start with Meridian for the main site. Bifrost remains available as a separate theme and supplies design tokens for the documentation."
 +++
 
-Bifrost is the theme that powers [www.wheelofheaven.world](https://www.wheelofheaven.world).
-Its source lives at [`wheelofheaven/bifrost`](https://github.com/wheelofheaven/bifrost),
-mounted as a submodule under `themes/bifrost/` in both the main site repo and
-this docs repo.
+The [Meridian site theme](@/components/meridian.md) powers
+[www.wheelofheaven.world](https://www.wheelofheaven.world). Its guide
+covers navigation, reading, languages, search and how to test changes.
+
+The previous theme, [Bifrost](https://github.com/wheelofheaven/bifrost),
+remains pinned in both repositories. The documentation site still
+imports its design tokens.
 
 This section documents Bifrost from the outside-in:
 

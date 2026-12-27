@@ -330,7 +330,7 @@ move with it — there is no build step that regenerates them.
 
 ### WebMCP — implemented in the theme
 
-The [Meridian preview](@/components/meridian.md#feeds-and-machine-readable-editions)
+The [Meridian theme](@/components/meridian.md#feeds-and-machine-readable-editions)
 has its own browser tools and automatically fingerprints the bundle.
 The steps for manual version bumps below apply to Bifrost.
 

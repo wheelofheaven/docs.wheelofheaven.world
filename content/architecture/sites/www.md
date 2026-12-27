@@ -1,6 +1,6 @@
 +++
 title = "www.wheelofheaven.world"
-description = "The main public-facing knowledge base — Zola, Bifrost theme, ten languages, Cloudflare Pages."
+description = "The main public-facing knowledge base — Zola, Meridian theme, ten languages, Cloudflare Pages."
 weight = 10
 +++
 
@@ -11,7 +11,7 @@ The main public-facing knowledge base website.
 - **URL:** <https://www.wheelofheaven.world>
 - **Generator:** Zola
 - **Hosting:** Cloudflare Pages
-- **Theme:** Bifrost
+- **Theme:** [Meridian](@/components/meridian.md)
 - **Languages:** 10 (en, de, fr, es, ru, ja, zh, zh-Hant, ko, he — Hebrew renders RTL)
 
 ## Content sections
@@ -32,13 +32,10 @@ The main public-facing knowledge base website.
 # config.toml
 base_url = "https://www.wheelofheaven.world"
 default_language = "en"
-theme = "bifrost"
+theme = "meridian"
 compile_sass = true
-build_search_index = true
+build_search_index = false
 generate_feeds = true
-
-[search]
-index_format = "fuse_json"
 
 [extra]
 cdn_url = "https://assets.wheelofheaven.world"
@@ -47,20 +44,18 @@ cdn_url = "https://assets.wheelofheaven.world"
 ## Build commands
 
 ```sh
-mise run serve    # dev server (port 1199)
-mise run build    # production build
-mise run check    # check for issues
-mise run clean    # remove build artifacts
+mise run meridian          # generate a local preview of all editions
+mise run preview-meridian  # serve the preview on port 18348
+mise run check-meridian    # validate references, links and scripts
+mise run build-prod        # generate public/ and check source references
 ```
 
 ## Features
 
 ### Search
 
-Client-side search over one data file per language, covering all content sections.
-Keyboard shortcut: `/`.
-Results are in the reader's language; see
-[Navigation and search](../../../components/interactive/navigation-search/).
+Each edition loads its own `/search-index/` on demand. See
+[Meridian search](@/components/meridian.md) for query and fallback behavior.
 
 ### Language home pages
 
@@ -85,15 +80,10 @@ version/source context that backs the text they are reading.
 
 ### Timeline overview
 
-The `/timeline/` landing page now includes the framing preamble and the
-closing wheel chapter, with each section rendered as a data-backed
-full-viewport chapter-figure sequence instead of a single Earth image.
-Slide selection is controlled by `data/timeline-slides.json`; the active
-slide dissolves in place behind the section text using the same CDN-backed
-figure IDs that appear inside the timeline chapters. The timeline CSS is
-cache-busted on deploy so animation changes do not depend on a stale
-`/main.css`. The age-page sidebar carries the current Earth-state card and
-links into the companion chronology page at `/timeline/chronology/`.
+The [Timeline](https://www.wheelofheaven.world/timeline/) pairs each
+chapter with a gallery and links to the Observatory and bibliography.
+The chapter sidebar links to the matching age in the Observatory.
+Numbered notes open from the text or a direct link.
 
 ### Wiki references
 
@@ -117,14 +107,15 @@ content markup.
 ## Directory structure
 
 ```
-www.wheelofheaven.io/
+www.wheelofheaven.world/
 ├── config.toml
 ├── mise.toml
 ├── content/                 # → data-content submodule
 ├── data/
 │   └── library/             # → data-library submodule
 ├── themes/
-│   └── bifrost/             # → bifrost submodule
+│   ├── meridian/            # active theme, tracked in www
+│   └── bifrost/             # previous theme, pinned submodule
 ├── static/
 │   ├── brand/
 │   ├── fonts/
@@ -135,14 +126,8 @@ www.wheelofheaven.io/
 ## Submodule management
 
 ```sh
-# update all submodules
-git submodule update --remote
-
-# update a specific submodule
-git submodule update --remote content
-
-# after updating, commit the pointer change
-git add content && git commit -m "Update content submodule"
+# Check out the revisions recorded by the site.
+git submodule update --init --recursive
 ```
 
 ## Deployment
@@ -150,7 +135,7 @@ git add content && git commit -m "Update content submodule"
 Automatic deployment on push to `main`:
 
 1. GitHub push triggers Cloudflare Pages
-2. Build command: `curl -sL [zola-url] | tar xz && ./zola build`
+2. Zola builds the site from the committed templates, bundles and manifests.
 3. Output directory: `public/`
 4. Deployed to edge network
 

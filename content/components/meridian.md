@@ -5,7 +5,7 @@ template = "page.html"
 weight = 5
 +++
 
-Meridian is a full-site theme under local review. It lives in
+[Wheel of Heaven](https://www.wheelofheaven.world/) uses Meridian for all ten editions. It lives in
 `www.wheelofheaven.world/themes/meridian/`. The [Bifrost theme](@/contributing/dev/bifrost-theme.md)
 remains a separate submodule. Keep Meridian changes in the site repository.
 
@@ -254,6 +254,10 @@ in sync with new content types.
 
 ### Books and recordings
 
+When `data/library-articles.json` lists a book, **About this work** links
+its title to the corresponding wiki entry. The reader uses a local article
+when available and marks an English fallback with **EN**.
+
 A book’s header, sidebar and footer carry its active verse into an
 equivalent edition. Open `/library/genesis-woh/#c1p26`, press J and
 switch to German from the reader sidebar. The destination should end
@@ -344,6 +348,17 @@ The link in the publication details should take you to the last heading
 you read and put keyboard focus there. The progress bar starts at the
 right in Hebrew. It uses a transform as the reader scrolls and measures
 the available reading distance again when the page changes size.
+
+### Timeline notes
+
+The [Timeline](https://www.wheelofheaven.world/timeline/) links to its
+[bibliography](https://www.wheelofheaven.world/timeline/bibliography/).
+A chapter with `extra.numbered_notes` or more than 26 notes uses numbers
+throughout and folds the list under **Notes**. Both the marker and its
+backlink keep the same number. A direct link such as
+[the 27th note in Aquarius](https://www.wheelofheaven.world/timeline/age-of-aquarius/#fn-27)
+opens the list. On touchscreens the first tap previews the note. Printing
+expands all notes and then restores the previous state.
 
 ### Motion and fallbacks
 

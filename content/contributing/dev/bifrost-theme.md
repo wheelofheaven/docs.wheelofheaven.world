@@ -4,10 +4,10 @@ description = "The multilingual reading theme — templates, Markdown components
 weight = 20
 +++
 
-Bifrost is the Zola theme that powers `www.wheelofheaven.world`. Named
-after the rainbow bridge in Norse mythology — and reused here by
-`docs-theme`, which imports Bifrost's design tokens via SCSS so palette,
-typography, and spacing come from one source.
+The reading site now uses [Meridian](@/components/meridian.md).
+Bifrost is the previous theme. This page describes its templates and
+components for maintenance. The documentation site still imports the
+Bifrost palette, typography and spacing.
 
 The docs site pins Bifrost as a submodule, independently of the pin in
 `www`. Nothing keeps the two pins level, so token changes reach the docs
@@ -16,14 +16,9 @@ site only when someone bumps its pin — and only the four files under
 
 ## Previewing your changes
 
-Bifrost is developed through the `www` repo — the theme has no site of
-its own. Be aware that Zola has no incremental path for theme edits: a
-one-line SCSS change under `themes/` re-renders all 10,689 pages, which
-is about three minutes.
-
-Use `mise run dev` (English only, ~19s) or `mise run css` (SCSS only,
-~0.5s) instead of `mise run serve`. See
-[Fast Theme Loop](@/contributing/dev/fast-theme-loop.md).
+For the active reading site, follow the [Meridian guide](@/components/meridian.md).
+To check a Bifrost change in context, use a separate checkout of a
+site revision that selects Bifrost and the content pinned by that revision.
 
 ## Overview
 

@@ -21,8 +21,8 @@ this section drills into specific corners.
 - **[Sites](@/architecture/sites/_index.md)** — the three production
   Cloudflare Pages projects (www, api, assets) plus this docs site,
   with per-site config, build commands, and feature notes.
-- **[Meridian site theme](@/components/meridian.md)** — how the local
-  preview links the reader, language menu, A–Z index and search.
+- **[Meridian site theme](@/components/meridian.md)** — how the site
+  links the reader, language menu, A–Z index and search.
 - **[Research Core](@/architecture/research-core.md)** — the `core`
   repository: how the framework's claims, evidence, and source
   interpretation are recorded and versioned, the five orthogonal claim

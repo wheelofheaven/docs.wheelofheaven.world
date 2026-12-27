@@ -13,7 +13,7 @@ Cloudflare-side view: projects, domains, headers.
 
 | Site | Project name | Custom domain | Build command |
 |------|--------------|---------------|---------------|
-| www | wheelofheaven | www.wheelofheaven.world | See below |
+| www | www-wheelofheaven-world | www.wheelofheaven.world | See below |
 | api | api-wheelofheaven | api.wheelofheaven.world | See below |
 | assets | assets-wheelofheaven | assets.wheelofheaven.world | N/A (static) |
 | docs | docs-wheelofheaven-world | docs.wheelofheaven.world | See below |
@@ -22,69 +22,37 @@ Cloudflare-side view: projects, domains, headers.
 
 ### www.wheelofheaven.world
 
-Since Cloudflare doesn't ship Zola pre-installed, we download it at
-build time. We also need to rebuild the Bifrost JS bundle here —
-without it, CF Pages serves a stale `dist/core.bundle.js` from
-whatever was last committed to the bifrost submodule (see
-[Bundle gotcha](#bundle-rebuild-on-cf-pages) below).
-
-**Build command:**
+The site publishes `public/` from the website repository’s `main` branch.
+Zola selects [Meridian](@/components/meridian.md) in `config.toml`.
+Check the build in a clean checkout with the recorded submodule revisions.
 
 ```sh
-curl -sL https://github.com/getzola/zola/releases/download/v0.22.0/zola-v0.22.0-x86_64-unknown-linux-gnu.tar.gz -o zola.tar.gz && tar xzf zola.tar.gz && cd themes/bifrost && npm ci && npm run bundle && cd ../.. && ./zola build
+git submodule update --init --recursive
+mise run check-meridian
+mise run build-prod
+git status --short
 ```
 
-**Build output directory:** `public`
-
-**Environment variables:** none required (Zola reads `config.toml`).
+Inspect any changes to the generated files before pushing. A fresh checkout
+must also build with the pinned Zola executable alone. Check the **Cloudflare
+Pages** result on the website commit and confirm the custom domain serves
+the new HTML, stylesheets and scripts.
 
 #### Bundle rebuild on CF Pages
 
-There are two parallel deploy paths for `www`:
-
-| Path | Origin | Bundle step |
-|---|---|---|
-| GitHub Actions (`gh-pages` branch) | Repo, with submodules | Runs `npm run bundle` before `zola build` |
-| Cloudflare Pages (production fronting `www.wheelofheaven.world`) | Repo, with submodules | Historically: **no bundle step** |
-
-The "no bundle step" history caused a real production bug on
-2026-06-07: the audio play v2 word-highlight code shipped to
-`bifrost/static/js/listen-button.js`, GitHub Actions rebuilt the
-bundle and pushed it to `gh-pages` correctly — but Cloudflare Pages
-(which actually serves `www.wheelofheaven.world`) ran only
-`zola build`, served the previous `dist/core.bundle.js` from the
-bifrost submodule, and visitors got no word highlight. The fix:
-either commit the rebuilt `dist/core.bundle.js` to bifrost in every
-bundle-source change, **or** update the CF Pages build command above
-to include the bundle step. The build command shown above is the
-"fixed" form — once configured, CF Pages rebuilds on every push.
+Meridian tracks its browser bundles under `themes/meridian/static/js/dist/`.
+Run `mise run bundle` after JavaScript changes and commit any changed
+output with its sources. The templates fingerprint the bundle URLs.
+A build step in `themes/bifrost` only updates the previous theme.
 
 #### Source detail pages on CF Pages
 
-The `/sources/{id}/` detail pages are Zola stubs written by
-`scripts/build_sources.py` into `content/sources/_generated/` and
-`content/{lang}/sources/_generated/`. The build command above never runs
-that script, and the stubs were gitignored in data-content from
-2026-06-12, so production served **no** source detail page until
-2026-09-15 — every reference link on every page 404'd, while local builds
-(which keep stubs from earlier `mise run sources` runs) looked fine.
-
-Since 2026-09-15 the stubs are **tracked** in data-content (801 English
-plus nine localized sets; the build stays at ~11,200 files, under the
-Pages cap). Regenerate them with `mise run sources` whenever
-`data/sources.json` changes and commit them with the data files. The
-cleaner long-term fix is to make the Pages build run the prebuild tasks
-itself, e.g.
-
-```sh
-curl -sL https://github.com/getzola/zola/releases/download/v0.22.0/zola-v0.22.0-x86_64-unknown-linux-gnu.tar.gz -o zola.tar.gz && tar xzf zola.tar.gz && python3 scripts/build_sources.py && python3 scripts/build_translations_manifest.py && python3 scripts/build_relatedness_layout.py && python3 scripts/build_related.py && cd themes/bifrost && npm ci && npm run bundle && cd ../.. && ./zola
-```
-
-after which the stubs could be un-tracked again. Pages build state is not
-visible from a developer machine (no CF credentials; the GitHub
-deployments API only lists the vestigial GitHub Pages deploys), so a push
-that shows nothing after ~12 minutes is best retriggered with an empty
-commit.
+`scripts/build_sources.py` writes the source records and Markdown stubs
+in `content/sources/_generated/` and the corresponding language folders.
+Run `mise run sources` when the bibliography changes. Publish the stubs
+in `data-content`, update the website’s content pointer, and regenerate
+the route and directory data with `mise run translations`. Check that the
+public source URLs and the links back to citing pages resolve.
 
 ### api.wheelofheaven.world
 
@@ -98,13 +66,10 @@ The prebuild step extracts wiki / timeline / articles / news / tradition hubs fr
 
 ### docs.wheelofheaven.world
 
-Same pattern, pinned to a more recent Zola:
-
-```sh
-curl -sL https://github.com/getzola/zola/releases/download/v0.23.6/zola-v0.23.6-x86_64-unknown-linux-gnu.tar.gz -o zola.tar.gz && tar xzf zola.tar.gz && ./zola build
-```
-
-**Build output directory:** `public`
+The docs repository builds its own theme and publishes `public/`.
+Use Python 3.11 or newer for `scripts/extract-git-dates.py` and the Zola
+version in `mise.toml`. Check the generated Meridian guide at
+[/components/meridian/](@/components/meridian.md).
 
 ### assets.wheelofheaven.world
 
