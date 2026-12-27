@@ -269,6 +269,24 @@ field except `editorial_history`.
 Pages without `review_status` (non-WoH books, and translated locales until
 they are updated) render as before.
 
+## Link to the wiki article on the work
+
+A library book can point to the wiki article on the whole work. The site's
+optional `data/library-articles.json` maps a book slug to the article:
+
+```json
+{
+  "enuma-elish-woh": { "path": "wiki/enuma-elish", "title": "Enūma eliš" }
+}
+```
+
+`library-book.html` then shows *About this work: Enūma eliš* under the
+subtitle (`.library-book__work-article`). The link opens the translated
+article where one exists and the English one otherwise. The label comes from
+`data/reader-labels.json` (`About this work`). Several books may share one
+article, as the four Kumarbi songs do. Without the file, or without an entry
+for the book, nothing is shown.
+
 ## Reference verse numbering
 
 On a `*-woh` book, the reference line comes from the same chapter and verse
