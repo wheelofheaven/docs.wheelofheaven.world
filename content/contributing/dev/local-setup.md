@@ -11,16 +11,20 @@ content-validation work.
 ## Prerequisites
 
 - **Git** — version control
-- **[mise](https://mise.jdx.dev/)** — task runner (recommended); installs Zola
-- **Python 3.11+** — scripts and content validation
-- **Node.js** — optional, for advanced tooling (bifrost dev)
+- **[mise](https://mise.jdx.dev/)** installs the versions in `mise.toml` and runs the project tasks.
+- The website uses Zola 0.23.6, Python 3.12, uv and Node.js 22. Node bundles the Meridian scripts.
 
 ## Quick start
 
 ### 1. Clone with submodules
 
+The commands below use public HTTPS URLs, including for submodules that default to SSH. The `-c` options apply only to the new clone. If you already use GitHub SSH keys, you can omit those options.
+
 ```sh
-git clone --recursive git@github.com:wheelofheaven/www.wheelofheaven.world.git
+git clone --recursive \
+  -c submodule.content.url=https://github.com/wheelofheaven/data-content.git \
+  -c submodule.data/library.url=https://github.com/wheelofheaven/data-library.git \
+  https://github.com/wheelofheaven/www.wheelofheaven.world.git
 cd www.wheelofheaven.world
 ```
 
@@ -46,14 +50,10 @@ Add to your shell:
 echo 'eval "$(mise activate zsh)"' >> ~/.zshrc
 ```
 
-### 3. Install Zola
+### 3. Install the project tools
 
 ```sh
-# via mise (respects mise.toml's pinned version)
 mise install
-
-# or via Homebrew (uses whatever version brew has)
-brew install zola
 ```
 
 ### 4. Start dev server
@@ -62,7 +62,7 @@ brew install zola
 mise run serve
 ```
 
-Site available at <http://127.0.0.1:1199>.
+Open the URL printed by `mise run serve`. It picks the first free port starting at 1111.
 
 For a full review of [Meridian](@/components/meridian.md), run
 `mise run meridian` and then `mise run preview-meridian`. This serves all
@@ -72,70 +72,51 @@ ten editions on port 18348 with the website’s headers and redirect rules.
 
 ### www.wheelofheaven.world
 
+The quick start above checks out the website with Meridian in `themes/meridian/`. This theme ships in the website repository.
+
+### api.wheelofheaven.world
+
 ```sh
-git clone --recursive git@github.com:wheelofheaven/www.wheelofheaven.world.git
-cd www.wheelofheaven.world
+git clone --recursive \
+  -c submodule.data/content.url=https://github.com/wheelofheaven/data-content.git \
+  -c submodule.data/library.url=https://github.com/wheelofheaven/data-library.git \
+  -c submodule.data/bibliography.url=https://github.com/wheelofheaven/data-bibliography.git \
+  https://github.com/wheelofheaven/api.wheelofheaven.world.git
+cd api.wheelofheaven.world
+mise install
 mise run serve
 ```
 
-### api.wheelofheaven.io (deployed at api.wheelofheaven.world)
+### bifrost (shared theme)
 
 ```sh
-git clone --recursive git@github.com:wheelofheaven/api.wheelofheaven.io.git
-cd api.wheelofheaven.io
-mise run serve
-```
-
-### bifrost (theme development)
-
-```sh
-git clone git@github.com:wheelofheaven/bifrost.git
+git clone https://github.com/wheelofheaven/bifrost.git
 cd bifrost
-# theme is tested via the www repo
+# shared tokens and the original theme
 ```
 
 ### data-content (content editing)
 
 ```sh
-git clone git@github.com:wheelofheaven/data-content.git
+git clone https://github.com/wheelofheaven/data-content.git
 cd data-content
 python scripts/validate.py    # check content
 ```
 
 ## mise tasks
 
-All repos use mise for consistent task running.
-
-```toml
-# mise.toml (www example)
-[tools]
-zola = "0.22.0"
-
-[tasks.serve]
-run = "zola serve --port 1199"
-
-[tasks.build]
-run = "zola build"
-
-[tasks.check]
-run = "zola check"
-
-[tasks.clean]
-run = "rm -rf public || true"
-```
-
-### Common commands
+Run `mise tasks` from the repository you are working in. The website provides the following commands.
 
 ```sh
 mise run serve    # dev server (full site — all 10 locales)
-mise run build    # production build
+mise run build-prod  # production build
 mise run check    # validate site
 mise run clean    # remove build output
 
 # www only — fast loops for theme work, see Fast Theme Loop
-mise run dev      # dev server, English only        (~19s per rebuild)
-mise run dev-lean # ditto, minus generated /sources/ (~10s)
-mise run css      # SCSS-only loop, no Zola          (~0.5s)
+mise run dev      # English-only preview
+mise run dev-lean # skip the generated source pages too
+mise run css      # update styles with the HTML held fixed
 ```
 
 ## Submodule workflow
@@ -209,8 +190,10 @@ wheelofheaven/
 ├── www.wheelofheaven.world/
 │   ├── content/          # ← data-content
 │   ├── data/library/     # ← data-library
+│   ├── themes/meridian/  # active website theme
 │   └── themes/bifrost/   # ← bifrost
-├── api.wheelofheaven.io/
+├── api.wheelofheaven.world/
+│   ├── data/bibliography/ # ← data-bibliography
 │   ├── data/content/     # ← data-content
 │   └── data/library/     # ← data-library
 ├── bifrost/              # standalone for dev
@@ -224,7 +207,7 @@ wheelofheaven/
 
 ### "Template not found"
 
-Ensure the `bifrost` submodule is initialized:
+Check that `themes/meridian/templates/` exists in the website checkout. If the missing template belongs to the shared Bifrost theme, initialize its submodule.
 
 ```sh
 git submodule update --init themes/bifrost
@@ -253,7 +236,7 @@ Or check that your `PATH` includes Zola.
 Check Zola version:
 
 ```sh
-zola --version   # should be 0.22.0+
+zola --version   # the website pins 0.23.6
 ```
 
 Run diagnostics:
