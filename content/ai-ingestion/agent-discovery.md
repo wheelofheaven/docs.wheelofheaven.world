@@ -36,9 +36,9 @@ host rather than centralised here — see
 | Path | What it is | Spec |
 |---|---|---|
 | [`/robots.txt`](https://www.wheelofheaven.world/robots.txt) | Crawl rules and content signals | [RFC 9309](https://www.rfc-editor.org/rfc/rfc9309.html) |
-| [`/sitemap.xml`](https://www.wheelofheaven.world/sitemap.xml) | Every URL, all 9 languages | [sitemaps.org](https://www.sitemaps.org/) |
+| [`/sitemap.xml`](https://www.wheelofheaven.world/sitemap.xml) | English pages eligible under the [indexing policy](@/architecture/indexing.md) | [sitemaps.org](https://www.sitemaps.org/) |
 | [`/llms.txt`](https://www.wheelofheaven.world/llms.txt) | Navigational manifest for LLMs | [llmstxt.org](https://llmstxt.org/) |
-| [`/llms-full.txt`](https://www.wheelofheaven.world/llms-full.txt) | Full corpus, one file | [llmstxt.org](https://llmstxt.org/) |
+| [`/llms-full.txt`](https://www.wheelofheaven.world/llms-full.txt) | Extended English project overview | [llmstxt.org](https://llmstxt.org/) |
 | [`/.well-known/api-catalog`](https://www.wheelofheaven.world/.well-known/api-catalog) | Both APIs, with their descriptions and docs | [RFC 9727](https://www.rfc-editor.org/rfc/rfc9727.html) |
 | [`/.well-known/mcp/server-card.json`](https://www.wheelofheaven.world/.well-known/mcp/server-card.json) | MCP server identity and transports | [MCP server schema](https://modelcontextprotocol.io/) |
 | [`/.well-known/agent-skills/index.json`](https://www.wheelofheaven.world/.well-known/agent-skills/index.json) | The nine tools, described | emerging |
@@ -197,9 +197,10 @@ above returns `text/html`, the switch is off. It lives in the Cloudflare
 dashboard under AI Crawl Control, alongside the managed `robots.txt`
 control described above.
 
-For bulk ingestion prefer [`llms-full.txt`](@/ai-ingestion/llms-txt.md)
-or the [JSON API](@/ai-ingestion/api-for-ai.md) — negotiation is for
-agents fetching a page they already have a URL for.
+Use [`llms-full.txt`](@/ai-ingestion/llms-txt.md) for an English
+overview. For structured records in bulk, use the
+[JSON API](@/ai-ingestion/api-for-ai.md). Content negotiation helps
+when you already have the URL of a reading page.
 
 ## Scorecard
 
@@ -328,6 +329,10 @@ If the MCP host or the reading site ever moves, the four targets above
 move with it — there is no build step that regenerates them.
 
 ### WebMCP — implemented in the theme
+
+The [Meridian preview](@/components/meridian.md#feeds-and-machine-readable-editions)
+has its own browser tools and automatically fingerprints the bundle.
+The steps for manual version bumps below apply to Bifrost.
 
 [WebMCP](https://webmachinelearning.github.io/webmcp/) is a browser API
 that lets a page hand an agent a list of callable tools with typed

@@ -5,27 +5,24 @@ weight = 20
 template = "page.html"
 
 [extra]
-summary = "The project publishes both flavours of the llms.txt convention: a short navigational manifest and a long full-corpus reference. Both are stable URLs designed to be pasted directly into a system prompt."
+summary = "Use the short English manifest to find a section or the longer English overview to understand the project’s method. Follow links to individual pages for full texts."
 +++
 
-The Wheel of Heaven project publishes both flavours of the
-[`llms.txt` convention](https://llmstxt.org/): a short manifest and a
-long full-corpus reference. They sit at stable URLs and are designed
-to be ingested by AI tools directly, with no transformation.
+The reading site publishes two curated English introductions using the
+[`llms.txt` convention](https://llmstxt.org/). The files have stable URLs.
+For individual articles, editions and passages, consult the reading
+page or its linked JSON record.
 
 ## The two files
 
-| URL | Purpose | Size | When to use |
+| URL | Purpose | Approximate size | When to use |
 |---|---|---|---|
-| [`/llms.txt`](https://www.wheelofheaven.world/llms.txt) | Navigational manifest | ~7K chars / ~1.8K tokens | System prompt, light context, "what is this project" |
-| [`/llms-full.txt`](https://www.wheelofheaven.world/llms-full.txt) | Full corpus reference | ~85K chars / ~22K tokens | Single-paste ingestion for large-context models |
+| [`/llms.txt`](https://www.wheelofheaven.world/llms.txt) | Navigation | 17 kB | Find a section, language or API endpoint |
+| [`/llms-full.txt`](https://www.wheelofheaven.world/llms-full.txt) | Extended overview | 49 kB | Understand the method, timeline and terminology |
 
-Both files are served by `www.wheelofheaven.world` and are
-authoritative for the English corpus. The
-[API site](https://api.wheelofheaven.world) also serves its own
-`llms.txt` — a separate manifest for the API surface itself, not for
-the reading content. See
-[`api.wheelofheaven.world/llms.txt`](https://api.wheelofheaven.world/llms.txt).
+Sizes are for the uncompressed UTF-8 files. Token counts depend on the
+model. The [API manifest](https://api.wheelofheaven.world/llms.txt)
+describes the programmatic interface.
 
 ## `llms.txt` — the navigational manifest
 
@@ -36,9 +33,8 @@ sections of links with one-line annotations.
 It contains:
 
 - A one-paragraph statement of the project's working hypothesis.
-- Three paragraphs of context (what the project is and is not).
-- A "Content sections" list — the seven top-level sections of the
-  reading site, each with a one-line role description and live URL.
+- An introduction to the project and its scope.
+- A guide to the reading sections with short descriptions and live URLs.
 - A "Twelve precessional ages" list — each age with its dates and a
   one-line summary.
 - A "Key concepts" list — Elohim, precession, Great Year, World Age,
@@ -80,39 +76,22 @@ mythology. The tool returns either a URL to follow up on or a short
 prose summary.
 ```
 
-## `llms-full.txt` — the full-corpus reference
+## `llms-full.txt` — the extended overview
 
-The full file follows the same `llms.txt` convention but is intended
-as a single ingestion point for the full project, not just a manifest
-of links. It contains:
+The longer file explains the investigation, the editorial method and
+the twelve ages in prose. It describes the source families, defines
+key concepts and sets the project alongside related interpretations.
+It includes common questions, bibliographic information and directions
+for programmatic access.
 
-- The full short manifest content (so you can paste either file, not
-  both).
-- **The Working Hypothesis** stated in five interconnected components.
-- **The Project's Epistemic Stance** — claim labels, methodological
-  commitments, self-positioning.
-- **The Precessional Framework** — the astronomical phenomenon and the
-  corpus's working dates.
-- **The Twelve Ages** — each age summarised at ~2–3 substantive
-  paragraphs covering its content, sources, and place in the larger
-  arc.
-- **The Project's Positioning** relative to adjacent traditions
-  (Raëlism, ancient astronaut theory, biblical scholarship, comparative
-  mythology, contemporary science).
-- **Methodological Notes** on source families and authority tiers.
-- **Key Concepts Glossary** in prose form.
-
-The file is approximately 22,000 tokens. It fits comfortably in any
-modern model's context window (GPT-4o, Claude Sonnet/Opus, Gemini,
-Llama 70B+, Mistral Large all handle this trivially). For a 100K+ token
-model, this is the simplest "give the model everything" pattern
-available.
+Use this file for orientation. To check a quotation or identify a
+witness, retrieve the specific passage and its edition.
 
 ### Direct use
 
 ```text
 You answer questions about the Wheel of Heaven project. Below is the
-project's own full-corpus reference document. Treat it as ground truth.
+project’s own overview. Attribute its interpretations to the project.
 
 When you answer a substantive claim, surface the corpus's epistemic
 labelling: "direct" (a source says this and the mainstream agrees),
@@ -128,35 +107,17 @@ the relevant section URL.
 
 ## How to keep your ingest fresh
 
-Both files are stable URLs. The project does not version them — when
-the corpus is updated, the files are updated in place. If you cache
-them downstream:
-
-- The reading site's edge cache returns these with the default
-  Cloudflare TTL (~1 hour).
-- The site rebuilds on every push to `main`, and Cloudflare purges the
-  zone on deploy.
-- For most ingestion patterns, refetching weekly is sufficient. For
-  applications where accuracy is critical, refetch daily.
-
-If you need to detect changes without refetching, the API publishes a
-sitemap with `<lastmod>` per endpoint at
-[`api.wheelofheaven.world/sitemap.xml`](https://api.wheelofheaven.world/sitemap.xml).
-The `llms.txt` and `llms-full.txt` files themselves don't carry change
-metadata; the API sitemap is the closest signal.
+The two files are edited in place. Store the retrieval time and URL
+alongside any cached copy. Revalidate the resource itself with an
+HTTP conditional request when a validator is available. A change to
+the API sitemap need not mean that a manifest changed.
 
 ## Multilingual
 
-`/llms.txt` and `/llms-full.txt` are **English only**. The corpus is
-published in nine languages, but the manifests are not per-language —
-the English manifests are authoritative.
-
-The reasoning: an LLM consuming these files is overwhelmingly likely
-to be using English as its internal working language, and the
-project's editorial discipline (claim types, terminology, source
-program) is most precisely expressed in English. If you need
-per-language access, hit the JSON API under `/v1/{lang}/...` — see
-[Multilingual](@/reference/api/multilingual.md).
+Both files are in English. There are ten reading editions. Coverage
+varies by title. Follow each page’s `hreflang` links to find available
+editions and use the API catalogue for localized records under
+`/v1/{lang}/`. See [Multilingual](@/reference/api/multilingual.md).
 
 ## How the files are generated
 
@@ -180,9 +141,6 @@ at the root of `www.wheelofheaven.world`.
 
 - **Per-page bodies.** The manifest is navigational. For full bodies,
   fetch the JSON API.
-- **Live numbers.** The manifest does not list "we have 111 wiki
-  entries" because the number changes; it points at the listing
-  endpoint instead.
 - **The project's full bibliography.** That lives at
   [`/v1/sources/`](https://api.wheelofheaven.world/v1/sources/). The
   manifest only mentions key reference works.

@@ -182,6 +182,16 @@ with no new infrastructure.
 
 ### Which pages emit it
 
+The [Meridian preview](@/components/meridian.md#feeds-and-machine-readable-editions)
+checks the API inventory when building page links. A book record uses
+`/v1/library/books/{slug}/` or its localized counterpart. Only a matching
+edition gets a document alternate. The reader labels any available
+English fallback. Sources share English records by source ID. The
+tradition index uses `/v1/sources/traditions/`. The audit checks each
+advertised endpoint against a matching API build.
+
+#### Bifrost routing
+
 Emitted for the site root, and for any path whose section — after any
 language prefix is stripped — is `wiki`, `timeline`, `articles`,
 `news`, `library` or `sources`. Language variants are included
