@@ -44,7 +44,21 @@ so the plain link back lands on the first use.
 Article reference lists show a `↩` link (`.article__source-backlink`) after
 every reference the text cites; wiki and timeline lists lead with `[n]`.
 Footnotes behave the same way.
-Screen readers hear the marker as "Footnote" and its letter, in the page's language (`footnoteLabel` in `config.toml`).
+Screen readers hear the marker as "Footnote" and its letter or number, in the page's language (`footnoteLabel` in `config.toml`).
+
+## Footnotes: letters, numbers and the folded list
+
+A footnote marker (the `footnote` component, whose `id` is an index into the page's `footnotes`) shows a letter, `[c]`, which keeps footnotes apart from the numbered citations.
+A page with more than 26 footnotes shows numbers throughout, `[3]`, in the markers (`templates/shortcodes/footnote.html`) and in the list (`templates/timeline-page.html`): the letters would run out, and a page should not change its system halfway.
+`numbered_notes = true` in the page's `[extra]` asks for numbers whatever the count, so that a series reads alike when one of its chapters has fewer notes.
+The Timeline chapters set it.
+
+On a numbered page the list opens folded.
+Its heading is the switch (`.wiki__footnotes-summary` inside `details.wiki__footnotes-fold`), with the number of notes beside it (`.wiki__footnotes-count`), so that the references and the way to the next chapter stay near the end of the text.
+Each note still shows beside its marker.
+A link to a note (`#fn-<n>`) opens the list first, and the list opens for printing; the script for both is at the foot of `timeline-page.html`.
+The heading keeps `id="notes"`, so the table of contents still leads to it.
+Pages with up to 26 footnotes and no flag are unchanged: letters, and an open list.
 
 ## Output
 
