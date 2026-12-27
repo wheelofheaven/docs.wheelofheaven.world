@@ -39,9 +39,9 @@ references = [
 +++
 
 **Elohim** (Hebrew: אֱלֹהִים) is a Hebrew word traditionally translated as
-"God" but grammatically plural, meaning "those who came from the sky."
-In the Wheel of Heaven hypothesis, the Elohim are an advanced human
-civilization that designed life on Earth.
+"God" but plural in form. It occurs more than two thousand times in the
+Hebrew Bible, usually with a singular verb when it refers to the God of
+Israel.
 
 ## Etymology
 
@@ -49,14 +49,14 @@ The word combines a root meaning "to ascend" or "to come from above"
 with a plural ending. The singular form *Eloah* appears in older biblical
 texts...
 
-## In Wheel of Heaven canon
-
-The canon reads Elohim not as "gods" but as a council of advanced
-designers...
-
-## In comparative tradition
+## Interpretation
 
 Mesopotamian texts describe similar collective creator-figures...
+
+## In Wheel of Heaven
+
+Wheel of Heaven reads the Elohim as a civilization of advanced
+designers...
 
 ## See also
 
@@ -99,20 +99,47 @@ source page for the current language: `/sources/{id}/` for English and
 `/{lang}/sources/{id}/` for translated shells. Those pages also show the
 reverse `Cited by` list.
 
+## An encyclopedia article first
+
+An entry reads like a good encyclopedia article on its subject, with a light Wheel of Heaven touch.
+
+- The opening and the body are neutral and about the subject.
+  A reader who has never heard of Wheel of Heaven finds nothing strange in them.
+- Headings are conventional: Name, Contents, Date, Textual history, Interpretation, Reception.
+- The Wheel of Heaven reading has one short section near the end, usually 100 to 200 words, titled "In Wheel of Heaven".
+  Elsewhere a brief touch is allowed where it helps, such as noting the word *Elohim* behind "God".
+- The page does not talk about itself: no "the project", "this entry", "our translation", editorial method or internal open questions.
+  Translation credits and access notes stand in the references.
+
+This standard was adopted in December 2026.
+It applies to new entries and full rewrites; older entries are measured against it when they are next rewritten.
+
 ## Structure
 
-An entry follows a consistent five-part structure. Not every entry will
-use every section — drop what doesn't apply.
+Not every entry uses every section. Drop what doesn't apply.
 
-1. **Opening definition** — one or two sentences, used by AI extraction
-   and by the description snippet. Must stand alone.
-2. **Etymology / origin** — where the word or concept comes from.
-3. **Main explanation** — the body. Subdivide with `##` headings as needed.
-4. **In the Wheel of Heaven investigation** — the proposed interpretation, evidence and alternatives.
-5. **In comparative tradition** *(if applicable)* — how Mesopotamian /
-   Egyptian / Vedic / scholarly traditions read this. Preserve
-   irreducible differences; don't flatten.
-6. **See also** + **References** — implicit, from frontmatter.
+1. **Opening**: two to four paragraphs that can be read alone.
+   The first says what the subject is, where and when it comes from, and why it matters.
+2. **Name and terms**: original script, transliteration, literal meaning, other names.
+3. **The primary evidence**: quote the text, then say what the words do. This is the longest part.
+4. **Witnesses and dating**: which manuscripts or tablets survive, how old they are, what is lost.
+5. **Setting and parallels**: with the differences stated as fully as the likenesses.
+6. **Reception**: how later traditions used the subject, each in its own voice.
+7. **Interpretation**: the scholarly debate, each position at full strength, and what remains uncertain.
+8. **In Wheel of Heaven**: what the Raëlian books say, with chapter and paragraph, and how that differs from the ancient text.
+9. **See also** and **References**: from the frontmatter.
+
+Length follows the evidence.
+A major text, figure or cycle normally needs 3,000 to 4,500 words. Padding is a fault.
+
+### Evidence
+
+- Quote the Wheel of Heaven translation first, then a public-domain translation, always named in the references.
+- Check quotations by script against the library text. Brackets and question marks in a translation stay in the quotation.
+- Every factual paragraph has a citation or a passage link.
+- Record access honestly. A work nobody opened is marked as cited through another, or as further reading.
+- Before writing that the Raëlian books are silent, search all three books for the subject and its themes, and read the neighbouring paragraphs.
+- A fresh reviewer checks the facts before the entry is shown.
 
 ### Opening definition: stand-alone test
 
@@ -123,7 +150,7 @@ without the page title. If it doesn't make sense, rewrite it.
 Good:
 
 > **Elohim** (Hebrew: אֱלֹהִים) is a Hebrew word traditionally translated
-> as "God" but grammatically plural…
+> as "God" but plural in form…
 
 Bad:
 
@@ -242,7 +269,9 @@ git push
 
 - [ ] Title under 60 characters
 - [ ] Description 150–160 characters
-- [ ] Opening paragraph stands alone (passes the "no title" test)
+- [ ] Opening paragraph stands alone (passes the "no title" test) and is neutral
+- [ ] One short "In Wheel of Heaven" section; no self-reference elsewhere
+- [ ] Quotations checked by script against the library
 - [ ] `claim_type` set in frontmatter
 - [ ] `editorial_pass` set to current pass if writing fresh under
       current framing
