@@ -96,13 +96,35 @@ text sizes on short screens. Keep its first tab stop on the first link.
 
 - **Header.** Library and Writing are direct links. Writing combines
   articles and dispatches at `/articles/`. Newsroom at `/news/` lists
-  dispatches alone. Explore and About use native `details` disclosures.
-  At 74rem and below, the menu button opens the same navigation and focuses
-  its first link. Escape closes an open disclosure first, then the menu,
-  returning focus to each control in turn. Resizing the window or
-  enlarging text can switch layouts. The menu closes when the toggle
-  appears or disappears. Keep the observer on the toggle so text zoom
-  works even when the viewport width stays the same.
+  dispatches alone. The first link in Explore leads to the A–Z index.
+  Explore, About and the language selector use native `details` disclosures.
+  A short mouse hover on desktop previews a panel without moving focus.
+  Move away or press Escape to dismiss the preview. Click, tap or press
+  Enter to toggle a panel. When a reader opens one with the keyboard,
+  moving the mouse across another control leaves it open.
+- **Layout and motion.** From 87.5rem the section links and tools flank
+  the wordmark. On smaller screens the wheel sits at the leading edge.
+  The mark turns as the lettering folds away on scroll. Returning to
+  the top restores the name. The home link keeps its accessible name
+  and size throughout. With reduced motion, the full name stays in
+  place wherever it fits. The capsule and icon backgrounds expand on
+  hover while the labels and hit areas stay fixed.
+- **Bifrost outlines.** Each header button reveals a slice of the same
+  band across the viewport. Its colors stay aligned through the gaps,
+  even when the reading direction is reversed. The band repeats at the
+  scale of the footer lights on wide screens. The current section, open
+  menus, hover and keyboard focus bring the full outline into view.
+  The current section keeps a bold label when another outline lights up.
+  Keyboard focus retains a separate solid ring. Forced colors use system
+  borders and underline the current section.
+- **Compact menu.** At 74rem and below, the menu button opens the same
+  navigation and focuses its first link. Escape closes an open disclosure
+  first, then the menu, returning focus to each control in turn. Resizing
+  the window or enlarging text can switch layouts. The menu closes when
+  the toggle appears or disappears. A resize observer tracks the toggle
+  and the notices above the header. The menu, language list and reading
+  tools share the space below the visible part of those notices. Test the
+  last control in each panel with the translation notice still visible.
 - **Home page.** Open **Wheel of Heaven in brief** for the illustrated
   introduction. The original nine section addresses still work. The
   opening, reading paths and writing list have their own targets. The
@@ -324,6 +346,20 @@ right in Hebrew. It uses a transform as the reader scrolls and measures
 the available reading distance again when the page changes size.
 
 ### Motion and fallbacks
+
+Use `var(--accent)` for a horizontal Bifrost rule or a border and
+`var(--accent-vertical)` for a chapter marker. A short underline shows
+the entire spectrum. The header samples a wider band with a fixed
+background. For both, `static/images/meridian/bifrost.svg` in the
+Meridian theme carries the footer’s seven pastels. A full pass takes
+50 seconds, with a faint reflection moving in the other direction.
+Colors move within the stroke. The reading progress bar still changes
+length only as the reader scrolls.
+
+Keep the SVG stops in the same order as `--bifrost-stops` in
+`sass/meridian/_system.scss`. The page uses static gradients for print,
+reduced motion and system colors. The service worker saves the SVG on
+installation so a reader can change motion preferences offline.
 
 Keep the home page’s still image and the footer’s prismatic band in the
 HTML and CSS. `static/js/meridian-sky.js` waits for the initial page to
