@@ -5,7 +5,7 @@ weight = 10
 template = "page.html"
 
 [extra]
-summary = "Three paths from zero to grounded answers — paste a manifest, paste the full corpus, or call the curated context API. Pick by context-window budget."
+summary = "Three paths from zero to grounded answers — paste a manifest, paste the English overview, or call the curated context API. Pick by context-window budget."
 +++
 
 The fastest path to an LLM that answers accurately about the Wheel of
@@ -18,12 +18,12 @@ context window (under 16K tokens).
 
 Paste the contents of
 [`https://www.wheelofheaven.world/llms.txt`](https://www.wheelofheaven.world/llms.txt)
-into the system prompt. It is ~7K characters, ~1,800 tokens. It
+into the system prompt. It is about 17 kB before compression. It
 contains:
 
 - The working hypothesis in one paragraph.
 - A list of what the project is and is not.
-- The seven content sections with one-line descriptions and live URLs.
+- The content sections with one-line descriptions and live URLs.
 - The twelve precessional ages with their dates and one-line summaries.
 - Key concepts with links to wiki entries.
 - Routing rules ("for definitional questions, use the Wiki").
@@ -34,7 +34,7 @@ Prepend a short instruction:
 
 ```text
 You are answering questions about the Wheel of Heaven project using
-the manifest below as ground truth. When the manifest does not cover
+the manifest below as background. When the manifest does not cover
 a question, say so and recommend the relevant URL. Never invent dates,
 quotes, or page contents. Cite URLs verbatim when you reference them.
 
@@ -48,28 +48,17 @@ chronology, and key terms. It will **not** let the model answer
 detail-level questions about specific wiki entries or library texts —
 for that, go to path B or C.
 
-## Path B — full-corpus paste, large context
+## Path B — extended English overview
 
-For a model with a 100K+ token context window where you want answers
-without retrieval.
-
-Paste the contents of
-[`https://www.wheelofheaven.world/llms-full.txt`](https://www.wheelofheaven.world/llms-full.txt).
-It is ~85K characters, ~22K tokens. It contains everything `llms.txt`
-contains plus:
-
-- The hypothesis stated in full (five interconnected components).
-- The project's epistemic stance and editorial method.
-- The precessional framework explained.
-- Each of the twelve ages summarised at ~2–3 paragraphs.
-- The project's positioning relative to adjacent traditions.
-
-This is the corpus's **most ingestion-ready single artefact**. It is
-designed as a one-file context block.
+Use [`llms-full.txt`](https://www.wheelofheaven.world/llms-full.txt)
+for a longer introduction to the project’s method and history.
+The file is about 49 kB before compression. It explains the hypothesis,
+summarises each of the twelve ages and compares the investigation with
+related traditions. For a quotation, consult the cited page or edition.
 
 ```text
 You are answering questions about the Wheel of Heaven project using
-the full corpus reference below as ground truth. Where you cite a
+the project overview below as background. Where you cite a
 specific claim, label it "direct" / "framework" / "inferred" /
 "speculative" per the corpus's own epistemic discipline. Never invent
 quotes.
@@ -147,15 +136,15 @@ non-trivial production deployment.
 
 ## Choosing between A, B, and C
 
-| Path | Tokens at boot | Per-query retrieval | Use when |
+| Path | Initial context | Per-query retrieval | Use when |
 |---|---|---|---|
-| A (`llms.txt`) | ~1,800 | None | Tight context window, quick prototype, conversational assistant |
-| B (`llms-full.txt`) | ~22,000 | None | Large context model, no infrastructure available, single-paste workflow |
-| C (curated API) | ~5,000 | Yes | Agent, RAG, scaled deployment, multilingual, fine-grained answers |
+| A (`llms.txt`) | ~17 kB | None | Tight context window, quick prototype, conversational assistant |
+| B (`llms-full.txt`) | ~49 kB | None | Large context model, no infrastructure available, single-paste workflow |
+| C (curated API) | Selected API records | Yes | Agent, RAG, scaled deployment, multilingual, fine-grained answers |
 
-If you don't know which to pick: **start with A**, upgrade to B when
-the model starts inventing details, upgrade to C when B doesn't fit
-or when you need per-query freshness.
+Start with A to find a page, use B for a broader introduction and
+choose C for current details from a specific record. Measure the
+prompt with the tokenizer of the model you are using.
 
 ## What to do next
 
