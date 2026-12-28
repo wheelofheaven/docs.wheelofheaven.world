@@ -262,7 +262,7 @@ and chapter files and matches them against `SOURCE_LICENSES`:
 | SBLGNT (New Testament Greek) | CC BY 4.0 | Greek kept, edition credited on the card, `original_license` filled |
 | Perseus and Open Greek and Latin editions (Theogony; Tobit and Wisdom if published) | CC BY-SA 4.0 | Same, with the share-alike term stated |
 | Coptic Scriptorium (Gospel of Thomas) | CC BY 4.0 | Coptic kept, Dilley's edition credited |
-| ETCSL (Sumerian poems, King List) | CC0 | No open licence exists, so `original`, `transliteration` and `cuneiform` are blank and the card points to ETCSL |
+| ETCSL (Sumerian poems, King List) | none | Not distributed. The five books are under revision (`versionLicense = "LicenseRef-Under-Revision"`), so the packager skips them |
 
 Older versions stay in each platform's history after a re-upload. Add any new
 source edition to the table before publishing a book from it, and set the page's
