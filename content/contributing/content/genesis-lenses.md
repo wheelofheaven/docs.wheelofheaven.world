@@ -197,14 +197,14 @@ These are founder rulings and they bind every lens chapter.
 
 ### What counts as canon
 
-The canon is **the dictated Messages only** (ADR 0018):
+The canon is **the dictated Messages only** (ADR 0018, 0019, 0024):
 
 | Standing | Source | Use |
 |---|---|---|
-| `canon` | Paragraphs dictated in *The Book Which Tells the Truth* (TBWTT) and in chapter 2 of *Extraterrestrials Took Me to Their Planet* (ETTMTTP) | May ground a `framework` claim or a decoding |
+| `canon` | Paragraphs dictated in *The Book Which Tells the Truth* (TBWTT), in chapter 2 of *Extraterrestrials Took Me to Their Planet* (ETTMTTP) and in its chapter 3, "The Keys"; the words of the Elohim reported in chapter 2 of *Let's Welcome the Extraterrestrials* (LWTE); the messages of March 14, 1978 and December 13, 1997, cited by date and page of the 2005 edition | May ground a `framework` claim or a decoding |
 | `narration` | The author's narration around the dictation | Not canon. Cite the dictated paragraph instead. Never in the map. |
 | `check` | Reserved for paragraphs whose dictation status is unconfirmed | Not canon until the founder rules |
-| `author-opinion` | *Let's Welcome the Extraterrestrials* (LWTE); ETTMTTP chapter 3, "The Keys", which is author-written and not dictated | Always cited with this label. **Never the sole basis of a `framework` claim, and never the basis of a decoding.** |
+| `author-opinion` | Raël's narration, answers and essays in LWTE | Always cited with this label. **Never the sole basis of a `framework` claim, and never the basis of a decoding.** |
 
 ### How to write the Meaning and the notes
 
@@ -274,7 +274,7 @@ with a fixed set of swaps applied, and the set is the **decoding glossary**,
 ### Selection rule
 
 A word is swapped **only where a dictated canon paragraph says what that
-Genesis term is**. LWTE and ETTMTTP chapter 3 ground nothing. Where the canon
+Genesis term is**. Raël's commentary in LWTE grounds nothing. Where the canon
 decodes only partly (a paraphrase, or a gloss not attached to the quoted
 verse), the entry is labelled `inferred` and flagged in its notes. Anything
 else stays literal, even if the Wheel of Heaven reading of it is well

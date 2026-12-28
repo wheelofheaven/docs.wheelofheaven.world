@@ -18,7 +18,7 @@ Zara Zinsfuss is a Raëlian and regards the evidence as persuasive.
 Raëlism is a major source and, in his assessment, the most prominent exponent of the account.
 That position is disclosed; it does not determine research conclusions or require agreement from contributors.
 
-The dictated Messages remain a defined textual corpus under ADRs 0018 and 0019.
+The dictated Messages remain a defined textual corpus under ADRs 0018, 0019 and 0024.
 “Canon” and the legacy `canonical_basis` source role identify that corpus and provenance, not authority over historical or physical findings.
 Source tiers organize material; they do not rank truth.
 
