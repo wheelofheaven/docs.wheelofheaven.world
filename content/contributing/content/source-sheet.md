@@ -26,7 +26,7 @@ date = 2026-12-06
 claim_type = "inferred"
 editorial_pass = "2026-05"
 passages = [
-    { ref = "ATRA-WOH-II:vii.5", note = "*Atrahasis*, Old Babylonian. Enlil resolves on the flood." },
+    { ref = "ATRA-WOH-II:vii.391", note = "*Atrahasis*, Old Babylonian. Enki objects to the flood." },
     { ref = "GEN-WOH-6:13", note = "Genesis. The Elohim give their reason to Noah." },
 ]
 differences = """

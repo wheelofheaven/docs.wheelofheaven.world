@@ -12,7 +12,7 @@ enough to cite, and resolves on the site and in the API.
 GEN-WOH-1:26        Genesis 1:26, Wheel of Heaven translation
 TBWTT-2:58          The Book Which Tells the Truth, chapter 2, paragraph 58
 ENUM-WOH-I:81       Enūma eliš, tablet I, line 81
-ATRA-WOH-II:vii.5   Atra-ḫasīs, tablet II, column vii, line 5
+ATRA-WOH-II:vii.391 Atra-ḫasīs, tablet II, column vii, line 391
 BHC-WOH-2:V1        Book of the Heavenly Cow, caption V1
 ```
 
@@ -23,7 +23,7 @@ An address is `{catalog code}-{locator}`.
 - The **catalog code** is the book's `code` in `data-library/catalog.json`.
 - The **locator** is the stored `refId` of the unit without its book
   prefix. Usually that is `chapter:n`. Tablet texts keep their own
-  numbering (`II:vii.5`).
+  numbering (`II:vii.391`).
 - A few books store a shorter prefix than their catalog code. All of
   isaiah-woh stores `ISA-6:1`, and 59 units of genesis-woh store `GEN-…`.
   The address always uses the catalog code: `ISA-WOH-6:1`.
