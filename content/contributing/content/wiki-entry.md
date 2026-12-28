@@ -113,6 +113,7 @@ An entry reads like a good encyclopedia article on its subject, with a light Whe
 
 This standard was adopted in December 2026.
 It applies to new entries and full rewrites; older entries are measured against it when they are next rewritten.
+An entry that meets it carries `editorial_pass = "2026-12"`.
 
 ## Structure
 

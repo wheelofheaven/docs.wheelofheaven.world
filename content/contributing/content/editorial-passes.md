@@ -32,6 +32,7 @@ reflect the *current* framing and which are pre-reframe holdovers.
 |---|---|
 | `2026-05` | First major pass under the *modern, working-hypothesis, human-civilization* framing. Drops "democratization" / "knowledge base" / "lore" register; tightens claim discipline; uses "Elohim were a small advanced human civilization" rather than "extraterrestrial." Also included a library-book editorial sub-pass that split 35 long paragraphs across TBWTT, ETTMTTP, and LWTE into 83 pieces — see [Paragraph Split Tooling](@/contributing/dev/paragraph-split-tooling.md). |
 | `2026-08` | Decontamination pass. Repaired the May 2026 generation incident's filler prose across the English wiki corpus — marker-guided de-slop with a preserve-citations rule, oversized descriptions split into `summary` / `tldr` / `keywords`, factual fixes reported first and applied in follow-up commits. Entries fundamentally rewritten in the campaign carry this stamp. See [Wiki Decontamination](@/contributing/content/decontamination.md). |
+| `2026-12` | Encyclopedia pass. Wiki entries rewritten as neutral encyclopedia articles with one short "In Wheel of Heaven" section, inline citations, quotations checked against the library and a fresh review, under the [wiki entry standard](@/contributing/content/wiki-entry.md) adopted in December 2026. |
 
 Future passes will be added here as they happen.
 
@@ -67,6 +68,7 @@ the current pass code as an explicit "checked, still good" stamp.
 Future tooling can filter:
 
 - Entries reflecting current framing: `editorial_pass == "2026-05"`
+- Wiki entries at the encyclopedia standard: `editorial_pass == "2026-12"`
 - Legacy entries needing review: field absent or earlier date
 - Entries from a specific campaign: `editorial_pass == "<code>"`
 
