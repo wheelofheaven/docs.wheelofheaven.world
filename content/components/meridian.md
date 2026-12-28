@@ -125,6 +125,11 @@ text sizes on short screens. Keep its first tab stop on the first link.
   and the notices above the header. The menu, language list and reading
   tools share the space below the visible part of those notices. Test the
   last control in each panel with the translation notice still visible.
+- **Phone insets.** The header row uses `--mast-row`. Use `--mast-height`
+  for anything that must clear the header. It includes the space for the
+  status bar. The browser supplies `--safe-top`, `--safe-side` and
+  `--safe-bottom` through the safe area insets. Check the menu and the
+  last item in each sheet with the phone upright and on its side.
 - **Home page.** Open **Wheel of Heaven in brief** for the illustrated
   introduction. The original nine section addresses still work. The
   opening, reading paths and writing list have their own targets. The
@@ -146,6 +151,42 @@ Edit `templates/partials/navbar.html` and `templates/partials/footer.html`
 together with `static/js/navbar.js`. Keep the menu breakpoint in sync with
 `sass/meridian/_mast.scss` and the footer layout with
 `sass/meridian/_endpaper.scss`.
+
+## Publishing and the paperback
+
+The [Publishing page](https://www.wheelofheaven.world/publishing/)
+introduces the English paperback and directs bookshops and reviewers to
+the project. Find it in the footer of every edition, the English home
+page, search and the A–Z index. The other editions mark the link **EN**.
+The Library continues to house the source texts.
+
+The [book page](https://www.wheelofheaven.world/publishing/wheel-of-heaven/)
+opens a sample spread. Use its arrows, swipe sideways or enlarge it,
+then press Escape to return. Readers without scripts can use direct links
+to the individual pages and the table of contents.
+
+Try [page 143](https://www.wheelofheaven.world/publishing/wheel-of-heaven/?page=143#companion)
+in **Find a page**. The chapter link opens the relevant section of the
+Timeline. Genesis 1:26 opens the selected verse in the Library. The
+numbered links follow the source notes, whose online numbering can
+differ from the printed numbering. At the end of the English chapter,
+**Find this chapter in the paperback** returns to its first page.
+
+The two Markdown files under `content/publishing/` hold the book details,
+sample captions and descriptions. The site keeps the approved web images
+in `static/images/publishing/wheel-of-heaven/`. Keep the printer’s files,
+manuscript and production notes out of the website.
+
+The companion uses the December 2026 proof. The chapter list, page finder
+and links from the Timeline share `static/data/publishing/wheel-of-heaven.json`.
+For a new proof, check the chapter boundaries, section anchors, notes,
+references and back matter against the new pagination. Update the sample
+pages, proof date and final page number together. Preserve the lookup
+for each published edition when another edition changes the pagination.
+
+Run the full Meridian audit to check the page ranges and link destinations.
+Then run `publishing` and `publishing-noscript` in the browser checks.
+Only add ordering details when the edition is available.
 
 ## Link across languages
 
@@ -248,6 +289,13 @@ The article body and any English chapter headings use `lang="en" dir="ltr"`
 even on a Hebrew page. The **EN** marker identifies a destination where
 the entire page opens in English.
 
+On phones, the search panel follows the visible area above the software
+keyboard. Only the results scroll. When the keyboard leaves little height
+in landscape, the first match sits alongside the section filters. Close
+the panel and check that focus and the original scroll position return.
+Give native single-choice filters an explicit height of at least 44px.
+WebKit can ignore a minimum height on these controls.
+
 Check arrow-key navigation, Enter to open a result and Escape to return
 focus. Keep `templates/search-index.html` and `templates/macros/search-index.html`
 in sync with new content types.
@@ -284,10 +332,34 @@ The HTML contains the complete published text. On screen, the browser
 can defer layout for distant chapters and groups of verses. Keep
 paragraphs and their attached notes together. In dialogue, only the words
 of an offscreen speech can use an estimated height. The template sets
-`--speech-length` from the displayed language. Keep the portraits and
-paragraph numbers in the grid so readers can follow either speaker,
-including at twice the usual type size. Check that a tap still follows
+`--speech-length` from the displayed language.
+
+In dialogue books the paragraph number sits in the margin on phones.
+The small portraits sit beside the first line. The second line returns
+to the same edge as narration. The links stay with the number so the
+browser can still find them when it defers the prose. A short float
+inside the text reserves room for the first line only. In a quotation
+with several addresses, only the first address needs this space.
+
+Check a [single speaker](https://www.wheelofheaven.world/library/the-book-which-tells-the-truth/#c1p40)
+and [two speakers](https://www.wheelofheaven.world/library/extraterrestrials-took-me-to-their-planet/#c3p133).
+Run `speaker-flow` and `speaker-targets`. Both people must remain separately
+selectable at twice the usual type size. Check that a tap still follows
 the second link after tabbing back to the preceding speaker.
+
+Groups of three or more portraits overlap slightly. Hover, tap, click
+or press Enter on the group to spread the faces apart. Each portrait
+then opens its own wiki entry. Escape closes the group and returns
+keyboard focus to the control. A tap outside also closes it.
+The names and roles in the book’s [People section](https://www.wheelofheaven.world/library/the-book-which-tells-the-truth/#book-people)
+stay visible and linked throughout.
+
+The paragraph reserves the full width of the open group on its first
+line. Moving the portraits must leave the words in place. Respect reduced
+motion and keep the links separate in print and without JavaScript.
+Run `portrait-stack` to check both reading directions and keyboard focus.
+The `speaker-stack` test adds a temporary example to the browser and checks
+that the link still works after returning from print view.
 
 On paper, the book uses
 dark ink and keeps the full text, licence and witness credits. Print
@@ -342,6 +414,11 @@ its photograph and puts Contents and publication details on opposite
 sides of the text. On a phone both layouts use the same compact controls.
 The breadcrumb stays in the footer. Keep the full introduction and its
 links accessible on small screens.
+
+On a phone, long Wiki and Timeline summaries can open with one complete
+sentence. Where the first sentence is too long or the boundary is unclear,
+**Show the full summary** opens the whole passage. Keep linked introductions
+visible. Printing or reading without scripts must expose the full text.
 
 Read halfway down an article, open a different page and come back.
 The link in the publication details should take you to the last heading
@@ -484,3 +561,8 @@ Repeat the passage and index journeys with a keyboard on a narrow screen.
 Check skip links, visible focus, zoom, dark mode and reduced motion.
 After closing search or a menu with Escape, verify that focus returns to
 the control that opened it.
+
+The `phone-viewport` and `reading-summary` journeys in
+`tools/meridian/controls.mjs` cover simulated insets, the software
+keyboard, opening a long definition and the height of Writing filters.
+Repeat the search with the iOS keyboard visible in both orientations.
