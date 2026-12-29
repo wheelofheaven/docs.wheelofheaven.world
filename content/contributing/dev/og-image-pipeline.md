@@ -183,10 +183,15 @@ social_image = "images/publishing/wheel-of-heaven/share.jpg"
 social_image_alt = "The Wheel of Heaven paperback by Zara Zinsfuss, with Earth on the cover."
 ```
 
-The inventory in `data/meridian-og.json` records confirmed missing cards
-by route and language. A missing page can use the matching section image.
-The site uses an edition's homepage image for standalone tools with no
-card. The exceptions file can be empty.
+The inventory in `data/meridian-og.json` records missing cards by route
+and language. A missing page can use the matching section image. A
+standalone tool without a card uses that edition's homepage image.
+
+Each language and section also has a version derived from its JPEG names
+and contents. The site appends `?v=…` to generated share URLs. Replacing a
+German Wiki card refreshes the German Wiki previews while other sections
+and languages keep their URLs. The Publishing cover and explicit social
+images keep their supplied URLs.
 
 ### Check a release
 
@@ -245,7 +250,9 @@ selected website when a typeface is missing.
 
 ### A shared link still shows an old image
 
-Check the page's current image URL and compare the served and local bytes.
+Copy the full `og:image` URL, including the version, from the deployed page.
+Compare the served and local bytes. If the URL still has the old version,
+refresh the inventory from the released assets and rebuild the website.
 The asset repository's `_headers` specifies `public, max-age=86400,
 must-revalidate` for `/images/og/*`. A social platform can retain a separate
 cached copy. If the bytes served by the CDN are correct, review the
