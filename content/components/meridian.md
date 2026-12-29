@@ -44,7 +44,7 @@ Paths under `data/` and `scripts/` start at the site root.
 
 Two links lead to different ways of reading Genesis 1:26.
 
-1. On the English home page, **Read Genesis 1:26** opens
+1. In the opening scene on the English home page, **Read Genesis 1:26** opens
    `/library/genesis-woh/lenses/1/?view=verse#v26`. Use
    [Four Lenses](@/contributing/content/genesis-lenses.md) to compare the
    Hebrew, the literal translation and the project's readings.
@@ -56,6 +56,35 @@ Two links lead to different ways of reading Genesis 1:26.
 The [passage address](@/reference/passages.md) `GEN-WOH-1:26` identifies
 the edition and verse. The reader uses `id="c1p26"` and
 `data-ref-id="GEN-WOH-1:26"`. Preserve both when changing the layout.
+
+Below the opening scene, `/#section-7` picks out one Hebrew word and its
+transliteration from that same Library record. Follow the links to the
+verse in the local edition, the four readings in English and the objection
+at `/start/#against`. Keep English destinations marked **EN** in the other
+editions.
+
+### Compare two passages
+
+Open `/sheets/the-decision-to-destroy-humankind/` or
+`/sheets/the-first-human/`. Each selector chooses a passage. Choosing the
+other column’s passage swaps the two. **English** adds the translations
+below the readings. **Copy link** records the two Library addresses in
+`pair` and the optional translation in `english=1`. Open the link in a new
+tab and check both columns. The passage notes and the Library links
+should follow their respective texts when the columns swap.
+
+The full sheet remains available at `#full-sheet` with individual links
+such as `#p2`. Printing and reading without JavaScript use this complete
+edition. The comparison reuses the same text, language tags, writing
+directions and manuscript labels. Preserve any partial or low-confidence
+label on cuneiform derived from a transliteration.
+
+After changing Library units or source sheets, run
+`mise exec -- python3 scripts/build_sheets.py` in the website repository.
+Review and commit the resulting `data/sheets/` files. The generator resolves
+each passage by address, including tablet columns such as
+`ATRA-WOH-I:o.iii.24`. Keep the default pair in
+`partials/sheet-compare.html` in sync with the published passages.
 
 A tablet can number its lines from one in each column. Earlier notes
 can carry only a manuscript reference such as `APPU-WOH-1.1A.II:12`.
@@ -302,6 +331,15 @@ in sync with new content types.
 
 ### Books and recordings
 
+On `/library/`, search precedes the reading suggestions. **Read side by
+side** opens a choice of three comparisons. **Selected texts** restores
+the featured books. Both sets are links in the HTML. Open
+`/library/#library-lenses` to test a direct link into the second group.
+On a narrow screen **Filters** reveals the tradition, edition, sort,
+recording and view controls. Filtering should leave search in place and
+move matching titles above the suggestions. Clearing the query brings
+back the selected group.
+
 When `data/library-articles.json` lists a book, **About this work** links
 its title to the corresponding wiki entry. The reader uses a local article
 when available and marks an English fallback with **EN**.
@@ -405,7 +443,17 @@ dark mode follows the same hierarchy. Put layout-specific styles in the
 bundle chosen by `templates/partials/fonts-css.html`. For example,
 `sass/indexes.scss` loads the Sources styles.
 
-### Two article layouts
+### Writing and Newsroom
+
+On `/articles/`, **Search the archive** focuses the search field. The
+illustration and Library link to paragraph 1:47 belong to *The Reporter
+at the Razor’s Edge*. A different lead uses its own text and date.
+On `/news/`, use the links to the press kit, contact page or the edition’s
+Atom feed. **Library** and **PURSUE** filter dispatches by series and
+combine with search, year and sort. Check a saved `/news/?series=library`
+link and clear the filters before browsing the full archive.
+
+### Article layouts
 
 Most articles open with text. On a wide screen their side panel keeps
 publication details, reading time and sharing above Contents. The
@@ -414,6 +462,21 @@ its photograph and puts Contents and publication details on opposite
 sides of the text. On a phone both layouts use the same compact controls.
 The breadcrumb stays in the footer. Keep the full introduction and its
 links accessible on small screens.
+
+Two essays pair an illustration with a source sheet. In
+`/articles/the-flood-was-a-reset-not-a-punishment/` and
+`/articles/anunnaki-and-the-elohim/`, follow the short link under the
+image. Then visit `#related-content-title`. Check the Hebrew excerpt, its
+transliteration, the companion account and the return link into the
+essay. The Flood essay has a separate objection anchor for each language.
+The interface copy lives in `themes/meridian/data/meridian-discovery.json`.
+
+**More essays** reveals the same four recommendations that appear
+directly on other essays. Run `mise run related` after updating the topic
+graph or essay corpus. The generator weighs shared topics, references,
+keywords and direct links in the original edition, then chooses published
+siblings in the reader’s language. Non-essay sections keep their existing
+category and section order.
 
 On a phone, long Wiki and Timeline summaries can open with one complete
 sentence. Where the first sentence is too long or the boundary is unclear,
