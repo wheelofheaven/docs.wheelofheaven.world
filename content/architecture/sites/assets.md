@@ -36,10 +36,10 @@ Per-page social cards live under their own `og/` subtree:
 https://assets.wheelofheaven.world/images/og/{lang}/{section}/{slug}.jpg
 ```
 
-Rendered by the [OG Image Pipeline](@/contributing/dev/og-image-pipeline.md),
-served with a 24h `must-revalidate` override so re-renders propagate
-within a day. Every published page on the reading site advertises one
-in its `<meta property="og:image">`.
+The [OG Image Pipeline](@/contributing/dev/og-image-pipeline.md) renders the
+cards before publication. The asset headers specify a 24-hour cache lifetime
+with `must-revalidate`. Individual platforms may cache their own copies.
+The Publishing cover ships with the reading site.
 
 ## Usage in templates
 
