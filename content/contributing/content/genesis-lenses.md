@@ -201,7 +201,7 @@ The canon is **the dictated Messages only** (ADR 0018, 0019, 0024):
 
 | Standing | Source | Use |
 |---|---|---|
-| `canon` | Paragraphs dictated in *The Book Which Tells the Truth* (TBWTT), in chapter 2 of *Extraterrestrials Took Me to Their Planet* (ETTMTTP) and in its chapter 3, "The Keys"; the words of the Elohim reported in chapter 2 of *Let's Welcome the Extraterrestrials* (LWTE); the messages of March 14, 1978 and December 13, 1997, cited by date and page of the 2005 edition | May ground a `framework` claim or a decoding |
+| `canon` | Paragraphs dictated in *The Book Which Tells the Truth* (TBWTT), in chapter 2 of *Extraterrestrials Took Me to Their Planet* (ETTMTTP) and in its chapter 3, "The Keys" (except its last three paragraphs, 3:264–266, which are Raël's own words); the words of the Elohim reported in chapter 2 of *Let's Welcome the Extraterrestrials* (LWTE); the messages of March 14, 1978 and December 13, 1997, cited by date and page of the 2005 edition | May ground a `framework` claim or a decoding |
 | `narration` | The author's narration around the dictation | Not canon. Cite the dictated paragraph instead. Never in the map. |
 | `check` | Reserved for paragraphs whose dictation status is unconfirmed | Not canon until the founder rules |
 | `author-opinion` | Raël's narration, answers and essays in LWTE | Always cited with this label. **Never the sole basis of a `framework` claim, and never the basis of a decoding.** |

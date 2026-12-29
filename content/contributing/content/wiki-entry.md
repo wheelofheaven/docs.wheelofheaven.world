@@ -175,6 +175,12 @@ A proposition about events must identify the project's hypothesis and its suppor
 
 The [independent-inquiry stance](@/contributing/content/independent-inquiry.md) applies to all source families.
 
+### Hard sentences of "The Keys"
+
+Some sentences of "The Keys" (chapter 3 of *Extraterrestrials Took Me to Their Planet*) are hard ones.
+They are never presented as advice for today.
+Wherever a page quotes one, Wheel of Heaven's own view stands beside it.
+
 ### Comparative claims stay hedged
 
 When reaching across traditions:
