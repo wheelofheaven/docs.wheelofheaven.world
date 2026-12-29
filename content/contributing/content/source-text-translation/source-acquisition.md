@@ -167,7 +167,10 @@ includes some Akkadian.**
 
 - **Resource.** Oxford's comprehensive Sumerian text corpus with
   English translations.
-- **License.** Open for scholarly use; project use compatible.
+- **License.** Copyright of the ETCSL authors; the archived corpus is
+  CC BY-NC-SA. Collation and reference only: neither the composite
+  text nor the English translation may be copied into a CC0 book, and
+  the Translator does not use the English.
 - **URL.** <https://etcsl.orinst.ox.ac.uk/>
 
 **Open Richly Annotated Cuneiform Corpus (ORACC).**
@@ -212,11 +215,19 @@ per the critical edition.
 
 ### Canonical source
 
+**The oldest usable tablet publication in the public domain**: the
+hand copies and photographs of the first editions, read twice blind
+where practical.
+
+### Reference corpus, not a copy text
+
 **ETCSL (Electronic Text Corpus of Sumerian Literature).**
 
 - **Resource.** Oxford-based corpus with line-by-line
   transliterations and English translations.
-- **License.** Open for scholarly use.
+- **License.** Copyright of the ETCSL authors; the archived corpus is
+  CC BY-NC-SA. Use it to find tablets and check line numbers, not as
+  the text we translate or as a model for the English.
 - **URL.** <https://etcsl.orinst.ox.ac.uk/>
 - **Refid convention.** `{ETCSL-id}-{line}`, e.g.
   `ETCSL-1.7.4-15` for line 15 of *The Eridu Genesis* (ETCSL

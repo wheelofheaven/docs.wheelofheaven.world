@@ -86,6 +86,8 @@ The available taxonomies are configured in `config.toml` (currently
 | `keywords` | string[] | No | 3–5 keywords for SEO. |
 | `image` | string | No | Header / featured image path (relative to `static/`). |
 | `image_alt` | string | No | Alt text for the header image. |
+| `social_image` | string | No | Dedicated Open Graph and Twitter image. Accepts a site path or absolute URL. Preserves the illustration on the page. See the [share card guide](@/contributing/dev/og-image-pipeline.md#site-consumption). |
+| `social_image_alt` | string | No | Description of the dedicated share image in the page's language. |
 | `image_caption` | string | No | Optional caption. |
 | `author` | string | No | When the page is by-lined to a person rather than the org. |
 | `noindex` | bool | No | Set `true` to exclude from search indexes. |

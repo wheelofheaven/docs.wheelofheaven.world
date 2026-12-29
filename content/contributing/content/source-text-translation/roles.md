@@ -44,11 +44,22 @@ single chapter of a source-language religious or mythological text.
   text-specific terms that do not generalise across the corpus.
 - **Book metadata** — `data-library/{book-slug}/_meta.json`.
 - **Reference PD translation pointer** — for Hebrew Bible: ASV
-  1901. For Greek NT: Tregelles or KJV 1611. For Akkadian /
-  Sumerian: the named scholarly transliteration's accompanying
-  English (Foster for Akkadian, ETCSL for Sumerian). For the
-  Qur'an: Sale 1734 or Rodwell 1861. The reference is the
-  Translator's fallback for verses where the glossary is silent.
+  1901. For Greek NT: Tregelles or KJV 1611. For the
+  Qur'an: Sale 1734 or Rodwell 1861. For Akkadian, Sumerian and
+  every other language: only a translation that is itself in the
+  public domain, checked by author's death date and publication
+  year; if there is none, there is no reference. The reference is
+  the Translator's fallback for verses where the glossary is
+  silent.
+- **Never a modern translation.** ETCSL's English, Foster, Dalley,
+  George, Lambert and similar works are copyrighted. The Translator
+  does not open them while drafting and never follows their
+  wording. A line the glossary and the original cannot settle
+  becomes an editorial question. The Editor and the Reviewer may
+  consult modern scholarship for meaning, and cite it, but do not
+  take over its phrasing. (Rule corrected in December 2026: the
+  earlier version named Foster and ETCSL as fallbacks, and five
+  Sumerian books had to be marked for retranslation.)
 
 ### Outputs
 

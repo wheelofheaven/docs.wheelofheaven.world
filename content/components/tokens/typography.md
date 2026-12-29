@@ -293,7 +293,7 @@ pairings keep their current faces, now recorded with measurements as pairing spe
 | [Showcase](https://firmament.wheelofheaven.world/) | Firmament Sans 0.1 | 2026-10-22 |
 | [Main website](https://www.wheelofheaven.world/) (Bifrost) | Firmament Sans 0.1, `static/fonts/vendor/firmament-sans/0.1/` | 2026-10-22 |
 | This documentation site (`docs-theme`) | Firmament Sans 0.1, `themes/docs-theme/static/fonts/vendor/firmament-sans/0.1/`; Mermaid diagrams use the same family; version 0.1 has no 500 weight, so medium resolves to Regular | 2026-10-25 |
-| Open Graph images (`data-images/og`) | Firmament Sans 0.1 from the website's vendor tree; a template font change needs `--force` because the hash covers content fields only | 2026-10-25 |
+| [Open Graph images](@/contributing/dev/og-image-pipeline.md) | Space Grotesk, Firmament Sans, Quattro and Plex Serif. Miriam Libre and Noto Serif Hebrew cover Hebrew. The cache includes the vendored font files | 2026-12-29 |
 
 Deliberately unchanged: the narrative map poster (its Latin labels share Jost's outlines, and
 the served SVG is text-to-path), the EPUB stylesheet (generic families by design, so e-readers
