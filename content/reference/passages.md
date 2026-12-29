@@ -52,8 +52,7 @@ from the path and fetches the chapter from the API. The API base comes from
 ## Anchors
 
 A unit's element id in the reader is `c{chapter}p{n}`. Where `n` repeats
-within a chapter (tablet columns in Atrahasis, the Baal Cycle, Adapa and
-the Sumerian Flood Story), the unit carries an `anchor` field in its
+within a chapter (tablet columns in Atrahasis, the Baal Cycle and Adapa), the unit carries an `anchor` field in its
 chapter JSON (`c2pII-vii-5`) and the reader uses it. The refs index lists
 every anchor that is not `c{chapter}p{n}`.
 
